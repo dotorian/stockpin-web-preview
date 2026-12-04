@@ -1,0 +1,26 @@
+/* Date popup: match the existing tooltip frame; keep date selection unfilled. */
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu{--writing-date-boundary:color-mix(in srgb,var(--text) 30%,var(--bg));display:flex;flex-direction:column;gap:6px;width:min(262px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:min(560px,calc(100dvh - 96px));overflow:auto;background:var(--bg);box-sizing:border-box;border:1px solid var(--green);border-radius:4px;padding:14px;box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu form{display:grid;gap:10px;min-width:0;width:100%;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu label{font-size:13px;font-weight:500;color:var(--text);}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu p{margin:0;white-space:normal;overflow-wrap:anywhere;color:var(--muted);}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu button{box-sizing:border-box;min-height:44px;padding:8px;border:0;border-radius:6px;background:transparent;color:var(--text);box-shadow:none;text-decoration:none;font:inherit;transition:color 140ms ease;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu button:enabled:hover{color:var(--green);box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu button:focus-visible{outline:2px solid color-mix(in srgb,var(--text) 75%,var(--bg));outline-offset:-3px;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu button:disabled{opacity:.4;cursor:default;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu svg{display:block;width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-date-field{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;border:0;border-radius:0;font-variant-numeric:tabular-nums;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-date-field:hover{box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:0;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-month strong{font-size:14px;font-weight:500;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-month button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:8px;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;grid-template-rows:28px;grid-auto-rows:minmax(28px,1fr);min-height:188px;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar{width:232px;max-width:100%;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-weekdays{display:contents;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-weekdays span{text-align:center;padding-block:0;min-height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:0.04em;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-grid>button{display:block;position:relative;min-width:0;min-height:28px;text-align:center;padding:0;line-height:1.25;font-size:13px;font-variant-numeric:tabular-nums;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-grid>button[aria-pressed="true"]{background:transparent;color:var(--green);font-weight:600;box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-grid>button[aria-current="date"]::after{content:"";position:absolute;width:3px;height:3px;bottom:6px;left:calc(50% - 1.5px);border-radius:50%;background:var(--muted);pointer-events:none;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-calendar-today{align-self:flex-start;min-height:44px;padding-inline:10px;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-date-actions{display:flex;gap:8px;}
+.journal-surface.manual-journal-draft .writing-menu.writing-date-menu .writing-date-actions button{flex:1;justify-content:center;}
+@media(prefers-reduced-motion:reduce){.journal-surface.manual-journal-draft .writing-menu.writing-date-menu button{transition:none;}}

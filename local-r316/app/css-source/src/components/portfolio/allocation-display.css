@@ -1,0 +1,7 @@
+.allocation-display-modes{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.allocation-display-modes button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:4px 0;cursor:pointer}
+.allocation-display-modes button[aria-pressed=true]{color:var(--green)}
+.allocation-display-modes button:focus-visible{outline:1px solid var(--green);outline-offset:3px}
+.allocation-legend.allocation-bars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.allocation-bars .allocation-share-track{display:block;grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.allocation-bars .allocation-share-track>i{display:block;height:100%;max-width:100%;border-radius:inherit}

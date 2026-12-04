@@ -1,8 +1,10 @@
 .connections-layout.connections-normal { grid-template-columns:minmax(0,1fr); gap:24px; }
 .connections-normal .connections-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
-.connections-normal .connections-heading h2 { margin:0; font-size:18px; font-weight:500; line-height:1.5; color:var(--bright,#e8e8e8); }
-.connections-normal .connections-heading h2 > span { margin-left:8px; font-size:14px; font-weight:400; color:var(--accent,#2bbf4a); }
+.connections-normal .connections-heading h2 { display:inline-flex; align-items:center; gap:8px; margin:0; font-size:18px; font-weight:500; line-height:1.5; color:var(--bright,#e8e8e8); }
+.connections-normal .connections-heading h2 > span { margin-left:0; font-size:14px; font-weight:400; color:var(--accent,#2bbf4a); }
 .connections-normal .connections-heading h2:focus { outline:none; }
+.connections-normal .connection-heading-summary { display:flex; flex:1 1 auto; min-width:0; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+.connections-normal .connection-heading-summary .connection-refresh-note { margin:0; min-width:0; max-width:100%; overflow-wrap:anywhere; font-size:13px; line-height:1.5; color:var(--secondary,#c1c1c1); }
 .connections-normal .saved-connections { margin:8px 0 0; }
 .connections-normal .provider-grid:empty { margin:0; }
 .connections-normal .connection-empty { margin:0; padding:28px 0; font-size:14px; line-height:1.6; }
@@ -39,3 +41,11 @@
 .connection-detail-dialog .normal-account-aliases > section > input:focus { border-bottom-color:var(--green,#2bbf4a); outline:none; box-shadow:none; }
 .connection-detail-dialog .normal-account-aliases .provider-actions { gap:8px 20px; }
 .connection-detail-dialog .account-selection { margin:16px 0 20px; }
+
+/* Normal credential owner matches the already-scoped web consent presentation. */
+.credential-modal.connection-credential-modal .token-consent { border-top:0; }
+/* Credential input owner only: keep consent native behavior and keyboard focus. */
+.connection-credential-modal .checkbox-line input[type="checkbox"] { appearance:none; position:relative; display:inline-grid; place-content:center; box-sizing:border-box; width:18px; height:18px; min-height:0; margin:0; flex:0 0 18px; border:1px solid var(--secondary,#c1c1c1); border-radius:2px; background:transparent; color:var(--interaction-emphasis,#35ad79); }
+.connection-credential-modal .checkbox-line input[type="checkbox"]:checked { background:transparent; }
+.connection-credential-modal .checkbox-line input[type="checkbox"]:checked::after { content:""; display:block; width:4px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg); }
+.connection-credential-modal .checkbox-line input[type="checkbox"]:focus-visible { outline:2px solid var(--interaction-emphasis,#35ad79); outline-offset:3px; }

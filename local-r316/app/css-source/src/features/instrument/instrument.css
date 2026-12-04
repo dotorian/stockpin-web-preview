@@ -6,9 +6,12 @@
 .instrument-toolbar button { font:inherit; font-size:.85rem; color:inherit; border:0; border-radius:6px; background:transparent; padding:8px 10px; cursor:pointer; }
 .instrument-toolbar button[aria-pressed=true] { box-shadow:inset 0 -2px #21a37a; }
 .instrument-toolbar button:disabled { opacity:.4; cursor:default; }
-.instrument-toolbar button:focus-visible,.instrument-attribution:focus-visible { outline:2px solid #21a37a; outline-offset:3px; }
-.instrument-chart-canvas { width:100%; height:320px; min-width:0; }
+.instrument-toolbar button:focus-visible,.instrument-attribution:focus-visible,.instrument-range-reset:focus-visible { outline:2px solid #21a37a; outline-offset:3px; }
+.instrument-chart-canvas { width:100%; height:310px; min-width:0; }
+.instrument-chart .instrument-range-reset,.instrument-expanded .instrument-range-reset { position:static; margin:8px 0 8px auto; align-self:flex-end; }
+@media(max-width:680px) { .instrument-chart-canvas { height:270px; } }
 .instrument-chart-empty { min-height:240px; display:grid; place-items:center; font-size:.9rem; opacity:.7; }
+.instrument-chart-empty[data-chart-state="unavailable"] { min-height:0; display:block; margin:16px 0; }
 .instrument-crosshair { display:block; min-height:2.6em; font-size:.8rem; line-height:1.5; overflow-wrap:anywhere; }
 .instrument-provenance,.instrument-attribution { font-size:.72rem; line-height:1.6; opacity:.7; overflow-wrap:anywhere; }
 .instrument-attribution { color:inherit; }
@@ -17,6 +20,8 @@
 .instrument-facts dl>div { display:grid; grid-template-columns:minmax(60px,1fr) minmax(0,2fr); gap:16px; }
 .instrument-facts dd { margin:0; overflow-wrap:anywhere; }
 .instrument-facts small { display:block; opacity:.65; font-size:.72rem; }
+.instrument-facts .instrument-facts-toggle { min-width:44px; min-height:44px; padding:8px 0; font:inherit; color:inherit; background:transparent; border:0; cursor:pointer; }
+.instrument-facts .instrument-facts-toggle:focus-visible { outline:2px solid #21a37a; outline-offset:3px; }
 .instrument-holding { margin-top:24px; }
 .instrument-holding > h3 { margin:0 0 12px; font-size:.85rem; font-weight:400; }
 .instrument-chart { position:relative; }

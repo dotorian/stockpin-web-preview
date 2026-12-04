@@ -2,7 +2,7 @@
 
 /* Shared desktop geometry: text roles and explicit 44px hits stay independent. */
 :root {
-  --window-toolbar-height: 40px;
+  --window-toolbar-height: 44px;
   --app-sidebar-width: 156px;
   --app-rail-width: 52px;
   --app-nav-height: 40px;
@@ -362,6 +362,13 @@ main.settings-page {
   --page-inline-gutter: clamp(16px, 2vw, 24px);
 }
 
+/* User feedback 27: one workspace-relative outer gutter; assets retain their layout.
+   Keep existing role widths and saved-reader/writer insets; do not constrain charts as prose. */
+.workspace > main[data-page]:not([data-page="overview"]):not([data-page="holdings"]),
+.workspace:has(> main[data-page]:not([data-page="overview"]):not([data-page="holdings"])) > .workspace-breadcrumbs {
+  --page-inline-gutter: 24px;
+}
+
 .page-title {
   display: flex;
   align-items: center;
@@ -497,6 +504,16 @@ main.settings-page {
   color: var(--green);
   box-shadow: none;
 }
+/* 통화 선택의 글자만 전환한다. 알약·버튼의 hit/원callback은 유지한다. */
+.currency-toggle .currency-choice-symbol { display:inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+ .currency-toggle .currency-choice-symbol { transition:color 140ms ease,transform 180ms cubic-bezier(.2,1.3,.4,1); }
+ .currency-toggle button[aria-pressed="true"] .currency-choice-symbol { transform:scale(1.04); }
+ .currency-toggle button:active .currency-choice-symbol { transform:scale(.94); }
+ [aria-label="보유목록 표시 방식"] button > .app-icon { animation:holdings-choice-mark 150ms ease-out; }
+}
+@keyframes holdings-choice-mark { from { opacity:.55; transform:translateY(1px); } to { opacity:1; transform:none; } }
+
 .currency-toggle button:is(:hover, :focus-visible) {
   color: var(--bright);
 }
@@ -1956,6 +1973,36 @@ button:focus-visible > .icon-tooltip {
 }
 .nav-item > .nav-tooltip {
   display: none;
+}
+
+/* Topic 50: brand-owned collapse and unchanged persistent navigation rail. */
+.app-shell .sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px 0 20px;
+  flex-shrink: 0;
+}
+.app-shell .sidebar .sidebar-brand-row > .brand {
+  position: static;
+  width: auto;
+  min-width: 0;
+}
+.app-shell .sidebar-brand-row > .sidebar-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+.app-shell.sidebar-collapsed .sidebar-brand-row {
+  justify-content: center;
+  padding: 0;
+}
+.app-shell.sidebar-collapsed .sidebar-brand-row > .brand { display: none; }
+.app-shell .sidebar .sidebar-brand-row + nav { margin-top: 8px; }
+.app-shell .sidebar .nav-item:is(:hover, :focus-visible) > .nav-count {
+  color: var(--green);
 }
 
 /* A stable icon rail survives label-panel changes at every width. */

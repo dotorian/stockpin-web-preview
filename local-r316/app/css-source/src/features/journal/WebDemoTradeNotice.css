@@ -42,3 +42,35 @@
 
 .web-demo-trade-notice .web-trade-toolbar .web-trade-selection{width:auto;min-height:32px;padding:0 6px;font-size:12px;white-space:nowrap}
 .web-demo-trade-notice .web-trade-selection-mark{font-size:12px;color:var(--muted)}
+
+/* 원206 60#4/12–18: 두 행 거래 사실, 명시 확인, 안정 선택 도구. */
+.web-demo-trade-notice{margin:12px 0 16px}
+.web-demo-trade-notice .web-trade-toolbar{gap:8px 12px}
+.web-demo-trade-notice .web-trade-toolbar .web-trade-heading{flex:1 1 120px;gap:8px}
+.web-demo-trade-notice .web-trade-toolbar .web-trade-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px 44px;gap:6px;min-width:0;max-width:100%;margin-left:0}
+.web-demo-trade-notice .web-trade-toolbar .web-trade-controls>.web-trade-privacy{grid-column:1 / 3}
+.web-demo-trade-notice .web-trade-toolbar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;min-height:44px}
+.web-demo-trade-notice .web-trade-toolbar .web-trade-selection{width:auto;min-width:0;min-height:44px;padding:0 8px;font-size:12px}
+.web-demo-trade-notice .web-trade-viewport{scrollbar-width:none}
+.web-demo-trade-notice .web-trade-viewport::-webkit-scrollbar{display:none}
+.web-demo-trade-notice.web-demo-trade-notice .web-trade-card{flex-basis:380px;min-height:88px;gap:10px;padding:12px 0}
+.web-demo-trade-notice.web-demo-trade-notice .web-trade-card+.web-trade-card{padding-inline-start:16px}
+.web-demo-trade-notice .web-trade-topline{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.web-demo-trade-notice .web-trade-identity{flex:1 1 120px}
+.web-demo-trade-notice .web-trade-result{gap:4px}
+.web-demo-trade-notice .web-trade-facts{gap:4px 10px;min-width:0;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+.web-demo-trade-notice .web-trade-facts small{overflow-wrap:anywhere}
+.web-demo-trade-notice .web-trade-quantity{white-space:nowrap}
+.web-demo-trade-notice .web-trade-selection-mark{display:inline-grid;place-items:center;position:absolute;inset-block-start:12px;inset-inline-end:8px;box-sizing:border-box;width:24px;height:24px;border:1px solid var(--muted);border-radius:6px;color:var(--muted)}
+.web-demo-trade-notice .web-trade-selection-mark svg{width:20px;height:20px}
+.web-demo-trade-notice [aria-pressed="true"] .web-trade-selection-mark{color:var(--green);border:2px solid var(--green)}
+.web-demo-trade-notice .web-trade-card[aria-pressed] .web-trade-topline{padding-inline-end:40px}
+.web-demo-trade-notice .web-trade-disclosures{margin:0 0 8px;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.web-demo-trade-notice .web-trade-disclosures p{margin:4px 0}
+.web-demo-trade-notice .web-trade-confirmation{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
+.web-demo-trade-notice .web-trade-confirmation p{margin:0 0 8px}
+.web-demo-trade-notice .web-trade-confirmation ul{max-height:10rem;overflow:auto;padding-inline-start:20px}
+.web-demo-trade-notice .web-trade-confirmation>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.web-demo-trade-notice .web-trade-confirmation button{min-height:44px;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:transparent;color:var(--text);font:inherit}
+.web-demo-trade-notice .web-trade-confirmation button:last-child{border-color:var(--green);color:var(--green)}
+@container(max-width:620px){.web-demo-trade-notice.web-demo-trade-notice .web-trade-card{flex-basis:min(380px,92%)}.web-demo-trade-notice .web-trade-toolbar .web-trade-controls{width:100%}}

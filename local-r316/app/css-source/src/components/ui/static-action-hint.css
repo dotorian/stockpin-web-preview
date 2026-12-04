@@ -1,0 +1,17 @@
+/* Hidden but measurable; show only through the original button's hover/focus-visible state. */
+.icon-tooltip.shared-static-action-hint {
+ display:block; position:absolute; right:auto; bottom:auto;
+ width:max-content; box-sizing:border-box;
+ font-size:12px; line-height:18px; padding:4px 8px;
+ border:1px solid var(--green); border-radius:4px;
+ background:var(--bg); color:var(--text); box-shadow:none;
+ white-space:normal; overflow-wrap:anywhere; pointer-events:none;
+ visibility:hidden; opacity:0; transform:none;
+ transition:opacity 140ms ease;
+}
+button:is(:hover,:focus-visible) > .icon-tooltip.shared-static-action-hint[data-static-layout="true"] {
+ visibility:visible; opacity:1; transform:none;
+}
+@media(prefers-reduced-motion:reduce) {
+ .icon-tooltip.shared-static-action-hint { transition:none; }
+}

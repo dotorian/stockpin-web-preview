@@ -2,10 +2,19 @@
 .account-scope-trigger{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:0;background:transparent;color:var(--text);padding:7px 0;font:inherit;font-size:13px;cursor:pointer}
 .account-scope-count{font-variant-numeric:tabular-nums;color:var(--green);font-size:12px}
 .account-scope-trigger .app-icon{color:var(--muted)}
-.account-scope-options{position:absolute;z-index:35;top:calc(100% + 4px);left:0;width:min(340px,calc(100vw - 96px));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;margin:0;padding:16px;background:var(--bg);color:var(--text);border:1px solid var(--green);border-radius:6px}
-.account-scope-options legend{float:left;width:100%;font-size:13px;color:var(--muted);padding:0}
+.account-scope-options{position:absolute;z-index:35;top:calc(100% + 4px);left:0;width:max-content;max-width:calc(100vw - 96px);min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;margin:0;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--green);border-radius:6px}
 .account-scope-options>button{align-self:flex-start;padding:0;background:transparent;border:0;color:var(--green);font-size:13px}
 .account-scope-options label{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;line-height:1.5}
 .account-scope-options input[type=checkbox]{width:16px;height:16px;min-height:16px;flex:0 0 16px;accent-color:var(--green)}
-.account-scope-options span{overflow-wrap:anywhere}
+.account-scope-options span{min-width:0;overflow-wrap:anywhere}
 .account-scope-trigger:focus-visible{outline:0;text-decoration:underline;text-underline-offset:4px}
+/* 기존 계좌 checkbox/선택 제한/초점 수명은 변경하지 않는 패널 표현안. */
+.account-scope-options { transform-origin:top left; }
+.account-scope-options label:focus-within { color:var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+ .account-scope-options { animation:account-scope-open 150ms cubic-bezier(.2,1.2,.4,1); }
+ .account-scope-options label > span { transition:transform 140ms cubic-bezier(.2,1.2,.4,1); }
+ .account-scope-options label:focus-within > span { transform:translateX(2px); }
+}
+@keyframes account-scope-open { from { opacity:0; transform:translateY(-3px) scale(.99); } to { opacity:1; transform:none; } }
+

@@ -1,2 +1,12 @@
 /* Shared static palette is illustrative, not CNN classification boundaries. */
 .public-market-overview [data-source="cnn-public-archive-snapshot"] .sentiment-dial-state:empty { display: none; }
+
+/* CNN: 원점수 hover는 유지하고 이름+i·보관평균을 하나의 읽기 순서로 둔다. */
+.market-page[data-market-mode="public"] .public-market-overview [data-source="cnn-public-archive-snapshot"] { padding-top:8px; }
+.market-page[data-market-mode="public"] .public-market-overview [data-source="cnn-public-archive-snapshot"] .sentiment-dial__value { font-weight:400; }
+.market-page[data-market-mode="public"] .public-market-overview [data-source="cnn-public-archive-snapshot"] > header h2 { font-weight:400; }
+.cnn-gauge-averages { display:flex; flex-direction:column; gap:2px; margin:4px 0 0; font-size:12px; line-height:18px; text-align:center; }
+.cnn-gauge-averages > div { display:flex; justify-content:center; gap:6px; }
+.cnn-gauge-averages dt,.cnn-gauge-averages dd { margin:0; }
+.cnn-gauge-averages [data-average-period="3m"] { color:var(--bright,#e8e8e8); font-weight:600; }
+.cnn-gauge-averages [data-average-period="1w"] { color:var(--muted,#aaa); font-weight:400; }

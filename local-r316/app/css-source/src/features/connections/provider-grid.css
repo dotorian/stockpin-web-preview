@@ -149,11 +149,6 @@
   gap: 12px 24px;
   align-items: start;
 }
-@container connections-list (min-width: 600px) {
-  .provider-grid[data-compact-context] > .provider-grid-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .provider-grid[data-compact-context] .provider-grid-card {
   box-sizing: border-box;
   min-height: 104px;
@@ -176,3 +171,31 @@
   right: 8px;
 }
 
+
+/* Normal compact app only: keep time readable and keyboard focus distinct. */
+.provider-grid[data-compact-context="app"] .provider-grid-time {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.provider-grid[data-compact-context="app"] .provider-grid-card:hover,
+.provider-grid[data-compact-context="app"] .provider-grid-card:focus-visible {
+  background: transparent;
+  border-color: transparent;
+}
+.provider-grid-demo-note { margin:0 0 12px; color:var(--secondary,#c1c1c1); font-size:13px; line-height:1.5; }
+/* One connection per row; supporting text may wrap without hiding its meaning. */
+.provider-grid[data-compact-context] .provider-grid-accounts,
+.provider-grid[data-compact-context] .provider-grid-query,
+.provider-grid[data-compact-context] .provider-grid-time {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+/* Problem belongs to the existing title row, not a fourth state row or the connection dot. */
+.provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem { font-size:13px; font-weight:400; white-space:normal; overflow-wrap:anywhere; color:var(--secondary,#c1c1c1); }
+.provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem[data-problem-kind="failed"],
+.provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem[data-problem-kind="authentication"] { color:var(--danger,#ef4444); }

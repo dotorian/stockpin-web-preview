@@ -7,6 +7,10 @@
 
 /* Keep each public map's selectors available while its document scrolls. */
 .public-heatmap-layout .market-heatmap-panel-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   position: sticky;
   top: var(--window-toolbar-height, 40px);
   z-index: 10;
@@ -15,6 +19,22 @@
 }
 
 /* Value-width, borderless selectors; shared popup and focus rules stay intact. */
+.public-heatmap-layout .market-heatmap-panel-controls > .heatmap-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.public-heatmap-layout .market-heatmap-panel-controls > .heatmap-selector > span:first-child {
+  color: var(--muted);
+}
+.public-heatmap-layout .market-heatmap-panel-controls .heatmap-control-value {
+  padding: 6px 4px;
+}
+.public-heatmap-layout .market-heatmap-panel-controls .market-sector-choices {
+  margin: 0;
+  gap: 12px;
+}
 .public-heatmap-layout .market-heatmap-panel-controls > .heatmap-selector,
 .public-heatmap-layout .market-heatmap-panel-controls > .heatmap-selector > .single-choice {
   flex: 0 1 auto;

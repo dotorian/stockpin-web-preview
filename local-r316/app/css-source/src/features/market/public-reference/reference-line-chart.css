@@ -1,1 +1,30 @@
-.reference-line-wrap{position:relative;width:100%;min-width:0;margin:16px 0 8px}.reference-line-canvas{height:310px;width:100%;min-width:0}.reference-line-reset{position:absolute;top:-30px;right:8px;z-index:2;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--muted);cursor:pointer}.reference-line-reset:hover{color:var(--text)}.reference-line-status{position:absolute;inset:40% 12px auto;text-align:center;color:var(--muted);font-size:12px;pointer-events:none}.reference-chart-licenses{margin-top:12px}.reference-chart-licenses pre{max-height:220px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.5;word-break:break-word}.reference-chart-licenses a{color:inherit}@media(max-width:680px){.reference-line-canvas{height:270px}}
+.reference-line-wrap{position:relative;width:100%;min-width:0;margin:16px 0 8px}.reference-line-canvas{height:310px;width:100%;min-width:0}.reference-line-reset,.instrument-range-reset{position:absolute;top:-30px;right:8px;z-index:2;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--muted);cursor:pointer}.reference-line-reset:hover,.instrument-range-reset:hover{color:var(--text)}.reference-line-status{position:absolute;inset:40% 12px auto;text-align:center;color:var(--muted);font-size:12px;pointer-events:none}.reference-chart-licenses{margin-top:12px}.reference-chart-licenses pre{max-height:220px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.5;word-break:break-word}.reference-chart-licenses a{color:inherit}@media(max-width:680px){.reference-line-canvas{height:270px}}
+
+.reference-chart-drawing { padding-block:8px; font-size:12px; }
+.reference-chart-drawing [role="group"] { display:flex; flex-wrap:wrap; gap:8px; }
+.reference-chart-drawing button { padding:6px 8px; border:1px solid var(--line,#333); border-radius:6px; background:transparent; color:inherit; font:inherit; }
+.reference-chart-drawing button[aria-pressed="true"] { border-color:var(--bright,#eee); }
+.reference-chart-drawing p { margin-block:6px; line-height:1.5; }
+
+/* Narrow detail: keep all drawing controls and visible keyboard focus. */
+.reference-chart-drawing button:focus-visible { outline:2px solid var(--bright,#e8e8e8); outline-offset:2px; }
+[data-user-reference-overlay] rect:focus-visible { outline:2px solid var(--bright,#e8e8e8); outline-offset:-2px; }
+@container public-market (max-width:480px) {
+ .reference-chart-drawing [role="group"] { flex-wrap:wrap; gap:6px; }
+ .reference-chart-drawing button { min-height:32px; white-space:normal; }
+}
+
+/* Keyboard alternative to the same explicit, temporary canvas annotation. */
+.reference-chart-keyboard-drawing { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; min-width:0; }
+.reference-chart-keyboard-drawing label { display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0; max-width:100%; }
+.reference-chart-keyboard-drawing input[type="range"] { flex:1 1 160px; width:160px; min-width:0; max-width:100%; min-height:32px; }
+.reference-chart-keyboard-drawing label > span { color:var(--muted,#aaa); font-size:12px; overflow-wrap:anywhere; }
+
+/* Failure only: do not make an empty chart reserve space above the real raw table. */
+.reference-line-wrap[data-chart-state="unavailable"] > .reference-line-canvas { display:none; }
+.reference-line-wrap[data-chart-state="unavailable"] > .reference-line-status { position:static; inset:auto; text-align:left; margin-block:8px; }
+
+/* Canvas internals are renderer layout tables, not the parent's raw-price table.
+   Restore native table/cell geometry without changing the chart viewport or font. */
+.reference-line-wrap .reference-line-canvas .tv-lightweight-charts table { width:auto; table-layout:auto; border-collapse:separate; border-spacing:0; }
+.reference-line-wrap .reference-line-canvas .tv-lightweight-charts td { height:auto; border:0; text-align:left; overflow-wrap:normal; white-space:normal; }

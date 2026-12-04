@@ -1,8 +1,14 @@
 .connections-web-demo .connections-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
-.connections-web-demo .connections-heading h2 { margin:0; font-size:18px; font-weight:500; line-height:1.5; color:var(--bright,#e8e8e8); }
+.connections-web-demo .connections-heading-summary { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; min-width:0; }
+.connections-web-demo .connections-heading h2 { display:inline-flex; align-items:center; gap:8px; margin:0; font-size:18px; font-weight:500; line-height:1.5; color:var(--bright,#e8e8e8); }
 .connections-web-demo .connections-heading h2:focus { outline:none; }
-.connections-web-demo .connection-refresh-note { margin:8px 0 20px; color:var(--secondary, #c1c1c1); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
-.connections-web-demo .connections-heading h2 > span { margin-left:8px; font-size:14px; font-weight:400; }
+.connections-web-demo .connection-refresh-note { margin:0; color:var(--secondary, #c1c1c1); font-size:13px; line-height:1.5; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.connections-web-demo .connections-heading h2 > .connection-count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; font-size:14px; font-weight:400; line-height:1; font-variant-numeric:tabular-nums; }
+.connections-web-demo .provider-grid-compact .provider-grid-time { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; font-size:13px; line-height:1.6; color:var(--secondary, #c1c1c1); font-variant-numeric:tabular-nums; }
+.connections-web-demo .provider-grid .provider-grid-card:hover { background:transparent; }
+.connections-web-demo .provider-grid .provider-grid-card:focus-visible { background:transparent; outline:2px solid var(--accent, #2bbf4a); outline-offset:2px; }
+.connections-web-demo .provider-grid-compact .provider-grid-logo img { width:28px; height:28px; object-fit:contain; }
+.connections-web-demo .provider-grid-compact .provider-grid-state-dot { right:-2px; bottom:-2px; }
 .connections-web-demo .provider-grid-compact .provider-grid-accounts,
 .connections-web-demo .provider-grid-compact .provider-grid-query {
   color: var(--muted, #c1c1c1);
@@ -30,8 +36,8 @@
 .connections-web-demo .connections-picker .widget-metric-help-trigger { min-width: 44px; min-height: 44px; flex-basis: 44px; width: 44px; height: 44px; }
 .connections-web-demo .connection-service-row .widget-metric-help-panel { flex-basis: 100%; width: 100%; min-width: 0; }
 .connections-web-demo .widget-metric-help-trigger { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--secondary, inherit); cursor: pointer; }
-.connections-web-demo .credential-modal { box-sizing:border-box; width:min(520px, calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:28px; }
-.connections-web-demo .credential-modal .modal-header { align-items:flex-start; margin-bottom:24px; }
+.connections-web-demo .credential-modal { box-sizing:border-box; width:min(460px, calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:28px; }
+.connections-web-demo .credential-modal .modal-header { align-items:flex-start; margin-bottom:16px; }
 .connections-web-demo .connection-modal-title { display:flex; align-items:center; gap:14px; min-width:0; }
 .connections-web-demo .connection-modal-title > div { min-width:0; }
 .connections-web-demo .connection-provider-logo { display:block; flex-shrink:0; object-fit:contain; }
@@ -117,3 +123,32 @@
   overflow-wrap: anywhere;
   text-overflow: clip;
 }
+
+/* Local connection form only; do not change shared dialog/input tokens. */
+.connections-web-demo .credential-modal .token-consent { border-top:0; }
+.connections-web-demo .connection-flow-steps { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 16px; padding:0; list-style:none; color:var(--secondary,#c1c1c1); font-size:13px; }
+.connections-web-demo .connection-flow-steps li { display:inline-flex; align-items:center; gap:6px; }
+.connections-web-demo .connection-flow-steps [data-complete="true"] { color:var(--secondary,#c1c1c1); }
+.connections-web-demo .connection-flow-steps [aria-current="step"] { color:var(--interaction-emphasis,#35ad79); }
+.connections-web-demo .checkbox-line input[type="checkbox"] { appearance:none; position:relative; display:inline-grid; place-content:center; box-sizing:border-box; width:18px; height:18px; min-height:0; margin:0; flex:0 0 18px; border:1px solid var(--secondary,#c1c1c1); border-radius:2px; background:transparent; color:var(--interaction-emphasis,#35ad79); }
+.connections-web-demo .checkbox-line input[type="checkbox"]:checked { background:transparent; }
+.connections-web-demo .checkbox-line input[type="checkbox"]:checked::after { content:""; display:block; width:4px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg); }
+.connections-web-demo .checkbox-line input[type="checkbox"]:focus-visible { outline:2px solid var(--interaction-emphasis,#35ad79); outline-offset:3px; }
+
+/* Fixed non-secret examples only. No input event, timer, request or completion ACK. */
+.connections-web-demo .connection-demo-key-input { animation:connection-demo-key-fill 900ms steps(14,end) both; }
+.connections-web-demo .connection-credential-preview label:nth-of-type(2) .connection-demo-key-input { animation-delay:950ms; }
+@keyframes connection-demo-key-fill { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@media (prefers-reduced-motion:reduce) {
+  .connections-web-demo .connection-demo-key-input { animation:none; clip-path:none; }
+}
+
+/* In-detail editing keeps the same account identity and existing save owner. */
+.connections-web-demo .connection-inline-alias { margin:16px 0 0; padding-top:16px; border-top:1px solid var(--border,#555); }
+.connections-web-demo .connection-inline-alias .provider-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px 24px; margin-top:12px; }
+.connections-web-demo .connection-preparation { display:grid; gap:6px; margin:16px 0; color:var(--secondary,#c1c1c1); }
+.connections-web-demo .connection-preparation strong { color:var(--bright,#e8e8e8); font-size:14px; font-weight:500; }
+.connections-web-demo .connection-preparation p { margin:0; font-size:13px; line-height:1.5; }
+.connections-web-demo .connection-preparation-line { display:block; height:1px; max-width:220px; background:var(--interaction-emphasis,#35ad79); animation:connection-preparation-pulse 650ms ease both; }
+@keyframes connection-preparation-pulse { from { opacity:.35; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .connections-web-demo .connection-preparation-line { animation:none; } }

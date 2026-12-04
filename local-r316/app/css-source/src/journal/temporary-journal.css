@@ -25,3 +25,11 @@
 
 .writing-resume-offer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px}.writing-resume-offer>span{color:var(--muted);overflow-wrap:anywhere}.writing-resume-offer button{min-height:40px;white-space:nowrap}
 .journal-surface .journal-leave-actions button.journal-primary-action { color:var(--green); border:0; background:transparent; }
+
+.temporary-draft-menu{min-width:0}
+.temporary-draft-menu section p{font-size:12px;line-height:1.6;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+.temporary-draft-menu ul{list-style:none;margin:0;padding:0}
+.temporary-draft-menu li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding-block:8px;border-block-start:1px solid var(--border)}
+.temporary-draft-menu li>span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.temporary-draft-menu li>p{grid-column:1 / -1;margin:0}
+.temporary-draft-menu button{min-height:44px}

@@ -184,3 +184,13 @@
 .manual-title-field > [role="alert"] { grid-column:1 / -1; }
 .manual-journal-draft .manual-draft-commands .journal-icon-action { width:32px; height:32px; min-height:32px; padding:6px; }
 .manual-journal-draft .manual-draft-toolbar { min-height:32px; }
+
+/* 제목 도구는 제목 위, 기존 입력/원문/handler는 유지. */
+.journal-surface.manual-journal-draft .manual-draft-fields > .manual-title-field { grid-template-columns:minmax(0,1fr); gap:4px; }
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions { grid-column:1; grid-row:1; justify-content:flex-start; gap:6px; min-height:44px; }
+.journal-surface.manual-journal-draft .manual-title-field > input { grid-column:1; grid-row:2; }
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions .editor-popover-trigger,
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions .journal-help-labelled-trigger { width:auto; min-width:44px; height:44px; min-height:44px; padding:8px; gap:6px; }
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions .editor-trigger-text { display:inline; font-size:13px; }
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions .manual-title-emoji-remove { display:inline-flex; align-items:center; justify-content:center; width:44px; min-width:44px; height:44px; min-height:44px; padding:8px; font-size:22px; font-weight:400; line-height:1; }
+.journal-surface.manual-journal-draft .manual-title-field > .manual-title-actions .manual-title-emoji-remove:focus-visible { outline:2px solid var(--green); outline-offset:2px; }

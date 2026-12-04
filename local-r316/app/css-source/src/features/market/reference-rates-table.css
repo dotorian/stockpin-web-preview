@@ -82,17 +82,14 @@
 /* Current quote stays neutral; only changes and trend carry direction. */
 .reference-rates-table .reference-rate-current[data-direction], .reference-rates-table .reference-rate-current .reference-rate-value { color:var(--bright,#e8e8e8); }
 .reference-rates-table .reference-rate-average-line { stroke:var(--muted,#a7a7a7); stroke-width:1; opacity:0; }
-.reference-rates-table .reference-rate-average-line[data-average-period="3m"] { opacity:.8; }
+.reference-rates-table .reference-rate-average-line[data-average-period="3m"] { stroke:var(--bright,#e8e8e8); stroke-width:1; opacity:0.9; }
+.reference-rates-table .reference-rate-average-line[data-average-period="7d"] { stroke:var(--muted,#a7a7a7); stroke-width:.75; opacity:0.45; }
 .reference-rates-table .reference-rate-average { color:var(--muted,#a7a7a7); }
 .reference-rates-table .reference-rate-average .reference-rate-average-value { font-weight:400; }
 .reference-rates-table .reference-rate-average[data-average-period="3m"] { color:var(--bright,#e8e8e8); }
-.reference-rates-table .reference-rate-average[data-average-period="3m"] .reference-rate-average-value { font-weight:500; }
-.reference-rates-table .reference-rates > div:has(.reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible)) .reference-rate-average[data-average-period="3m"] { color:var(--muted,#a7a7a7); }
-.reference-rates-table .reference-rates > div:has(.reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible)) .reference-rate-average[data-average-period="3m"] .reference-rate-average-value { font-weight:400; }
+.reference-rates-table .reference-rate-average[data-average-period="3m"] .reference-rate-average-value { font-weight:600; }
 .reference-rates-table .reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible) { color:var(--bright,#e8e8e8); }
-.reference-rates-table .reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible) .reference-rate-average-value { font-weight:500; }
-.reference-rates-table .reference-rates > div:has(.reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible)) .reference-rate-average-line[data-average-period="3m"] { opacity:0; }
-.reference-rates-table .reference-rates > div:has(.reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible)) .reference-rate-average-line[data-average-period="7d"] { opacity:.8; }
+.reference-rates-table .reference-rate-average[data-average-period="7d"]:is(:hover,:focus-visible) .reference-rate-average-value { font-weight:400; }
 .reference-rates-table .reference-rate-average:focus-visible { outline:2px solid var(--green,#49ae78); outline-offset:2px; }
 .reference-rates-table .reference-observed-date { color:var(--muted,#a7a7a7); }
 .reference-rates-table .reference-observed-time { color:var(--bright,#e8e8e8); font-weight:500; }
@@ -111,3 +108,8 @@
  .reference-rates-table .reference-rate-insights { gap: 12px; }
  .reference-rates-table .reference-rate-insights .reference-rate-trend { flex-basis: 56px; }
 }
+
+/* Name and its single average disclosure stay together, outside the average-value lane. */
+.reference-rates-table .reference-rate-name { display:inline-flex; align-items:center; gap:6px; min-width:0; grid-area:label; }
+.reference-rates-table .reference-rate-name > button { min-width:0; font:inherit; text-align:left; padding:0; border:0; color:inherit; background:transparent; }
+.reference-rates-table .reference-rate-name > .market-data-help { flex-shrink:0; }

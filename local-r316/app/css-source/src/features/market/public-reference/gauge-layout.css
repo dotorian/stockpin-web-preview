@@ -1,3 +1,13 @@
+/* Names open the existing archive; the neighbouring single i remains explanation-only. */
+.market-page[data-market-mode="public"] .public-market-overview .public-market-gauge > header.public-reference-heading-title > h2 > .market-gauge-history-name {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; max-width:100%; min-height:44px; margin:0; padding:0;
+  border:0; border-radius:4px; background:transparent; box-shadow:none;
+  color:inherit; font:inherit; letter-spacing:inherit; text-transform:none;
+  white-space:normal; overflow-wrap:anywhere; text-align:center; cursor:pointer;
+}
+.market-page[data-market-mode="public"] .public-market-overview .public-market-gauge > header.public-reference-heading-title > h2 > .market-gauge-history-name:hover { background:transparent; color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.market-page[data-market-mode="public"] .public-market-overview .public-market-gauge > header.public-reference-heading-title > h2 > .market-gauge-history-name:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 /* Owned overview-only corrections; outrank the legacy -12px value offset. */
 .market-page[data-market-mode="public"] .public-market-overview .public-market-gauge .sentiment-dial__value { margin-top:0; }
 .market-page[data-market-mode="public"] .public-market-overview .public-market-gauge .sentiment-dial-state { margin-top:0; }
@@ -41,3 +51,11 @@
   grid-row:1;
   justify-self:start;
 }
+
+/* 이미 수락된 web-auto/보관 snapshot은 그대로 두고 정상 기본 lane만 같은 읽기 순서로 맞춘다. */
+.market-page[data-market-mode="public"] .public-market-overview [data-source="unconnected-overview"],
+.market-page[data-market-mode="public"] .public-market-overview .bitcoin-public-gauge[data-supply-mode="frozen-local"] { padding-top:8px; }
+.market-page[data-market-mode="public"] .public-market-overview [data-source="unconnected-overview"] .sentiment-dial__value,
+.market-page[data-market-mode="public"] .public-market-overview .bitcoin-public-gauge[data-supply-mode="frozen-local"] .sentiment-dial__value,
+.market-page[data-market-mode="public"] .public-market-overview [data-source="unconnected-overview"] > header h2,
+.market-page[data-market-mode="public"] .public-market-overview .bitcoin-public-gauge[data-supply-mode="frozen-local"] > header h2 { font-weight:400; }

@@ -27,6 +27,14 @@
 .workspace-tab .shared-icon-button>svg{width:14px;height:14px}
 .workspace-tab[data-active=true] .shared-icon-button,.workspace-tab:is(:hover,:focus-within) .shared-icon-button{opacity:1}
 .workspace-tab .shared-icon-button:is(:hover,:focus-visible){color:var(--green)}
+/* A lone writer is a document heading, not an empty browser tab strip. */
+.window-toolbar:has(.workspace-tabs-single) .window-drag-region{flex:1 1 24px;min-width:24px}
+.workspace-tabs-single{flex:0 1 auto;max-width:60%;align-items:center;padding-top:0}
+.workspace-document-heading{display:flex;align-items:center;gap:8px;min-width:0;padding-inline:12px 8px;color:var(--muted)}
+.workspace-document-heading>svg{flex-shrink:0;color:var(--green)}
+.workspace-document-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:400;color:var(--bright)}
+.workspace-document-heading .shared-icon-button{flex:0 0 32px;width:32px;height:32px;min-height:32px}
+.workspace-document-heading .shared-icon-button:is(:hover,:focus-visible){color:var(--green)}
 .workspace-writer[hidden]{display:none}
 .workspace-records{min-width:0}
 @media(max-width:680px){.workspace-tab{padding-left:10px;gap:4px}.workspace-tab .workspace-tab-select{max-width:136px;gap:6px}}

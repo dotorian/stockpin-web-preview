@@ -10,3 +10,12 @@
 .writing-callout-types>span { flex-basis:100%; color:var(--muted); font-size:12px; margin-bottom:4px; }
 .writing-callout-types button { display:inline-flex; align-items:center; justify-content:center; gap:5px; flex:1 1 30%; font-size:12px; padding:6px; min-height:34px; border:0; background:transparent; color:var(--text); }
 .writing-callout-types button[aria-pressed=true] { color:var(--green); background:var(--hover); }
+
+/* 강조 메모의 전구에서 기존 유형 변경을 연다. 원문·리더 렌더링은 그대로. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout[data-callout-kind] { padding-inline-start:56px; min-height:52px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout > .writing-callout-picker { position:absolute; left:4px; top:4px; width:44px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout > .writing-callout-picker > .editor-popover-trigger { width:44px; min-width:44px; height:44px; min-height:44px; padding:10px; opacity:1; cursor:pointer; color:var(--text); background:transparent; border:0; box-shadow:none; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout > .writing-callout-picker > .editor-popover-trigger:enabled:hover { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout > .writing-callout-picker > .editor-popover-trigger:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout > .writing-callout-picker .writing-callout-types button { min-height:44px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-callout:is(:hover,:focus-within) { box-shadow:none; }

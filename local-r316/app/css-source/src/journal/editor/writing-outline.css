@@ -23,3 +23,25 @@
 .writing-outline[data-outline-rail="true"][data-outline-expanded="true"] ol { width:220px; max-width:calc(100vw - 96px); max-height:min(60vh,420px); overflow:auto; box-sizing:border-box; padding:6px 10px; background:var(--bg,#202020); border:1px solid var(--green); border-radius:4px; }
 .writing-outline[data-outline-rail="true"][data-outline-expanded="true"] button { min-height:0; padding-block:4px; }
 @media(prefers-reduced-motion:reduce) { .writing-outline * { transition:none; } }
+
+/* Notion식 선 + 전체 가지형 목차. 본문·원문·ID는 기존 경로를 재사용한다. */
+.writing-outline[data-outline-rail="true"] { width:44px; }
+.writing-outline[data-outline-rail="true"] > .writing-outline-toggle { top:0; width:44px; min-width:44px; min-height:44px; max-height:none; padding:8px 10px; display:flex; align-items:center; justify-content:flex-end; opacity:1; }
+.writing-outline-rail-marks { display:flex; flex-direction:column; align-items:flex-end; gap:12px; pointer-events:none; }
+.writing-outline-rail-marks > span { display:block; height:2px; flex:0 0 2px; border-radius:1px; background:var(--muted); }
+.writing-outline-rail-marks > span[data-outline-current="true"] { background:var(--green); }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] > ol { inset-inline-start:auto; left:44px; width:min(320px,calc(100vw - 96px)); max-width:calc(100vw - 96px); padding:10px 12px; border-radius:10px; box-shadow:none; scroll-padding-block:8px; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] li::before { content:""; position:absolute; left:3px; top:0; bottom:0; width:1px; background:var(--muted); opacity:.45; pointer-events:none; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] li > button { width:100%; min-height:44px; padding:6px 4px; white-space:normal; overflow-wrap:anywhere; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] .writing-outline-label { display:block; white-space:normal; overflow-wrap:anywhere; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] .writing-outline-branch { display:block; position:absolute; top:10px; height:16px; color:var(--muted); fill:none; stroke:currentColor; stroke-width:1.25; pointer-events:none; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] .writing-outline-branch path { stroke-dasharray:1; stroke-dashoffset:0; animation:outline-branch-draw 180ms ease-out; }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] li:hover > .writing-outline-branch { color:var(--text); }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] li:has(> button[aria-current="location"]) > .writing-outline-branch { color:var(--green); }
+.writing-outline[data-outline-rail="true"][data-outline-expanded="true"] button[aria-current="location"] { color:var(--green); }
+@keyframes outline-branch-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@media(prefers-reduced-motion:reduce) { .writing-outline[data-outline-rail="true"] .writing-outline-branch path { animation:none; stroke-dashoffset:0; } }
+
+/* 원46: 현재 읽기 녹색과 hover/keyboard 강조를 분리하고 rail 초점선을 가시 박스 안에 보존한다. */
+.journal-surface .writing-outline li > button:not([aria-current="location"]):is(:hover,:focus-visible) { color:var(--text,#eee); }
+.journal-surface .writing-outline[data-outline-rail="true"] > .writing-outline-toggle:focus-visible { outline-offset:-2px; }

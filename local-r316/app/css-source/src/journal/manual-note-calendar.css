@@ -26,7 +26,7 @@
 .journal-surface .diary-controls button[data-unavailable] { color:var(--muted); }
 .journal-surface .diary-controls .diary-help { flex:0 0 100%; max-width:none; margin:0; }
 .manual-record-month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:28px; grid-auto-rows:128px; margin-top:4px; user-select:none; }
-.manual-record-weekday { padding:4px 8px; color:var(--muted); border-bottom:1px solid var(--border); font-size:14px; }
+.manual-record-weekday { padding:4px 8px; color:var(--muted); border-bottom:0; font-size:16px; }
 .manual-record-weekday:first-child, .journal-surface .manual-record-day[data-sunday="true"] .diary-date { color:#dc7070; }
 .diary-month-navigation select { margin:0; }
 .journal-surface .diary-month-navigation .single-choice { width:max-content;max-width:none;flex:0 0 auto; }
@@ -36,6 +36,7 @@
 .diary-toolbar > button { align-self:center; }
 .manual-record-day { box-sizing:border-box; min-width:0; padding:4px 8px 8px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); min-height:0; }
 .manual-record-day:nth-child(7n) { border-right:0; }
+.manual-record-month > .manual-record-day.diary-day-blank { border:0; pointer-events:none; }
 .manual-record-month[data-density="compact"] { grid-auto-rows:112px; }
 .manual-record-month[data-density="compact"] .manual-record-day { min-height:0; }
 .manual-record-month[data-collapsed="true"] { grid-auto-rows:72px; }
@@ -70,6 +71,7 @@
 .diary-rail-marker button:hover > span,.diary-rail-marker button:focus-visible > span { width:28px; }
 .diary-rail-tooltip { position:absolute; z-index:4; left:48px; top:0; width:max-content; max-width:min(320px,60vw); background:var(--bg); color:var(--text); padding:6px 8px; font-size:14px; line-height:1.5; pointer-events:none; border-radius:4px; }
 .manual-record-results { min-width:0; }
+.diary-reading > .manual-record-results { grid-column:2; overflow-wrap:anywhere; }
 .manual-record-results article { padding:0 0 24px; margin-bottom:24px; border-bottom:1px solid var(--border); scroll-margin-top:calc(56px + var(--diary-toolbar-height,52px) + 24px); }
 .manual-record-results time { display:block; margin-bottom:12px; font-size:16px; color:var(--muted); }
 .journal-surface .manual-record-results article > button { display:block; width:100%; min-height:44px; text-align:left; padding:0; overflow-wrap:anywhere; font-size:24px; font-weight:500; }
@@ -131,7 +133,9 @@
 .journal-surface .diary-filter-popover select { margin-top:6px; width:auto; max-width:100%; }
 
 /* Selected date is a calendar cell, not an unexplained status dot. */
-.manual-record-day[data-selected="true"] { position:relative; box-shadow:inset 0 0 0 1px #3b9a83; }
+.manual-record-day[data-selected="true"] { position:relative; box-shadow:none; outline:1px solid var(--green); outline-offset:-1px; }
+.journal-surface .manual-record-calendar .manual-record-day > .diary-date:focus-visible { outline:0; }
+.manual-record-day:has(> .diary-date:focus-visible) { outline:2px solid var(--green); outline-offset:-2px; }
 .journal-surface .manual-record-day[data-selected="true"] .diary-date { color:var(--text); }
 .journal-surface .manual-record-calendar .diary-month-navigation button:hover,
 .journal-surface .manual-record-calendar .diary-month-navigation button:focus-visible { color:var(--text); }
@@ -141,11 +145,14 @@
 .diary-date-heading { display:flex; align-items:center; gap:12px; margin-top:24px; font-size:18px; }
 .journal-surface .diary-date-heading button { width:36px; min-height:36px; padding:0; color:var(--muted); }
 .diary-calendar-toggle { font-size:16px; }
+.diary-chart-section { margin-block:16px; min-width:0; }
+.journal-surface .manual-record-calendar .diary-chart-toggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0; font-size:14px; }
+.diary-chart-section > section { margin-top:12px; }
 .calendar-memo-context { font-size:13px; color:var(--muted); margin:8px 0 20px; }
 .calendar-memo-context summary { cursor:pointer; padding:4px 0; }
 .calendar-memo-context p { margin:8px 0; }
 .diary-entry-meta { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 4px; }
-.manual-record-results .diary-entry-meta time { font-size:12px; min-width:44px; line-height:24px; margin:0; color:var(--muted); transition:font-size .16s ease,color .16s ease; }
+.manual-record-results .diary-entry-meta time { font-size:16px; min-width:44px; line-height:24px; margin:0; color:var(--muted); transition:color .16s ease; }
 .diary-entry-meta[data-current="true"] time { font-size:16px; color:var(--text); }
 .diary-entry-kind { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
 .diary-entry-kind .diary-event-dot { width:9px; height:9px; }
@@ -194,7 +201,6 @@
 .diary-filter-category small { margin-left:auto; font-size:11px; color:var(--muted); font-weight:400; }
 .journal-surface .diary-filter-popover > section + section { margin-top:14px; }
 .diary-filter-popover h3 { margin-bottom:6px; }
-.manual-record-calendar[data-overlay-active="true"] .manual-record-day[data-selected="true"] { box-shadow:inset 0 0 0 1px rgba(59,154,131,.28); }
 .journal-surface .diary-month-navigation .diary-selection-reset { width:auto; min-height:32px; padding:4px 6px; font-size:12px; color:var(--muted); }
 @media(max-width:900px) { .journal-surface .diary-month-navigation > button { width:36px; padding:4px; } .journal-surface .diary-month-navigation select { font-size:14px; } }
 
@@ -233,3 +239,36 @@
    Explicit saved heights above remain untouched, with no storage migration. */
 .manual-record-calendar .diary-calendar-frame .manual-record-month[data-default-height="true"] { grid-auto-rows:minmax(48px,auto); }
 .journal-surface .manual-record-calendar { margin-block:0; padding-block:0; }
+
+/* 원206 topic20: 달력 우선, 읽기 본문과 기존 필터 공급은 유지한다. */
+.manual-record-calendar .diary-month-navigation .single-choice-trigger > span[aria-hidden="true"] { display:none; }
+.manual-record-calendar .diary-search-control { margin-left:auto; display:flex; align-items:center; min-width:0; }
+.journal-surface .manual-record-calendar .diary-search-control .manual-diary-search { width:0; visibility:hidden; overflow:hidden; border:0; transition:width .18s ease,visibility .18s; }
+.journal-surface .manual-record-calendar .diary-search-control[data-open="true"] .manual-diary-search { width:clamp(100px,20vw,180px); visibility:visible; border-bottom:0; }
+.journal-surface .manual-record-calendar .diary-search-control > button { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:8px; }
+.journal-surface .manual-record-calendar .diary-search-control input:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.journal-surface .manual-record-calendar .diary-height-toggle { min-height:44px; font-size:12px; }
+.manual-record-calendar .diary-calendar-frame .manual-record-month[data-default-height="true"][data-collapsed="false"] { grid-auto-rows:minmax(96px,auto); }
+.manual-record-calendar .diary-calendar-frame .manual-record-month[data-collapsed="true"] { grid-auto-rows:64px; }
+@media(prefers-reduced-motion:reduce) { .manual-record-calendar .diary-search-control .manual-diary-search { transition:none; } }
+
+/* Owned year/month jump leaves; shared controls and calendar geometry unchanged. */
+.journal-surface .diary-month-navigation > .diary-month-trigger { width:auto; height:auto; min-height:36px; padding:6px 8px; font-size:16px; font-weight:400; }
+.journal-surface .diary-month-dialog { box-sizing:border-box; width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); }
+.diary-month-dialog::backdrop { background:rgb(0 0 0 / 35%); }
+.diary-month-form { display:flex; flex-direction:column; gap:12px; }
+.diary-month-form h3,.diary-month-form p { margin:0; }
+.diary-month-form p,.diary-month-empty { color:var(--muted); font-size:13px; }
+.diary-month-form label { display:flex; align-items:center; gap:12px; }
+.diary-month-form input { min-width:0; width:100%; }
+.journal-surface .diary-month-form > div:last-child { display:flex; gap:12px; }
+.journal-surface .diary-month-form > div:last-child button { min-height:44px; padding:8px 12px; }
+.diary-month-form input:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+
+/* 5589: 자료 성격 안내는 달력과 본문 뒤에만 둔다. 실제 시각을 만들지 않는다. */
+.journal-surface .diary-data-notice { margin-block:24px 0; padding-block:16px; min-width:0; color:var(--muted); font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.journal-surface .diary-data-notice p { margin:0; }
+.journal-surface .diary-data-notice p + p { margin-top:8px; }
+
+/* 원20 #30/#31: 정상 달력 toolbar가 물려받는 legacy header 가로선만 제거. */
+.journal-surface .manual-record-calendar > .diary-toolbar { border-bottom:0; }

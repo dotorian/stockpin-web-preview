@@ -1,0 +1,7 @@
+.workspace-compose-action{color:#ffffff;background:transparent;}
+.workspace-compose-action:hover:not(:disabled),
+.workspace-compose-action:focus-visible{color:var(--green);}
+.workspace-compose-action:focus-visible,
+.workspace-compose-back:focus-visible{outline:1px solid var(--green);outline-offset:2px;}
+.workspace-compose-back{position:relative;flex-shrink:0;}
+:root[data-theme="light"] .workspace-compose-action:not(:hover):not(:focus-visible){color:var(--text);}

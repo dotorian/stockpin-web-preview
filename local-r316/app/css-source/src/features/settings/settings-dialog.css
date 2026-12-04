@@ -1,7 +1,7 @@
 .settings-dialog {
   color: var(--text);
   background: var(--bg);
-  border: 0;
+  border: 1px solid var(--green);
   padding: 16px;
   width: min(720px, calc(100% - 48px));
   max-height: calc(100dvh - 48px);
@@ -23,6 +23,9 @@
   color: var(--bright);
   margin: 0;
   font: 400 calc(18px * var(--ui-font-scale, 1))/1.4 var(--title-font);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 .settings-dialog .settings-section {
   max-width: none;
@@ -91,6 +94,11 @@
 .settings-categories button[aria-current="page"] {
   color: var(--green);
 }
+/* 첫 분류의 위/왼쪽이 scrollport 경계여도 같은 2px 초점선을 버튼 안에 보존한다. */
+.settings-dialog .settings-categories > button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
 .settings-layout .setting-row {
   min-height: 56px;
   padding: 6px 0;
@@ -105,17 +113,26 @@
 .settings-layout .setting-theme-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 24px; }
 .setting-theme-row > .theme-preference { display: contents; }
 .setting-theme-row .theme-control { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; max-width: 100%; min-width: 0; }
-/* Keep visual action names beside the icons, not over the error/retry row. */
+/* The shared action tooltip owns placement; the row does not reflow on hover. */
 .setting-theme-row .theme-control > button { flex: none; }
-.setting-theme-row .theme-choice-hint { position: static; border-color: var(--green); display: block; flex: 0 1 auto; min-width: 0; transform: none; opacity: 1; visibility: visible; white-space: normal; overflow-wrap: anywhere; margin-right: 4px; padding: 4px 6px; font-size: 13px; line-height: 16px; pointer-events: none; }
 .theme-save-status { grid-column: 2; grid-row: 2; min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; color: var(--muted); font-size: 13px; text-align: right; }
 .theme-save-status:not(:empty) { margin-top: 8px; }
 .theme-save-retry { padding: 0; min-height: 32px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .settings-layout kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
   white-space: nowrap;
   font: inherit;
+  line-height: 1;
   color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
 }
+.settings-shortcut-key { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.settings-layout .setting-privacy-row { border-bottom: 0; }
 @media (max-width: 650px) {
   .settings-layout {
     grid-template-columns: 132px minmax(0, 1fr);
@@ -179,3 +196,42 @@
 .settings-dialog .setting-row strong { font-size: calc(14px * var(--ui-font-scale, 1)); }
 .settings-dialog button { font-size: inherit; }
 .settings-dialog .settings-section .section-heading { padding-top: 4px; }
+
+/* Local, reversible selection feedback. The existing 44px buttons never scale. */
+.settings-dialog .theme-control button .app-icon {
+  transform: scale(1);
+  transition: transform 180ms cubic-bezier(.2, 1.4, .4, 1);
+  transform-origin: center;
+}
+.settings-dialog .asset-refresh-choices .refresh-choice-label {
+  display: inline-block;
+  transform: scale(1);
+  transition: transform 180ms cubic-bezier(.2, 1.4, .4, 1);
+  transform-origin: center;
+}
+.settings-dialog .theme-control button[aria-pressed="true"] .app-icon,
+.settings-dialog .asset-refresh-choices button[aria-pressed="true"] .refresh-choice-label { transform: scale(1.04); }
+.settings-dialog .theme-control button:active .app-icon,
+.settings-dialog .asset-refresh-choices button:active .refresh-choice-label { transform: scale(.94); }
+.settings-dialog .theme-control button:hover,
+.settings-dialog .theme-control button:focus-visible { background: none; }
+.settings-dialog .theme-save-message { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.settings-dialog .theme-save-message .app-icon { flex-shrink: 0; }
+.settings-shortcut-scope { display: block; color: var(--muted); font-size: .85em; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  .settings-dialog .theme-control button .app-icon,
+  .settings-dialog .theme-control button[aria-pressed] .app-icon,
+  .settings-dialog .theme-control button:active .app-icon,
+  .settings-dialog .asset-refresh-choices .refresh-choice-label,
+  .settings-dialog .asset-refresh-choices button[aria-pressed] .refresh-choice-label,
+  .settings-dialog .asset-refresh-choices button:active .refresh-choice-label {
+    transition: none;
+    transform: none;
+  }
+  .settings-dialog .asset-refresh-preference .icon-spin { animation: none; }
+}
+
+/* 앱 정보의 기존 공식 저장소 링크. 키·권위 저장·외부 실행은 바꾸지 않는다. */
+.settings-info-links { margin:var(--space-2) 0; font-size:13px; }
+.settings-info-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--green); text-underline-offset:3px; }
+.settings-info-links a:focus-visible { outline:1px solid var(--green); outline-offset:2px; }

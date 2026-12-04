@@ -10,6 +10,7 @@
 .portfolio-widget-gallery .portfolio-gallery-size-mark i[data-active=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
 .portfolio-widget-gallery .portfolio-gallery-commit{display:inline-flex;justify-content:center;align-items:center;gap:5px;min-width:36px;height:36px;padding:0 4px;border:0;border-radius:0;color:var(--muted);font-size:12px;background:transparent}
 .portfolio-widget-gallery .portfolio-gallery-commit:hover{color:var(--green)}
+.portfolio-widget-gallery .portfolio-gallery-commit:not([data-gallery-shown=true]){border:1px solid var(--green);border-radius:6px;color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
 .portfolio-widget-gallery .portfolio-widget-gallery-card[data-gallery-size=large]>.portfolio-widget-preview{height:300px;flex-basis:300px}
 .portfolio-widget-gallery .portfolio-widget-gallery-card>.portfolio-widget-preview{transition:none}
 @media(min-width:700px){
@@ -19,3 +20,15 @@
  .portfolio-widget-gallery [data-gallery-widget=allocation][data-gallery-size=large] .donut>div{width:138px;height:138px}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-widget-gallery .portfolio-widget-gallery-card>.portfolio-widget-preview{transition:none}}
+
+/* Configured visibility is separate from the explicit hide/move action. */
+.portfolio-widget-gallery .portfolio-gallery-visible-status{display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--green);font-size:11px;font-weight:400;white-space:nowrap;vertical-align:middle}
+
+/* Preview and placement share one readable action area; no behavior owner changes. */
+.portfolio-widget-gallery .portfolio-gallery-placement-reading{flex-wrap:wrap;gap:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--green) 4%,transparent)}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-size-label{flex:1 1 140px;min-width:0;line-height:1.5}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-location-copy{min-width:0;overflow-wrap:anywhere}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-size-label>svg,.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-size-mark{flex-shrink:0}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-commit{box-sizing:border-box;flex:0 1 auto;max-width:100%;min-width:44px;min-height:44px;height:auto;padding:8px 10px;line-height:1.5;white-space:normal}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-commit>span{min-width:0;overflow-wrap:anywhere}
+.portfolio-widget-gallery .portfolio-gallery-placement-reading .portfolio-gallery-commit>svg{flex-shrink:0}

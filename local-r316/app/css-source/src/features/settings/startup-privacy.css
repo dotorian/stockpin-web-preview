@@ -1,0 +1,8 @@
+.private-privacy-indicator {display:flex;justify-content:center;padding:24px 0 20px;}
+.private-privacy-indicator button.privacy-toggle-large {width:104px;height:104px;min-width:104px;min-height:104px;padding:16px;color:var(--text);}
+.private-privacy-indicator button.privacy-toggle-large .app-icon,.private-privacy-indicator button.privacy-toggle-large svg {width:72px;height:72px;}
+.setting-startup-privacy-row [role=group] {display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.setting-startup-privacy-row small {flex-basis:100%;font-size:12px;line-height:1.6;color:var(--text);}
+.setting-startup-privacy-row button {min-height:44px;min-width:64px;}
+.setting-startup-privacy-row button[aria-pressed=true] {border-color:var(--green);color:var(--green);}
+.setting-privacy-row strong small {display:block;font-size:12px;font-weight:400;margin-top:6px;}

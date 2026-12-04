@@ -263,6 +263,9 @@ sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em
 .writing-editor button:is(:hover,:focus-visible) > .writing-format-hint { transform:translate(-50%,0); }
 .writing-editor .writing-block-tools > .editor-popover-trigger > .journal-action-tooltip { position:absolute; top:auto; bottom:calc(100% + 6px); left:50%; right:auto; width:max-content; padding:4px 8px; font-size:12px; line-height:18px; background:var(--bg); border:1px solid var(--green); border-radius:4px; pointer-events:none; visibility:hidden; opacity:0; transform:translate(-50%,3px); transition:opacity 140ms ease,transform 140ms ease; }
 .writing-editor .writing-block-tools > .editor-popover-trigger:is(:hover,:focus-visible) > .journal-action-tooltip { visibility:visible; opacity:1; transform:translate(-50%,0); }
+/* Keep the operation hint inside the document's left reading clip. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools > .editor-popover-trigger > .journal-action-tooltip { left:0; transform:translateY(3px); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools > .editor-popover-trigger:is(:hover,:focus-visible) > .journal-action-tooltip { transform:translateY(0); }
 @keyframes writing-menu-enter { from { opacity:0; transform:translateY(var(--writing-menu-offset)); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) {
  .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel { animation:none; }
@@ -279,3 +282,22 @@ sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em
   overflow-wrap:anywhere;
   word-break:normal;
 }
+
+/* 사용자 피드백: 정렬은 한 줄 아이콘, 삭제만 위험색. 기존 명령·44px hit·스크롤 보존. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-paragraph-alignment { display:grid; grid-template-columns:repeat(4,minmax(44px,1fr)); gap:2px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-paragraph-alignment > button { justify-content:center; width:auto; min-width:44px; min-height:44px; padding:6px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button.writing-delete-block { color:var(--danger, rgb(240 94 113)); }
+
+/* 문맥 피드백: 오래된 선택 표식보다 실제 메뉴 열림·hover·focus가 우선한다. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"] { color:var(--muted); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"]:is(:hover,:focus-visible) { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="true"] { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"]:not(:hover):not(:focus-within) > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"] { opacity:0; }
+.journal-surface.manual-journal-draft .writing-editor .writing-menu > button:enabled:is(:hover,:focus-visible) { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-menu > button:enabled:is(:hover,:focus-visible) > .writing-command-icon { color:inherit; }
+
+/* 블록 메뉴의 작업 명령은 한 행, 삭제는 별도 행. 기존 이름·44px hit 유지. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions { display:grid; grid-template-columns:repeat(3,minmax(44px,1fr)); gap:2px; align-items:stretch; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > button { flex-direction:column; justify-content:center; width:auto; min-width:44px; min-height:44px; height:auto; gap:2px; padding:4px; overflow-wrap:anywhere; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-delete-block { grid-column:1/-1; flex-direction:row; justify-content:flex-start; gap:8px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-menu-separator { grid-column:1/-1; margin-block:3px; }

@@ -165,3 +165,16 @@
 .manual-stored-review > .linked-reconcile-columns { min-height:0;overflow:auto;scrollbar-gutter:stable; }
 .manual-stored-review .linked-reconcile-columns > section { padding:0;border:0; }
 .manual-stored-review img { max-width:100%; }
+
+/* 原206 #20/47: 본문 좌우 대칭 여백과 이탈 행동 위계. */
+.journal-surface.manual-journal-draft .manual-editor-content{box-sizing:border-box;min-width:0;padding-inline:56px}
+@media(max-width:600px){.journal-surface.manual-journal-draft .manual-editor-content{padding-inline:16px}}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review){box-sizing:border-box;width:min(30rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--border);border-radius:16px;padding:24px;background:var(--bg);color:var(--text)}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) h2{font-size:18px;line-height:1.5;margin:0 0 12px;overflow-wrap:anywhere}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) p{line-height:1.65;overflow-wrap:anywhere}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:transparent;color:var(--text);font:inherit;white-space:normal}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions button:first-child{grid-column:1 / -1}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions svg{width:18px;height:18px;flex:none}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions .journal-leave-preserve{border-color:var(--green);color:var(--green)}
+.manual-journal-draft .journal-leave-dialog:not(.linked-reconcile-dialog):not(.manual-stored-review) .journal-leave-actions .journal-leave-discard{color:var(--gain,#e05a5a)}

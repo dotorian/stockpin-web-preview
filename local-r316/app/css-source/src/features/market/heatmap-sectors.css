@@ -5,12 +5,20 @@
 .market-heatmap-help summary { cursor: pointer; width: fit-content; }
 .market-heatmap-help p { margin: 8px 0; }
 .market-sector-map{position:relative;width:100%;height:540px;isolation:isolate}
-.market-sector-block{position:absolute;display:flex;flex-direction:column;min-width:0;min-height:0;padding:2px;box-sizing:border-box;overflow:hidden}
+.market-sector-block{position:absolute;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;box-sizing:border-box;overflow:hidden;container:market-sector / size}
 .market-sector-block>header{display:flex;align-items:center;justify-content:space-between;flex:0 0 32px;gap:4px;min-width:0;padding:0 12px;background:var(--bg-raised,#242729)}
+.market-sector-picker{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;padding:6px 0 10px}
+.market-sector-picker>span{color:var(--text-muted);font-size:var(--font-body)}
+.market-sector-picker>.single-choice{width:min(100%,380px);min-width:0}
+.market-sector-picker .single-choice-trigger{width:100%;min-width:0;max-width:100%}
+.market-sector-picker .single-choice-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .market-sector-block>header h3{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0}
 .market-sector-block>header button{flex:none;min-height:28px;padding:2px 0;font-size:12px;background:none;border:0;white-space:nowrap;color:var(--text,#ddd)}
 .market-sector-block>.market-treemap{flex:1;height:auto;min-height:0}
-.market-sector-block .market-treemap>button{border-width:1px;gap:3px;padding:2px}
+.market-sector-block .market-treemap>button{border:0;gap:3px;padding:0;min-width:0;min-height:0;box-shadow:inset 0 0 0 1px var(--bg)}
+/* Small groups keep their weighted tile area; the full industry remains in the picker and accessible label. */
+@container market-sector (max-height: 95px){.market-sector-block>header{display:none}}
+@container market-sector (max-width: 159px){.market-sector-block>header{display:none}}
 .market-sector-block .market-treemap>button strong{font-size:clamp(11px,1.25vw,18px);white-space:nowrap;word-break:normal;overflow-wrap:normal}
 .market-sector-block .market-treemap>button span{font-size:11px}
 .market-heatmap-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -33,3 +41,20 @@
 @container market-tile (min-width: 72px) and (min-height: 64px) {
  .market-sector-block .market-treemap>button>strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* 5589: TradingView 정보 위계만 참고. 국내 상승/하락색과 실제 단일 부호 분류는 유지한다. */
+.market-sector-map,.market-map-legend { --heatmap-legend-up:#733a40; --heatmap-legend-down:#334e75; --heatmap-legend-flat:#242a28; }
+.market-map-legend { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; margin:8px 0; color:var(--muted,#aaa); font-size:12px; line-height:18px; min-width:0; }
+.market-map-legend > p { margin:0; overflow-wrap:anywhere; }
+.market-map-legend-keys { display:flex; flex-wrap:wrap; gap:6px 10px; }
+.market-map-legend-key { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.market-map-legend-key::before { content:""; display:inline-block; width:12px; height:12px; border:1px solid var(--border,#444); }
+/* New bands use the exact same immutable palette as tiles; legacy sign-only fallback stays below. */
+.market-map-legend-key[data-heatmap-band]::before { display:none; }
+.market-map-legend-swatch { display:inline-block; width:12px; height:12px; border:1px solid var(--border,#444); flex:none; }
+.market-sector-map .market-treemap > button[data-direction="up"],.market-map-legend-key[data-direction="up"]::before { background:var(--heatmap-legend-up); }
+.market-sector-map .market-treemap > button[data-direction="down"],.market-map-legend-key[data-direction="down"]::before { background:var(--heatmap-legend-down); }
+.market-sector-map .market-treemap > button[data-direction="flat"],.market-map-legend-key[data-direction="flat"]::before { background:var(--heatmap-legend-flat); }
+.market-sector-map .market-treemap > button[data-direction="unknown"],.market-map-legend-key[data-direction="unknown"]::before { background-color:var(--heatmap-legend-flat); background-image:repeating-linear-gradient(135deg,transparent 0,transparent 4px,#ffffff1a 4px,#ffffff1a 6px); }
+.market-sector-map .market-treemap > button:hover { filter:none; box-shadow:inset 0 0 0 2px var(--green,#49ae78); }
+.market-sector-map .market-treemap > button:focus-visible { box-shadow:inset 0 0 0 2px var(--green,#49ae78); }

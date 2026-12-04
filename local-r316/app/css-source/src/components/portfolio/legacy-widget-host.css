@@ -1,3 +1,6 @@
 /* The owning portal positions a 28px grip at left:0. Keep title text outside that hit target; inert gallery cards have no grip. */
 .portfolio-widget-frame [data-legacy-widget]>section>header,
 .portfolio-widget-frame [data-legacy-widget]>section>h3{padding-left:34px;box-sizing:border-box}
+/* Masked direct titles share the existing 28px grip line box; normal renderer headers stay unchanged. */
+.portfolio-widget-frame [data-legacy-widget="daily-return"]>section>h3,
+.portfolio-widget-frame [data-legacy-widget="correlation"]>section>h3{line-height:28px}
