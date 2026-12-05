@@ -1,7 +1,7 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
 import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-Dcn04_8h.js";
 import { t as require_react_dom } from "./react-dom-nr6wUBgj.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-s1hkIu5l.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CfXRAjZi.js";
 //#region ../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
@@ -10851,7 +10851,7 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_production();
 }));
 //#endregion
-//#region ../editor-focus-public-deploy-v1/source/src/styles.css
+//#region ../dashboard-assets-public-deploy-v1/source/src/styles.css
 function init_styles() {
 	return (init_styles = __esmMin((() => {
 		{
@@ -10863,7 +10863,7 @@ function init_styles() {
 	})))();
 }
 //#endregion
-//#region ../editor-focus-public-deploy-v1/source/web-entry.tsx
+//#region ../dashboard-assets-public-deploy-v1/source/web-entry.tsx
 function BackupDownloadControls() {
 	const state = import_react.useSyncExternalStore(backupTransport.subscribe, backupTransport.getSnapshot, backupTransport.getSnapshot);
 	const [failed, setFailed] = import_react.useState(null);
@@ -10929,25 +10929,25 @@ function init_web_entry() {
 		} });
 		navigator.sendBeacon = () => false;
 		initializeTheme();
-		({NormalAliasApp: App} = await import("./NormalAliasApp-BbwKHWPB.js"));
-		({InstrumentDetails} = await import("./InstrumentDetails-BYF4VhAm.js"));
-		({nativeInstrumentChartLibrary} = await import("./nativeInstrumentChartLibrary-BPCcvRD4.js"));
-		({bundledCompanyFactsForPosition} = await import("./bundledCompanyReference-Cx0mxZ_Z.js"));
-		({createDemoSnapshot} = await import("./portfolio-BevgzN3k.js"));
-		({createPortfolioWidgetDemo} = await import("./portfolioWidgetPresentation-klpyJ1Uy.js"));
+		({NormalAliasApp: App} = await import("./NormalAliasApp-CgH2JJWV.js"));
+		({InstrumentDetails} = await import("./InstrumentDetails-DMfBKbgh.js"));
+		({nativeInstrumentChartLibrary} = await import("./nativeInstrumentChartLibrary-0E1_lThx.js"));
+		({bundledCompanyFactsForPosition} = await import("./bundledCompanyReference-BXIowLfM.js"));
+		({createDemoSnapshot} = await import("./portfolio-BvCQdJg8.js"));
+		({createPortfolioWidgetDemo} = await import("./portfolioWidgetPresentation-BLM2pOYN.js"));
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
-			import("./portfolio-DnVimFO4.js"),
-			import("./journal-C-4BC1xN.js"),
-			import("./initialize-on-open-CouwDyoT.js"),
-			import("./state-CZvN-w7u.js"),
-			import("./manualPersistence-GQUDu-kv.js"),
-			import("./backup-codec-B3dOuiJE.js"),
-			import("./display-preferences-ZwOTHY3H.js"),
-			import("./backup-b_CQp9px.js"),
-			import("./transport-CU9QBZce.js")
+			import("./portfolio-E6TI2DPm.js"),
+			import("./journal-Bv-A50Ps.js"),
+			import("./initialize-on-open-Dcz5SA9k.js"),
+			import("./state-BjkfZyhA.js"),
+			import("./manualPersistence-jaekLe3T.js"),
+			import("./backup-codec-vzBZ8ASr.js"),
+			import("./display-preferences-Dwo8H5sN.js"),
+			import("./backup-KxancNX3.js"),
+			import("./transport-Dnvu6JmA.js")
 		]);
-		({WebDemoConnections} = await import("./WebDemoConnections-DPSEy14f.js"));
-		({createDemoAliasStore, createWebDemoConnectionsStore} = await import("./WebDemoConnectionsState-DeYrVVep.js"));
+		({WebDemoConnections} = await import("./WebDemoConnections-rY3OTlrp.js"));
+		({createDemoAliasStore, createWebDemoConnectionsStore} = await import("./WebDemoConnectionsState-IV3ju0wo.js"));
 		connectionAliasStore = (() => {
 			try {
 				return createDemoAliasStore(window.localStorage);
@@ -10972,25 +10972,25 @@ function init_web_entry() {
 			if (typeof label !== "string" || !label) throw Error("Missing demo account presentation");
 			return [aliasId, label];
 		}));
-		({WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample} = await import("./WebDemoTradeNotice-BVeJRvT6.js"));
-		({initializeDemoJournal} = await import("./demo-initialization-Cn72v-FQ.js"));
-		({PublicReferenceMarket, loadCapturedCurrentReference} = await import("./public-reference-BVNgC6Kk.js"));
-		({WebBitcoinGauge} = await import("./WebBitcoinGauge-rK9PXDNG.js"));
-		({VixSnapshotGauge} = await import("./VixSnapshotGauge-ggAteeOa.js"));
-		({CnnArchiveGauge} = await import("./CnnArchiveGauge-DA0kX_j5.js"));
-		({PersonalIndexSnapshots} = await import("./PersonalIndexSnapshots-BIIGcY6s.js"));
+		({WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample} = await import("./WebDemoTradeNotice-44PicPTK.js"));
+		({initializeDemoJournal} = await import("./demo-initialization-c22rl-no.js"));
+		({PublicReferenceMarket, loadCapturedCurrentReference} = await import("./public-reference-DRVaaHkX.js"));
+		({WebBitcoinGauge} = await import("./WebBitcoinGauge-B7fs2FiM.js"));
+		({VixSnapshotGauge} = await import("./VixSnapshotGauge-D41tKi-y.js"));
+		({CnnArchiveGauge} = await import("./CnnArchiveGauge-CS7vBsY_.js"));
+		({PersonalIndexSnapshots} = await import("./PersonalIndexSnapshots-BVd2VQ5q.js"));
 		currentPublicReference = null;
 		try {
 			currentPublicReference = await loadCapturedCurrentReference();
 		} catch {}
-		({createRemainingMarketReceiptNotice: createMarketReceiptNotice} = await import("./marketRemainingReceiptSupply-DKjIqMTx.js"));
-		({MarketReceivedNotice} = await import("./MarketReceiptNoticePanel--3i_7tCe.js"));
+		({createRemainingMarketReceiptNotice: createMarketReceiptNotice} = await import("./marketRemainingReceiptSupply-CKYEWYrZ.js"));
+		({MarketReceivedNotice} = await import("./MarketReceiptNoticePanel-Br_AR7tc.js"));
 		marketReceiptNotice = createMarketReceiptNotice(currentPublicReference);
-		({createBitcoinReceiptProjection} = await import("./bitcoinReceiptProjection-BAcy5i7x.js"));
-		({BitcoinReceiptNotice} = await import("./BitcoinReceiptNotice-C7x7aAut.js"));
+		({createBitcoinReceiptProjection} = await import("./bitcoinReceiptProjection-g2JiQ7MW.js"));
+		({BitcoinReceiptNotice} = await import("./BitcoinReceiptNotice-CASK-MrV.js"));
 		bitcoinReceiptProjection = createBitcoinReceiptProjection();
-		({PublicMarketWidget} = await import("./PublicMarketWidget-BYBr1MAC.js"));
-		({PublicHeatmapExplorer} = await import("./PublicHeatmapExplorer-BBvfYUuQ.js"));
+		({PublicMarketWidget} = await import("./PublicMarketWidget-BDd33Kc2.js"));
+		({PublicHeatmapExplorer} = await import("./PublicHeatmapExplorer-DWv69ZoM.js"));
 		repository = createMemoryRepository();
 		journalCommand = createJournalCommand({ repository });
 		await initializeDemoJournal(journalCommand, WEB_DEMO_TRADES.slice(0, 2).map(webDemoTradeExample));
@@ -11101,7 +11101,7 @@ function init_web_entry() {
 				onAccountAliasesChange: onAliasesChange
 			})
 		});
-		({BrandDisplayProvider} = await import("./BrandDisplayContext-DNwewj_w.js"));
+		({BrandDisplayProvider} = await import("./BrandDisplayContext-Cqi2jx4I.js"));
 		(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandDisplayProvider, {
 			mode: document.documentElement.dataset.brandDisplay === "text-only" ? "text-only" : "original",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, { preview })
