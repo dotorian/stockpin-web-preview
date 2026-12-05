@@ -2384,3 +2384,19 @@ button:focus-visible > .icon-tooltip {
     flex-shrink: 0;
   }
 }
+
+/* Immediate page gutters. Existing role widths and inner reader/writer insets stay intact. */
+[data-web-preview="true"].app-shell .workspace > main[data-page],
+[data-web-preview="true"].app-shell .workspace > .workspace-breadcrumbs{
+  --page-inline-gutter:clamp(24px,4vw,64px);
+}
+[data-web-preview="true"].app-shell .workspace > main[data-page]{padding-inline:var(--page-inline-gutter);}
+[data-web-preview="true"].app-shell .workspace > .workspace-breadcrumbs{padding-inline:max(0px,calc(var(--page-inline-gutter) - var(--space-1)));}
+@media(max-width:640px){
+  [data-web-preview="true"].app-shell .workspace > main[data-page],
+  [data-web-preview="true"].app-shell .workspace > .workspace-breadcrumbs{--page-inline-gutter:clamp(16px,4vw,24px);}
+}
+
+.web-demo-label{display:inline-block;font-size:12px;line-height:18px;color:var(--muted);}
+.web-demo-privacy-note{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--muted);}
+
