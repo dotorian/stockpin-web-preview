@@ -12,8 +12,9 @@ export function clampRect(rect,viewport,reserve=64){
 }
 export function initialRect(viewport,reserve=64){
  const b=limits(viewport,reserve);
- const width=Math.min(1120,viewport.width*.6875,Math.max(0,viewport.height-170)*1.6,b.right-b.left);
- return clampRect({x:(viewport.width-width)/2,y:48,width,height:width/1.6},viewport,reserve);
+ const width=Math.min(1440,viewport.width*.816,b.right-b.left);
+ const height=Math.min(900,viewport.height*.83,b.bottom-b.top);
+ return clampRect({x:(viewport.width-width)/2,y:(viewport.height-height-reserve/2)/2,width,height},viewport,reserve);
 }
 export function expandedRect(viewport,reserve=64){
  const b=limits(viewport,reserve);return {x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top};
