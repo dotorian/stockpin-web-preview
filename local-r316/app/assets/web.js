@@ -10974,11 +10974,11 @@ function init_web_entry() {
 		}));
 		({WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample} = await import("./WebDemoTradeNotice-Dt5y7nAG.js"));
 		({initializeDemoJournal} = await import("./demo-initialization-BfF7ATIT.js"));
-		({PublicReferenceMarket, loadCapturedCurrentReference} = await import("./public-reference-Dd-TzLPa.js"));
+		({PublicReferenceMarket, loadCapturedCurrentReference} = await import("./public-reference-BpEmifw1.js"));
 		({WebBitcoinGauge} = await import("./WebBitcoinGauge-BRqpeZiL.js"));
 		({VixSnapshotGauge} = await import("./VixSnapshotGauge-H9vKNjGp.js"));
 		({CnnArchiveGauge} = await import("./CnnArchiveGauge-ePgl3iUO.js"));
-		({PersonalIndexSnapshots} = await import("./PersonalIndexSnapshots-BqJkuYlL.js"));
+		({PersonalIndexSnapshots} = await import("./PersonalIndexSnapshots-Bom10yH9.js"));
 		currentPublicReference = null;
 		try {
 			currentPublicReference = await loadCapturedCurrentReference();
@@ -10989,8 +10989,8 @@ function init_web_entry() {
 		({createBitcoinReceiptProjection} = await import("./bitcoinReceiptProjection-Bmn2EV9K.js"));
 		({BitcoinReceiptNotice} = await import("./BitcoinReceiptNotice-BFgElWJF.js"));
 		bitcoinReceiptProjection = createBitcoinReceiptProjection();
-		({PublicMarketWidget} = await import("./PublicMarketWidget-D-0SXdni.js"));
-		({PublicHeatmapExplorer} = await import("./PublicHeatmapExplorer-BfyHHBLo.js"));
+		({PublicMarketWidget} = await import("./PublicMarketWidget-GKTqcPx7.js"));
+		({PublicHeatmapExplorer} = await import("./PublicHeatmapExplorer-2OiOcA8D.js"));
 		repository = createMemoryRepository();
 		journalCommand = createJournalCommand({ repository });
 		await initializeDemoJournal(journalCommand, WEB_DEMO_TRADES.slice(0, 2).map(webDemoTradeExample));
