@@ -1,7 +1,12 @@
 .account-scope-picker{position:relative;min-width:0}
 .account-scope-trigger{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:0;background:transparent;color:var(--text);padding:7px 0;font:inherit;font-size:13px;cursor:pointer}
 .account-scope-count{font-variant-numeric:tabular-nums;color:var(--green);font-size:12px}
-.account-scope-trigger .app-icon{color:var(--muted)}
+.account-scope-trigger .app-icon{color:currentColor}
+.account-scope-trigger{color:var(--muted)}
+.account-scope-trigger[aria-expanded="true"],.account-scope-trigger[data-filtered="true"]{color:var(--green)}
+.account-scope-trigger .account-scope-count{color:inherit}
+.account-scope-master{padding-bottom:8px;border-bottom:1px solid var(--border)}
+.account-scope-empty{margin-left:12px;font-size:12px;color:var(--muted)}
 .account-scope-options{position:absolute;z-index:35;top:calc(100% + 4px);left:0;width:max-content;max-width:calc(100vw - 96px);min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;margin:0;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--green);border-radius:6px}
 .account-scope-options>button{align-self:flex-start;padding:0;background:transparent;border:0;color:var(--green);font-size:13px}
 .account-scope-options label{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;line-height:1.5}

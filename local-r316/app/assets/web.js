@@ -1,8 +1,8 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-dIOOiOwr.js";
-import { t as require_react_dom } from "./react-dom-Bjbp5Gls.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-Dv6J3GTR.js";
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-BWefUp4W.js";
+import { t as require_react_dom } from "./react-dom-S6MtlnBu.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CzVIoEyi.js";
+//#region ../../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -257,12 +257,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
+//#region ../../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10837,7 +10837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
+//#region ../../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10857,7 +10857,7 @@ function init_styles() {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css?v=common-residual-v2";
+			l.href = "css-source/src/styles.css?v=release002-00203040-v1";
 			document.head.appendChild(l);
 		}
 	})))();
@@ -10930,35 +10930,35 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-DStMdJp6.js"),
-			import("./InstrumentDetails-DvO9rVQe.js"),
+			import("./NormalAliasApp-CCKuIlDT.js"),
+			import("./InstrumentDetails-R7Qtl5Ee.js"),
 			import("./nativeInstrumentChartLibrary-DEKpfDQF.js"),
-			import("./bundledCompanyReference-BDZ0AijZ.js"),
+			import("./bundledCompanyReference-DHtAWAHb.js"),
 			import("./portfolio-yA6cSWBG.js"),
 			import("./portfolioWidgetPresentation-Qj3wakmA.js"),
-			import("./WebDemoConnections-BhEuISeE.js"),
+			import("./WebDemoConnections-B1J9AchM.js"),
 			import("./WebDemoConnectionsState-BOo-XFGm.js"),
-			import("./WebDemoTradeNotice-DP3TJW2S.js"),
+			import("./WebDemoTradeNotice-B1zFUnrh.js"),
 			import("./demo-initialization-BXvTBtFK.js"),
-			import("./public-reference-DN-oEQq_.js"),
-			import("./WebBitcoinGauge-Bed_6LR_.js"),
-			import("./VixSnapshotGauge-CtsOovuk.js"),
-			import("./CnnArchiveGauge-BRK8y9vn.js"),
-			import("./PersonalIndexSnapshots-CHGt_qf_.js"),
-			import("./marketRemainingReceiptSupply-AUFex4Pl.js"),
-			import("./MarketReceiptNoticePanel-CG49eG3B.js"),
+			import("./public-reference-d_jPnXLd.js"),
+			import("./WebBitcoinGauge-DvrGfO8o.js"),
+			import("./VixSnapshotGauge-C_xPO9zm.js"),
+			import("./CnnArchiveGauge-DSBfm1gF.js"),
+			import("./PersonalIndexSnapshots-DGC6tve8.js"),
+			import("./marketRemainingReceiptSupply-DPVT-fDt.js"),
+			import("./MarketReceiptNoticePanel-D76ckpqZ.js"),
 			import("./bitcoinReceiptProjection-WOf-e8pM.js"),
-			import("./BitcoinReceiptNotice-caC--Wec.js"),
-			import("./PublicMarketWidget-Duz6iykz.js"),
-			import("./PublicHeatmapExplorer-D2FYjVHP.js"),
-			import("./BrandDisplayContext-yLkYab3x.js")
+			import("./BitcoinReceiptNotice-Ch9JmdL6.js"),
+			import("./PublicMarketWidget-BQuCOZRp.js"),
+			import("./PublicHeatmapExplorer-B1w2H0tz.js"),
+			import("./BrandDisplayContext-CV8MTU1U.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
 			import("./portfolio-Der3m9RV.js"),
 			import("./journal-B7qwA0oN.js"),
 			import("./initialize-on-open-DA1z3kHF.js"),
 			import("./state-BxcyTZVq.js"),
-			import("./manualPersistence-BYRbFY0U.js"),
+			import("./manualPersistence-CeXyxci4.js"),
 			import("./backup-codec-B7mbO557.js"),
 			import("./display-preferences-CA2Nyzad.js"),
 			import("./backup-CxA-XtFr.js"),
