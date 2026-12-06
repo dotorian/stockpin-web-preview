@@ -1,4 +1,5 @@
 import { t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react/cjs/react.production.js
 /**
 * @license React
 * react.production.js
@@ -384,9 +385,13 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.version = "19.3.1";
 }));
+//#endregion
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react/index.js
 var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_production();
 }));
+//#endregion
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
 * react-jsx-runtime.production.js
@@ -420,7 +425,10 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 	exports.jsx = jsxProd;
 	exports.jsxs = jsxProd;
 }));
+//#endregion
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react/jsx-runtime.js
 var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
+//#endregion
 export { require_react as n, require_jsx_runtime as t };

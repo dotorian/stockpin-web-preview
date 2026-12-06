@@ -1,5 +1,6 @@
 import { t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
 import { n as require_react } from "./jsx-runtime-D-QAa1jW.js";
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom.production.js
 /**
 * @license React
 * react-dom.production.js
@@ -151,6 +152,8 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.version = "19.3.1";
 }));
+//#endregion
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/index.js
 var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -163,4 +166,5 @@ var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	checkDCE();
 	module.exports = require_react_dom_production();
 }));
+//#endregion
 export { require_react_dom as t };
