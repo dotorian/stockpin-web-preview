@@ -272,3 +272,12 @@
 
 /* 원20 #30/#31: 정상 달력 toolbar가 물려받는 legacy header 가로선만 제거. */
 .journal-surface .manual-record-calendar > .diary-toolbar { border-bottom:0; }
+/* Shared toolbar typography, first-week rule and reversible inline search. */
+.journal-surface .manual-record-calendar .diary-height-toggle,.journal-surface .manual-record-calendar #diary-filter { min-height:44px;font-size:14px;line-height:20px;align-items:center;gap:6px; }
+.manual-record-calendar .manual-record-weekday { border-bottom:1px solid var(--border); }
+.journal-surface .manual-record-calendar .diary-search-control { height:44px;align-items:center; }
+.journal-surface .manual-record-calendar .diary-search-control[data-open="true"] .manual-diary-search { height:44px;box-sizing:border-box;display:flex;align-items:center;border-top:1px solid transparent;border-bottom:1px solid var(--green); }
+.journal-surface .manual-record-calendar .diary-search-control .manual-diary-search input { height:44px;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:transparent;font:inherit;font-size:14px;line-height:20px; }
+.journal-surface .manual-record-calendar .diary-search-control .manual-diary-search input:focus-visible { outline:0; }
+.journal-surface .manual-record-calendar .diary-search-control:focus-within .manual-diary-search { border-bottom:1px solid var(--green); }
+

@@ -38,3 +38,14 @@ th:not(:first-child) .table-sort { justify-content:flex-end; }
 .portfolio-widgets .market-indicators header{flex-wrap:wrap;gap:8px}
 .portfolio-widgets .market-indicator-values{gap:24px}
 @media(min-width:1250px){.dashboard-grid:has(.allocation-section){grid-template-columns:minmax(0,1fr) 288px}}
+/* Current dashboard: inset horizontal rules meet the allocation partition. */
+.portfolio-toolbar::after,.holdings-section::before { left:0; }
+[data-web-preview="true"] .portfolio-toolbar:not([hidden]) { margin-bottom:0; }
+.dashboard-grid:has(>.dashboard-main)>.dashboard-aside { border-left:1px solid var(--border); }
+.holdings-heading-currency { display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;min-width:0; }
+.holdings-heading-currency .currency-toggle { display:inline-flex;align-items:center;gap:2px;flex:none;padding:1px;border:1px solid var(--border);border-radius:999px; }
+.holdings-heading-currency .currency-toggle>button { box-sizing:border-box;min-width:32px;min-height:32px;padding:2px 6px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px; }
+.holdings-heading-currency .currency-toggle>button[aria-pressed="true"] { color:var(--green); }
+.holdings-heading-currency .currency-toggle>button:focus-visible { outline:1px solid var(--green);outline-offset:3px; }
+.allocation-legend .allocation-cash-value { display:block;margin:3px 0 0 14px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums; }
+
