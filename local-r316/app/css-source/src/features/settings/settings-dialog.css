@@ -96,7 +96,7 @@
 }
 /* 첫 분류의 위/왼쪽이 scrollport 경계여도 같은 2px 초점선을 버튼 안에 보존한다. */
 .settings-dialog .settings-categories > button:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--text);
   outline-offset: -2px;
 }
 .settings-layout .setting-row {

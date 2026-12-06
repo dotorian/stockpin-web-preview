@@ -31,7 +31,11 @@ shield.setAttribute('aria-hidden','true');document.body.append(shield);
 function paint(){
  const hidden=state==='closed'||state==='minimized';
  frame.dataset.state=state;frame.hidden=hidden;restore.hidden=!hidden;caption.hidden=hidden;
- strip.disabled=state!=='open'&&state!=='expanded';
+ const stripHadFocus=document.activeElement===strip;
+ strip.disabled=state!=='open';
+ strip.tabIndex=state==='open'?0:-1;
+ strip.setAttribute('aria-label',state==='open'?'앱 창 이동 · 방향키로 이동, 두 번 클릭하여 확대 또는 복귀':'확대 상태에서는 창을 이동할 수 없습니다');
+ if(strip.disabled&&stripHadFocus)expand.focus({preventScroll:true});
  for(const h of handles)h.hidden=state!=='open';
  expand.setAttribute('aria-pressed',String(state==='expanded'));
  expand.setAttribute('aria-label',state==='expanded'?'프리뷰 원래 크기':'프리뷰 확대');

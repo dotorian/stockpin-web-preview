@@ -1,0 +1,31 @@
+/* Role geometry only; financial calculations and page-specific content are untouched. */
+:root{--surface-information-radius:4px;--surface-selection-radius:6px;--surface-confirmation-width:420px;--surface-confirmation-radius:10px;--surface-settings-width:720px;--surface-settings-radius:12px;}
+:root body :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--text);outline-offset:2px;}
+:root body .settings-categories button:focus-visible{outline-offset:-2px;}
+:root body :is(.window-compose,.workspace-compose-back,.breadcrumb-back,.journal-back-button){border-color:transparent;box-shadow:none;}
+:root body :is(.window-compose,.workspace-compose-back,.breadcrumb-back,.journal-back-button):not(:focus-visible){outline:0;}
+dialog.settings-dialog,dialog.portfolio-widget-gallery{box-sizing:border-box;width:min(720px,calc(100vw - 48px));max-width:none;height:min(560px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);}
+.settings-dialog-header,dialog.portfolio-widget-gallery>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:0;border:0;background:transparent;position:static;}
+.settings-dialog-header h2,dialog.portfolio-widget-gallery>header h2{margin:0;font-size:18px;line-height:1.4;font-weight:500;}
+.settings-dialog-header>button.shared-icon-button,dialog.portfolio-widget-gallery>header>button.shared-icon-button{width:28px;height:28px;min-width:28px;min-height:28px;}
+dialog.portfolio-widget-gallery{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;}
+.settings-surface-layout{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;min-height:0;overflow:hidden;}
+.settings-surface-categories{display:flex;flex-direction:column;gap:4px;overflow:auto;align-self:start;}
+.settings-surface-categories button{min-height:36px;padding:7px 8px;text-align:left;background:transparent;border:0;color:var(--muted);font:inherit;}
+.settings-surface-categories button[aria-current="true"]{color:var(--green);}
+.settings-surface-categories button:focus-visible{outline-offset:-2px;}
+.settings-surface-content{min-width:0;overflow:auto;overscroll-behavior:contain;padding:2px;scrollbar-gutter:stable;}
+.portfolio-widget-gallery .portfolio-widget-gallery-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0;}
+.widget-gallery-slot{display:contents;}.widget-gallery-slot[hidden]{display:none;}
+:root body dialog.journal-leave-dialog[data-common-surface="confirmation"],
+:root body .manual-journal-draft dialog.journal-leave-dialog[data-common-surface="confirmation"]{box-sizing:border-box;width:min(var(--surface-confirmation-width),calc(100vw - 40px));padding:20px;border:1px solid var(--border);border-radius:var(--surface-confirmation-radius);background:var(--bg);}
+.stock-search-results{border-radius:var(--surface-selection-radius);}
+@media(max-width:560px){dialog.settings-dialog,dialog.portfolio-widget-gallery{width:calc(100vw - 24px);padding:16px;}.settings-surface-layout{grid-template-columns:104px minmax(0,1fr);gap:12px;}}
+@media(pointer:coarse){.settings-dialog-header>button.shared-icon-button,dialog.portfolio-widget-gallery>header>button.shared-icon-button{width:44px;height:44px;min-width:44px;min-height:44px;}.settings-surface-categories button{min-height:44px;}}
+
+dialog.settings-dialog .settings-layout{grid-template-columns:132px minmax(0,1fr);gap:20px;}
+
+/* 작성 돌아가기만 공통 컴팩트 제어를 소비한다. 원래 callback·초점 규칙은 유지. */
+:root body .manual-draft-toolbar > button.journal-icon-action[aria-label="돌아가기"]{box-sizing:border-box;flex:0 0 28px;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;}
+:root body .manual-draft-toolbar > button.journal-icon-action[aria-label="돌아가기"]>svg{width:18px;height:18px;}
+@media(pointer:coarse){:root body .manual-draft-toolbar > button.journal-icon-action[aria-label="돌아가기"]{flex-basis:44px;width:44px;height:44px;min-width:44px;min-height:44px;}}

@@ -1,34 +1,16 @@
-/* Shared geometry only; use the existing theme and AppIcon tokens. */
-button.shared-icon-button,
-.reference-rate-details > header button.shared-icon-button {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 140ms ease-out;
+/* Glyph size, hit target and sibling spacing are independent. */
+button.shared-icon-button,.reference-rate-details > header button.shared-icon-button {
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+ width:28px;height:28px;min-width:28px;min-height:28px;padding:0;border:0;border-radius:0;
+ background:transparent;color:var(--muted);cursor:pointer;transition:color 140ms ease-out;
 }
-button.shared-icon-button:is(:hover, :focus-visible) {
-  background: transparent;
-  color: var(--bright);
-}
-button.shared-icon-button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-button.shared-icon-button:disabled {
-  cursor: not-allowed;
-  opacity: .55;
-}
-@media (max-width: 680px) {
-  button.shared-icon-button,
-.reference-rate-details > header button.shared-icon-button { width: 36px; height: 36px; }
-}
+button.shared-icon-button:is(:hover,:focus-visible){background:transparent;color:var(--bright);}
+button.shared-icon-button:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
+button.shared-icon-button:disabled{cursor:not-allowed;opacity:.55;}
+.shared-icon-actions{display:inline-flex;align-items:center;gap:8px;}
+@media(pointer:coarse){button.shared-icon-button,.reference-rate-details > header button.shared-icon-button{width:44px;height:44px;min-width:44px;min-height:44px;}}
+
+/* Existing normal App callers; no shell/drag geometry or titlebar height change. */
+.window-toolbar > button.icon-button{box-sizing:border-box;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;}
+.window-toolbar > button.icon-button>svg{width:18px;height:18px;}
+@media(pointer:coarse){.window-toolbar > button.icon-button{width:44px;height:44px;min-width:44px;min-height:44px;}}
