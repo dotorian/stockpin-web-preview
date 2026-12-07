@@ -18,3 +18,7 @@
 .metric-history-detail circle { fill:var(--green,#49ae78); }
 .metric-history-axis { display:flex; justify-content:space-between; font-size:12px; }
 .metric-history-detail .reference-detail-values li { gap:16px; flex-wrap:wrap; }
+
+/* Keep the plot and both dates together under the existing sticky title.
+   Only the responsive width changes; SVG coordinates and aspect ratio stay. */
+.metric-history-detail > .metric-history-plot { width:min(100%, max(160px, calc((100dvh - 180px) * 1.6))); max-width:100%; margin-inline:auto; }

@@ -1,0 +1,21 @@
+:root{
+ --sp-surface-background:var(--bg);--sp-modal-border:1px solid var(--border);--sp-popover-border:1px solid var(--green);
+ --sp-surface-font-size:calc(14px * var(--ui-font-scale,1));--sp-surface-line-height:1.5;
+ --sp-information-radius:6px;--sp-information-padding:12px;--sp-information-width:320px;
+ --sp-menu-radius:6px;--sp-menu-padding:8px;--sp-menu-width:320px;
+ --sp-selection-radius:6px;--sp-selection-padding:12px;--sp-selection-width:360px;
+ --sp-confirmation-radius:10px;--sp-confirmation-padding:20px;--sp-confirmation-width:420px;
+ --sp-settings-radius:12px;--sp-settings-padding:20px;--sp-settings-width:720px;
+ --sp-detail-radius:12px;--sp-detail-padding:20px;--sp-detail-width:960px;
+ --sp-notification-radius:4px;--sp-notification-padding:8px 12px;--sp-notification-width:420px;
+ --sp-surface-heading:calc(18px * var(--ui-font-scale,1));--sp-surface-gap:12px;
+}
+/* Only explicit role-component consumers. No global dialog/section repaint. */
+.sp-surface:not([data-surface-exception])>header h2,.sp-surface:not([data-surface-exception])>h2{font-size:var(--sp-surface-heading);line-height:1.4;}
+.sp-surface button:focus-visible{outline:2px solid var(--text);outline-offset:-2px;}
+.sp-surface[data-surface-role="selection"].diary-filter-popover{width:max-content;min-width:260px;overflow:auto;}
+.diary-filter-popover.sp-surface .diary-filter-options{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;}
+.diary-filter-popover.sp-surface .diary-filter-options label{display:inline-flex;gap:6px;align-items:center;margin:0;}
+.diary-filter-popover.sp-surface section{margin:0;padding:8px 0;}
+.diary-filter-popover.sp-surface h3{margin:0 0 8px;font-size:inherit;}
+@media(prefers-reduced-motion:reduce){.sp-surface{animation:none;transition:none;scroll-behavior:auto;}}

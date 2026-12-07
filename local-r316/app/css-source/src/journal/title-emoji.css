@@ -23,3 +23,9 @@
 .journal-surface.manual-journal-draft .manual-title-emoji-picker input[type=search] { width:100%; min-width:0; box-sizing:border-box; font-size:13px; font-weight:400; line-height:1.4; }
 
 .journal-surface.manual-journal-draft .manual-title-actions .manual-title-emoji-choices button { min-width:0; padding:5px 0; min-height:32px; font-size:22px; text-align:center; }
+
+/* One scroll owner for the long emoji catalogue; search and categories stay. */
+.manual-title-actions .title-emoji-popover > .editor-popover-panel { display:flex; flex-direction:column; }
+.manual-title-emoji-picker { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
+.manual-title-emoji-picker > :not(.manual-title-emoji-choices) { flex:0 0 auto; }
+.manual-title-emoji-picker > .manual-title-emoji-choices { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; }

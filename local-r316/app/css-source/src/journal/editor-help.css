@@ -26,3 +26,6 @@
  .journal-help-dialog { padding:20px; }
  .journal-help-dialog .journal-editor-help-content { grid-template-columns:1fr; gap:24px; }
 }
+
+/* Keep the short limit phrase intact, not the surrounding paragraph. */
+.journal-editor-help-foot .journal-help-atomic { white-space:nowrap; }
