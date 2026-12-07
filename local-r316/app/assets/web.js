@@ -1,8 +1,8 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-BhGQCNfS.js";
-import { t as require_react_dom } from "./react-dom-DKGyVjwO.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-Cch3pYYc.js";
-//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-D-QAa1jW.js";
+import { t as require_react_dom } from "./react-dom-Ci3FjRz5.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CWJbFWGq.js";
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -257,12 +257,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10837,7 +10837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
+//#region ../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10851,19 +10851,19 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_production();
 }));
 //#endregion
-//#region ../web-source/src/styles.css
+//#region ../../50-v7-integration-20261207/web-source/src/styles.css
 function init_styles() {
 	return (init_styles = __esmMin((() => {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css";
+			l.href = "css-source/src/styles.css?v=integrated50-audit-20261207-v1";
 			document.head.appendChild(l);
 		}
 	})))();
 }
 //#endregion
-//#region ../web-source/web-entry.tsx
+//#region ../../50-v7-integration-20261207/web-source/web-entry.tsx
 function BackupDownloadControls() {
 	const state = import_react.useSyncExternalStore(backupTransport.subscribe, backupTransport.getSnapshot, backupTransport.getSnapshot);
 	const [failed, setFailed] = import_react.useState(null);
@@ -10930,39 +10930,39 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CmMYTYKY.js"),
-			import("./InstrumentDetails-184WTLOg.js"),
-			import("./nativeInstrumentChartLibrary-vd6akowe.js"),
-			import("./bundledCompanyReference-Kr--OzZm.js"),
-			import("./portfolio-DZUDRfXl.js"),
-			import("./portfolioWidgetPresentation-BEZiC6Mi.js"),
-			import("./WebDemoConnections-By1XpTZ4.js"),
-			import("./WebDemoConnectionsState-BdwMUOrM.js"),
-			import("./WebDemoTradeNotice-CUQy5xc_.js"),
-			import("./demo-initialization-CQw-4MAm.js"),
-			import("./public-reference-DuSnWPRQ.js"),
-			import("./WebBitcoinGauge-C6HCrv3g.js"),
-			import("./VixSnapshotGauge-DS7V1IsB.js"),
-			import("./CnnArchiveGauge-Cis4XhxK.js"),
-			import("./PersonalIndexSnapshots-B69RYA23.js"),
-			import("./marketRemainingReceiptSupply-BguAinBB.js"),
-			import("./MarketReceiptNoticePanel-DBPCL-6v.js"),
-			import("./bitcoinReceiptProjection-CzMMIPPM.js"),
-			import("./BitcoinReceiptNotice-CzDV3y5U.js"),
-			import("./PublicMarketWidget-Ca6NRUvi.js"),
-			import("./PublicHeatmapExplorer-C5w-II5g.js"),
-			import("./BrandDisplayContext-Bltq7Rfa.js")
+			import("./NormalAliasApp-Dnn8Ly5J.js"),
+			import("./InstrumentDetails-CxoChedb.js"),
+			import("./nativeInstrumentChartLibrary-DZmEePbu.js"),
+			import("./bundledCompanyReference-BvXBVxAk.js"),
+			import("./portfolio-DXYN96B-.js"),
+			import("./portfolioWidgetPresentation-nUIwj2Bg.js"),
+			import("./WebDemoConnections-BFA0fw7c.js"),
+			import("./WebDemoConnectionsState-DqpU8uk1.js"),
+			import("./WebDemoTradeNotice-CkG3WF0R.js"),
+			import("./demo-initialization-CqAFmPvN.js"),
+			import("./public-reference-BVCMdKYY.js"),
+			import("./WebBitcoinGauge-DfJw0kpL.js"),
+			import("./VixSnapshotGauge-BZl-ij95.js"),
+			import("./CnnArchiveGauge-1gUHrv00.js"),
+			import("./PersonalIndexSnapshots-BdXunpnJ.js"),
+			import("./marketRemainingReceiptSupply-VdxIzzdb.js"),
+			import("./MarketReceiptNoticePanel-BS7nNjoR.js"),
+			import("./bitcoinReceiptProjection-BvXwSGLa.js"),
+			import("./BitcoinReceiptNotice-B6VuE6eA.js"),
+			import("./PublicMarketWidget-CYXa2xXl.js"),
+			import("./PublicHeatmapExplorer-BIvuoXgK.js"),
+			import("./BrandDisplayContext-DAtUbZDc.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
-			import("./portfolio-DQHX8v_T.js"),
-			import("./journal-HtYIVjCC.js"),
-			import("./initialize-on-open-CQ-6GauV.js"),
-			import("./state-C072ZOw4.js"),
-			import("./manualPersistence-8K41XGru.js"),
-			import("./backup-codec-Bb8U8ASk.js"),
-			import("./display-preferences-DHQ2WHvB.js"),
-			import("./backup-DG4NisYm.js"),
-			import("./transport-BG0MWqoP.js")
+			import("./portfolio-CpG3EN2j.js"),
+			import("./journal-BzxynIX_.js"),
+			import("./initialize-on-open-DoT5veoF.js"),
+			import("./state-CIg58snx.js"),
+			import("./manualPersistence-DytnWrp8.js"),
+			import("./backup-codec-D7xW0f_K.js"),
+			import("./display-preferences-DOahGl42.js"),
+			import("./backup-BApjhqK4.js"),
+			import("./transport-UkA80vy8.js")
 		]);
 		connectionAliasStore = (() => {
 			try {

@@ -5,3 +5,6 @@
 .workspace-compose-back:focus-visible{outline:1px solid var(--green);outline-offset:2px;}
 .workspace-compose-back{position:relative;flex-shrink:0;}
 :root[data-theme="light"] .workspace-compose-action:not(:hover):not(:focus-visible){color:var(--text);}
+
+/* The existing Back action remains reachable while trade examples scroll. */
+.workspace-compose-picker-header { position:sticky; top:-8px; z-index:1; margin-top:-8px; padding-top:8px; background:var(--bg); }

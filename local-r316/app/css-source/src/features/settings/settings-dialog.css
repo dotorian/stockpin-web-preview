@@ -235,3 +235,12 @@
 .settings-info-links { margin:var(--space-2) 0; font-size:13px; }
 .settings-info-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--green); text-underline-offset:3px; }
 .settings-info-links a:focus-visible { outline:1px solid var(--green); outline-offset:2px; }
+
+/* Separate category navigation from the long settings page at every width. */
+dialog.settings-dialog[open] > .settings-layout { overflow:hidden; }
+dialog.settings-dialog[open] > .settings-layout > .settings-categories { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+dialog.settings-dialog[open] > .settings-layout > .settings-section { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+@media (max-width: 480px) {
+ dialog.settings-dialog[open] > .settings-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0, 1fr); }
+ dialog.settings-dialog[open] > .settings-layout > .settings-categories { max-height:min(35dvh,180px); }
+}

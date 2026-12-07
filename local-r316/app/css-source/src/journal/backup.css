@@ -44,3 +44,6 @@
   padding-bottom: 12px;
   margin-bottom: 12px;
 }
+
+/* Preserve the existing busy/close policy; pin only the reading title. */
+.manual-backup-dialog > h2 { position:sticky; top:calc(-1 * var(--sp-detail-padding,20px)); z-index:1; margin-top:calc(-1 * var(--sp-detail-padding,20px)); padding-top:var(--sp-detail-padding,20px); padding-bottom:12px; background:var(--bg); }

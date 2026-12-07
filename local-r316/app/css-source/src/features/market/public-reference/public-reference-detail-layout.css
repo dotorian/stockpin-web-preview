@@ -39,6 +39,20 @@
 .reference-rate-details .reference-average-meta > span { display: block; white-space: nowrap; }
 
 .reference-rate-details > header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:4px;padding-bottom:18px;gap:24px}
+/* Extend the opaque sticky header through the role-owned top padding.
+   Negative margin + extra padding preserve title inset and body flow.
+   The personal-index header intentionally remains nonsticky. */
+.reference-rate-details.sp-surface[data-surface-role="detail"]:not(.personal-index-history-detail) > header {
+  top: calc(-1 * var(--sp-detail-padding, 20px));
+  margin-top: calc(-1 * var(--sp-detail-padding, 20px));
+  padding-top: calc(var(--sp-detail-padding, 20px) + 4px);
+}
 .reference-rate-details > header button{display:grid;place-items:center;width:32px;height:32px;padding:6px;border:0;background:none;color:var(--muted);flex:none}
 .reference-rate-details .reference-detail-layout .reference-rate-averages dt{display:flex;align-items:center;gap:8px;font-weight:400}
 
+
+/* Distinguish authoritative source receipts without formatting their values. */
+.market-source .reference-source-receipt { display:block; margin-block:8px; }
+.market-source .reference-source-receipt time { display:block; white-space:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+/* Legal originals keep their bytes; the information panel owns the sole scroll. */
+.market-source .reference-chart-licenses pre { max-height:none; overflow:visible; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }

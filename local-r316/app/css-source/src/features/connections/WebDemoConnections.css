@@ -59,10 +59,10 @@
 .connections-web-demo .connection-account-editor input[type="text"]:disabled { opacity:.55; cursor:not-allowed; }
 .connections-web-demo .connection-alias-editor .connection-alias-field { margin-left:0; }
 .connections-web-demo .connection-alias-account { margin:0; color:var(--secondary, #c1c1c1); font-size:13px; line-height:1.5; }
-.connections-web-demo .credential-modal > .provider-actions { justify-content:flex-end; gap:24px; margin:24px 0 0; }
-.connections-web-demo .credential-modal > .provider-actions > button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 0; font:inherit; }
-.connections-web-demo .credential-modal > [role="status"] { margin:16px 0 0; color:var(--secondary, #c1c1c1); font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
-.connections-web-demo .credential-modal > [role="status"]:empty { display:none; }
+.connections-web-demo .credential-modal > .connection-modal-body > .provider-actions { justify-content:flex-end; gap:24px; margin:24px 0 0; }
+.connections-web-demo .credential-modal > .connection-modal-body > .provider-actions > button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 0; font:inherit; }
+.connections-web-demo .credential-modal > .connection-modal-body > [role="status"] { margin:16px 0 0; color:var(--secondary, #c1c1c1); font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.connections-web-demo .credential-modal > .connection-modal-body > [role="status"]:empty { display:none; }
 @media (max-width:480px) {
   .connections-web-demo .credential-modal { padding:20px; }
   .connections-web-demo .connection-alias-field { margin-left:0; }
@@ -152,3 +152,10 @@
 .connections-web-demo .connection-preparation-line { display:block; height:1px; max-width:220px; background:var(--interaction-emphasis,#35ad79); animation:connection-preparation-pulse 650ms ease both; }
 @keyframes connection-preparation-pulse { from { opacity:.35; } to { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .connections-web-demo .connection-preparation-line { animation:none; } }
+
+/* Keep the existing title/close outside the only scrolling content owner. */
+.connections-web-demo .credential-modal[open] { display:flex; flex-direction:column; }
+.connections-web-demo .credential-modal > .modal-header { flex:0 0 auto; position:static; }
+.connections-web-demo .credential-modal > .connection-modal-body { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.connections-web-demo .disconnect-confirm .provider-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px 24px; }
+.connections-web-demo .disconnect-confirm .provider-actions > button:last-child { color:var(--danger,#f05e71); }
