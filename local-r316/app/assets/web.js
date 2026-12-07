@@ -10930,8 +10930,8 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CbKZNKb8.js"),
-			import("./InstrumentDetails-BW2Wno5y.js"),
+			import("./NormalAliasApp-CmMYTYKY.js"),
+			import("./InstrumentDetails-184WTLOg.js"),
 			import("./nativeInstrumentChartLibrary-vd6akowe.js"),
 			import("./bundledCompanyReference-Kr--OzZm.js"),
 			import("./portfolio-DZUDRfXl.js"),
@@ -10940,7 +10940,7 @@ function init_web_entry() {
 			import("./WebDemoConnectionsState-BdwMUOrM.js"),
 			import("./WebDemoTradeNotice-CUQy5xc_.js"),
 			import("./demo-initialization-CQw-4MAm.js"),
-			import("./public-reference-CawfvZlq.js"),
+			import("./public-reference-DuSnWPRQ.js"),
 			import("./WebBitcoinGauge-C6HCrv3g.js"),
 			import("./VixSnapshotGauge-DS7V1IsB.js"),
 			import("./CnnArchiveGauge-Cis4XhxK.js"),
@@ -10949,7 +10949,7 @@ function init_web_entry() {
 			import("./MarketReceiptNoticePanel-DBPCL-6v.js"),
 			import("./bitcoinReceiptProjection-CzMMIPPM.js"),
 			import("./BitcoinReceiptNotice-CzDV3y5U.js"),
-			import("./PublicMarketWidget-5joZ8yPf.js"),
+			import("./PublicMarketWidget-Ca6NRUvi.js"),
 			import("./PublicHeatmapExplorer-C5w-II5g.js"),
 			import("./BrandDisplayContext-Bltq7Rfa.js")
 		]);
