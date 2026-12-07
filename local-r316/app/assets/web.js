@@ -1,7 +1,7 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
 import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-BWefUp4W.js";
 import { t as require_react_dom } from "./react-dom-S6MtlnBu.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CzVIoEyi.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-DZSzAZN9.js";
 //#region ../../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
@@ -10857,7 +10857,7 @@ function init_styles() {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css?v=release002-00203040-v1";
+			l.href = "css-source/src/styles.css?v=release002-00203040-market-v1";
 			document.head.appendChild(l);
 		}
 	})))();
@@ -10930,27 +10930,27 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CCKuIlDT.js"),
-			import("./InstrumentDetails-R7Qtl5Ee.js"),
+			import("./NormalAliasApp-icO2ZcVp.js"),
+			import("./InstrumentDetails-BOmnXyDl.js"),
 			import("./nativeInstrumentChartLibrary-DEKpfDQF.js"),
 			import("./bundledCompanyReference-DHtAWAHb.js"),
 			import("./portfolio-yA6cSWBG.js"),
 			import("./portfolioWidgetPresentation-Qj3wakmA.js"),
-			import("./WebDemoConnections-B1J9AchM.js"),
+			import("./WebDemoConnections-CmlqRbBd.js"),
 			import("./WebDemoConnectionsState-BOo-XFGm.js"),
-			import("./WebDemoTradeNotice-B1zFUnrh.js"),
+			import("./WebDemoTradeNotice-4EE77ZHa.js"),
 			import("./demo-initialization-BXvTBtFK.js"),
-			import("./public-reference-d_jPnXLd.js"),
-			import("./WebBitcoinGauge-DvrGfO8o.js"),
-			import("./VixSnapshotGauge-C_xPO9zm.js"),
-			import("./CnnArchiveGauge-DSBfm1gF.js"),
-			import("./PersonalIndexSnapshots-DGC6tve8.js"),
+			import("./public-reference-JXkjUEBe.js"),
+			import("./WebBitcoinGauge-CdyldOae.js"),
+			import("./VixSnapshotGauge-Dwwq1Jvt.js"),
+			import("./CnnArchiveGauge-OQUeUosG.js"),
+			import("./PersonalIndexSnapshots-Dr2BvSJc.js"),
 			import("./marketRemainingReceiptSupply-DPVT-fDt.js"),
 			import("./MarketReceiptNoticePanel-D76ckpqZ.js"),
 			import("./bitcoinReceiptProjection-WOf-e8pM.js"),
 			import("./BitcoinReceiptNotice-Ch9JmdL6.js"),
-			import("./PublicMarketWidget-BQuCOZRp.js"),
-			import("./PublicHeatmapExplorer-B1w2H0tz.js"),
+			import("./PublicMarketWidget-Dao3rZ75.js"),
+			import("./PublicHeatmapExplorer-BUmVAyJg.js"),
 			import("./BrandDisplayContext-CV8MTU1U.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
