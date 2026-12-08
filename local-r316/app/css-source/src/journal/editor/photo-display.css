@@ -19,7 +19,7 @@ img.photo-bounded-image {
   padding: 16px;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: var(--sp-modal-border,1px solid var(--green));
 }
 /* Specificity beats later writing-feedback.css, including its touch rule.
    Opacity (not visibility/display) keeps controls keyboard reachable. */
