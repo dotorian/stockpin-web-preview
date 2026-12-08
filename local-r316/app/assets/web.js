@@ -10940,7 +10940,7 @@ function init_web_entry() {
 			import("./WebDemoConnectionsState-CwXJ8tyt.js"),
 			import("./WebDemoTradeNotice-BIolPfFv.js"),
 			import("./demo-initialization-DdECXwmh.js"),
-			import("./public-reference-DgxQIAZ0.js"),
+			import("./public-reference-DNsJJqiU.js"),
 			import("./WebBitcoinGauge-BTXEMNub.js"),
 			import("./VixSnapshotGauge-DH_sJFOy.js"),
 			import("./CnnArchiveGauge-BseD39VG.js"),
@@ -10949,7 +10949,7 @@ function init_web_entry() {
 			import("./MarketReceiptNoticePanel-C9SAMLLO.js"),
 			import("./bitcoinReceiptProjection-BUHht_zj.js"),
 			import("./BitcoinReceiptNotice-CWlw9Bbj.js"),
-			import("./PublicMarketWidget-D9AmSEs-.js"),
+			import("./PublicMarketWidget-DXH2qEkX.js"),
 			import("./PublicHeatmapExplorer-Ddm11N2z.js"),
 			import("./BrandDisplayContext-DI4spA0O.js")
 		]);
