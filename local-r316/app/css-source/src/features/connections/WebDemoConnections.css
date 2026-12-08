@@ -159,3 +159,5 @@
 .connections-web-demo .credential-modal > .connection-modal-body { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 .connections-web-demo .disconnect-confirm .provider-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px 24px; }
 .connections-web-demo .disconnect-confirm .provider-actions > button:last-child { color:var(--danger,#f05e71); }
+
+.connections-web-demo .connection-count { color:var(--interaction-emphasis,#35ad79); }

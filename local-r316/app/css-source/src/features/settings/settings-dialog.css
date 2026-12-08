@@ -244,3 +244,23 @@ dialog.settings-dialog[open] > .settings-layout > .settings-section { min-height
  dialog.settings-dialog[open] > .settings-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0, 1fr); }
  dialog.settings-dialog[open] > .settings-layout > .settings-categories { max-height:min(35dvh,180px); }
 }
+
+/* One label/value alignment; retain existing theme/refresh owners and statuses. */
+.settings-dialog .settings-layout .setting-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,max-content); gap:12px 24px; align-items:center; }
+.settings-dialog .settings-layout .setting-row > :last-child { justify-self:end; min-width:0; max-width:100%; text-align:right; }
+.settings-dialog .setting-startup-privacy-row [role="group"] { display:grid; grid-template-columns:auto auto; justify-content:end; gap:8px 12px; max-width:260px; }
+.settings-dialog .setting-startup-privacy-row [role="group"] > button { min-height:44px; min-width:44px; }
+.settings-dialog .setting-startup-privacy-row [role="group"] > small,
+.settings-dialog .setting-startup-privacy-row [role="group"] > p { grid-column:1 / -1; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+.settings-dialog .setting-privacy-row > strong > small { display:block; margin-top:4px; color:var(--muted); font-size:13px; line-height:1.6; font-weight:400; }
+.settings-dialog .settings-section-shortcuts .setting-row { min-height:44px; padding:8px 0; gap:12px 16px; }
+.settings-dialog .settings-section-shortcuts kbd { gap:8px; justify-content:flex-end; flex-wrap:wrap; white-space:normal; line-height:1.4; }
+.settings-dialog .settings-info-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+.settings-dialog .settings-info-links a { color:var(--text); }
+.settings-dialog .settings-info-links small { color:var(--muted); font-size:13px; }
+@media(max-width:480px) {
+ .settings-dialog .settings-layout .setting-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+ .settings-dialog .settings-layout .setting-row > :last-child { justify-self:end; }
+}
+
+.settings-dialog .settings-layout .setting-row > strong { min-width:0; word-break:keep-all; overflow-wrap:anywhere; }

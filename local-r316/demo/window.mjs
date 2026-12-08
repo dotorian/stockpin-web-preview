@@ -1,5 +1,5 @@
 import {transition} from './shell.mjs';
-import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=initial-photo-size-v1';
+import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=app-ratio-1360x900-v1';
 const frame=document.querySelector('.preview-window');
 frame.dataset.desktopEngine='20b';
 const restore=document.querySelector('.preview-restore');

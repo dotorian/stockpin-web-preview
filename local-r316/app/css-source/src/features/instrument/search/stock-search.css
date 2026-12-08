@@ -2,3 +2,12 @@
 
 .stock-search-scope{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45;}
 .stock-search-results{border:1px solid var(--border);border-radius:6px;background:var(--bg);}
+
+/* Window-level trigger; native dialog escapes toolbar clipping without another query owner. */
+.stock-search.global-stock-search{margin:0 12px 0 auto;flex:none;align-self:center;}
+.global-stock-search-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.global-stock-search-heading h2{margin:0;}
+.global-stock-search-content{min-width:0;}
+.global-stock-search-dialog .stock-search-control{display:grid;grid-template-columns:auto minmax(0,1fr);max-width:none;}
+.global-stock-search-dialog .stock-search-results,.global-stock-search-dialog .stock-search-empty{position:static;grid-column:1/-1;max-height:304px;}
+.global-stock-search-dialog .stock-search-detail{margin-bottom:0;}

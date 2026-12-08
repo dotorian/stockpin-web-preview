@@ -113,3 +113,10 @@
 .reference-rates-table .reference-rate-name { display:inline-flex; align-items:center; gap:6px; min-width:0; grid-area:label; }
 .reference-rates-table .reference-rate-name > button { min-width:0; font:inherit; text-align:left; padding:0; border:0; color:inherit; background:transparent; }
 .reference-rates-table .reference-rate-name > .market-data-help { flex-shrink:0; }
+
+/* Public rows keep currency names whole; compact widths stack instead of shrinking text. */
+.market-page[data-market-mode="public"] .reference-rates-table .reference-rates > div{grid-template-columns:minmax(max-content,1fr) auto 44px}
+.reference-rates-table .reference-rate-name > button{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+@container reference-rate-group (max-width:420px){
+ .market-page[data-market-mode="public"] .reference-rates-table .reference-rates > div{grid-template-columns:minmax(0,1fr) auto 44px;grid-template-areas:"label label interest" "insights quote interest" "insights change interest"}
+}

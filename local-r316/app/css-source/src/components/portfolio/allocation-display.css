@@ -5,3 +5,14 @@
 .allocation-legend.allocation-bars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
 .allocation-bars .allocation-share-track{display:block;grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .allocation-bars .allocation-share-track>i{display:block;height:100%;max-width:100%;border-radius:inherit}
+
+.allocation-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.allocation-heading-row>.allocation-title{margin:0;}
+.allocation-settings-toolbar{display:flex;justify-content:flex-end;}
+.allocation-settings-dialog{display:flex;flex-direction:column;overflow:hidden;}
+.allocation-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex:none;}
+.allocation-settings-heading h2{margin:0;}
+.allocation-settings-body{min-height:0;overflow:auto;padding:2px;}
+.allocation-settings-body h3{font-size:13px;font-weight:500;margin:0 0 8px;}
+.allocation-settings-dialog .allocation-modes,.allocation-settings-dialog .allocation-display-modes{justify-content:flex-start;margin:0 0 12px;gap:10px 14px;}
+.donut .allocation-holding-count{font-size:24px;line-height:1.25;}
