@@ -254,7 +254,7 @@
 
 /* Owned year/month jump leaves; shared controls and calendar geometry unchanged. */
 .journal-surface .diary-month-navigation > .diary-month-trigger { width:auto; height:auto; min-height:36px; padding:6px 8px; font-size:16px; font-weight:400; }
-.journal-surface .diary-month-dialog { box-sizing:border-box; width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); }
+.journal-surface .diary-month-dialog { box-sizing:border-box; width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; padding:20px; border:var(--sp-modal-border,1px solid var(--green)); border-radius:12px; background:var(--bg); color:var(--text); }
 .diary-month-dialog::backdrop { background:rgb(0 0 0 / 35%); }
 .diary-month-form { display:flex; flex-direction:column; gap:12px; }
 .diary-month-form h3,.diary-month-form p { margin:0; }
