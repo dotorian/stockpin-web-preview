@@ -10930,7 +10930,7 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-C_igPq77.js"),
+			import("./NormalAliasApp-B5ZpuIJl.js"),
 			import("./InstrumentDetails-jUjsCflE.js"),
 			import("./nativeInstrumentChartLibrary-Czxgxcq4.js"),
 			import("./bundledCompanyReference-ChWKrN1n.js"),
@@ -10940,7 +10940,7 @@ function init_web_entry() {
 			import("./WebDemoConnectionsState-CwXJ8tyt.js"),
 			import("./WebDemoTradeNotice-BIolPfFv.js"),
 			import("./demo-initialization-DdECXwmh.js"),
-			import("./public-reference-DnGWUSdp.js"),
+			import("./public-reference-BfOGFv5I.js"),
 			import("./WebBitcoinGauge-BG2zrcfC.js"),
 			import("./VixSnapshotGauge-DHNPTQ21.js"),
 			import("./CnnArchiveGauge-Go7t-6N0.js"),
@@ -10949,8 +10949,8 @@ function init_web_entry() {
 			import("./MarketReceiptNoticePanel-C9SAMLLO.js"),
 			import("./bitcoinReceiptProjection-BUHht_zj.js"),
 			import("./BitcoinReceiptNotice-CWlw9Bbj.js"),
-			import("./PublicMarketWidget-DTwSqMW6.js"),
-			import("./PublicHeatmapExplorer-0U4DFgjT.js"),
+			import("./PublicMarketWidget-CanDotl1.js"),
+			import("./PublicHeatmapExplorer-Dm9s9jMC.js"),
 			import("./BrandDisplayContext-DI4spA0O.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
