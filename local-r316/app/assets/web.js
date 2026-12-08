@@ -10930,27 +10930,27 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CrsXmHOK.js"),
+			import("./NormalAliasApp-D02q4zL0.js"),
 			import("./InstrumentDetails-BtbZG-Xh.js"),
 			import("./nativeInstrumentChartLibrary-Czxgxcq4.js"),
 			import("./bundledCompanyReference-ChWKrN1n.js"),
 			import("./portfolio-e7_cVZfW.js"),
 			import("./portfolioWidgetPresentation-BwVcfdjJ.js"),
-			import("./WebDemoConnections-Di9kCK0R.js"),
+			import("./WebDemoConnections-ClexENVp.js"),
 			import("./WebDemoConnectionsState-CwXJ8tyt.js"),
 			import("./WebDemoTradeNotice-BIolPfFv.js"),
 			import("./demo-initialization-DdECXwmh.js"),
-			import("./public-reference-DNsJJqiU.js"),
-			import("./WebBitcoinGauge-BTXEMNub.js"),
-			import("./VixSnapshotGauge-DH_sJFOy.js"),
-			import("./CnnArchiveGauge-BseD39VG.js"),
-			import("./PersonalIndexSnapshots-Cz2yNwpt.js"),
+			import("./public-reference-DQftf6-I.js"),
+			import("./WebBitcoinGauge-CW-3kCDi.js"),
+			import("./VixSnapshotGauge-BtLG5OW5.js"),
+			import("./CnnArchiveGauge-DcFFWUXh.js"),
+			import("./PersonalIndexSnapshots-I-e5_2Es.js"),
 			import("./marketRemainingReceiptSupply-BXCbpbWi.js"),
 			import("./MarketReceiptNoticePanel-C9SAMLLO.js"),
 			import("./bitcoinReceiptProjection-BUHht_zj.js"),
 			import("./BitcoinReceiptNotice-CWlw9Bbj.js"),
-			import("./PublicMarketWidget-DXH2qEkX.js"),
-			import("./PublicHeatmapExplorer-Ddm11N2z.js"),
+			import("./PublicMarketWidget-Beaypsmp.js"),
+			import("./PublicHeatmapExplorer-D7oTlagi.js"),
 			import("./BrandDisplayContext-DI4spA0O.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
