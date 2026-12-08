@@ -21,8 +21,10 @@
 @media (forced-colors:active) {.portfolio-toolbar .currency-toggle >button {background:none;color:ButtonText;}.portfolio-toolbar .currency-toggle >button[aria-pressed="true"] {color:Highlight;outline:1px solid Highlight;}}
 /* Holdings-only currency tabs; settings and the headline keep their scope. */
 .holdings-heading-currency .currency-toggle[role="group"] {display:inline-flex;gap:2px;padding:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;}
-.holdings-heading-currency .currency-toggle[role="group"]>button {min-width:32px;min-height:32px;padding:3px 6px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);}
-.holdings-heading-currency .currency-toggle[role="group"]>button[aria-pressed="true"] {border-bottom:2px solid var(--green);color:var(--green);}
+.holdings-heading-currency .currency-toggle[role="group"]>button {min-width:32px;min-height:32px;padding:3px 6px 2px;border:0;border-bottom:0;border-radius:0;background:transparent;color:var(--muted);}
+.holdings-heading-currency .currency-toggle[role="group"]>button[aria-pressed="true"] {color:var(--green);}
+.holdings-heading-currency .currency-toggle[role="group"]>button>.currency-choice-symbol {display:inline-block;padding:0 0 2px;border-bottom:2px solid transparent;}
+.holdings-heading-currency .currency-toggle[role="group"]>button[aria-pressed="true"]>.currency-choice-symbol {border-bottom-color:var(--green);}
 .holdings-sort-basis,.holding-pnl-basis {margin:4px 0;color:var(--muted);font-size:12px;line-height:1.5;}
 .asset-scope-status{display:block;margin-top:4px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;}
 .refresh-status,.fx-reference {font-size:12px;color:var(--text-secondary,#929292);}

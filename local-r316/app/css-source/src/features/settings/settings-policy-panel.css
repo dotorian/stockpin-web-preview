@@ -4,3 +4,6 @@
 .settings-policy-toggle:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
 .settings-policy-content[hidden] { display: none; }
 .settings-policy-content p { margin: var(--space-2) 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.settings-policy-panel .settings-policy-action { color:var(--muted); }
+.settings-policy-panel .settings-policy-toggle:is(:hover,:focus-visible) .settings-policy-action { color:var(--green); }

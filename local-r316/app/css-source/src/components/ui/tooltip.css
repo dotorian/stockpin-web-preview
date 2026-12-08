@@ -1,7 +1,7 @@
 .icon-tooltip.shared-icon-tooltip {
  display:block;position:fixed;right:auto;bottom:auto;box-sizing:border-box;width:max-content;
- max-width:240px;padding:5px 8px;font-weight:400;font-size:13px;line-height:1.45;font-family:var(--body-font,system-ui);white-space:normal;
- color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:4px;
+ max-width:240px;padding:4px 6px;font-weight:400;font-size:13px;line-height:1.45;font-family:var(--body-font,system-ui);white-space:normal;
+ color:var(--text);background:var(--bg);border:1px solid var(--green);border-radius:4px;
  overflow-wrap:anywhere;pointer-events:none;z-index:80;
 }
 @media(prefers-reduced-motion:reduce){.icon-tooltip.shared-icon-tooltip{animation:none;transform:none;}}

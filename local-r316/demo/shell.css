@@ -35,3 +35,6 @@ html,body{width:100%;height:100%;overflow:hidden}
 .preview-titlebar{height:44px}
 .preview-window,.preview-window iframe{background:#0d0d0d}
 .preview-caption{color:#aaa}
+
+/* Initial outer app bounds only; drag strip and caption are not aspect inputs. */
+.preview-window[data-state="open"] { width:min(1360px,81.6vw,calc(83dvh * 1.5111111111)); height:auto; aspect-ratio:1360 / 900; }

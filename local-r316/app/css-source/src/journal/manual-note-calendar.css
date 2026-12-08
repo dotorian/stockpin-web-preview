@@ -281,3 +281,32 @@
 .journal-surface .manual-record-calendar .diary-search-control .manual-diary-search input:focus-visible { outline:0; }
 .journal-surface .manual-record-calendar .diary-search-control:focus-within .manual-diary-search { border-bottom:1px solid var(--green); }
 
+
+/* Calendar stays visible. Only its height is an explicit user choice. */
+.journal-surface .manual-record-calendar .diary-height-toggle,
+.journal-surface .manual-record-calendar .diary-filter-control > button { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:8px; }
+.diary-filter-control { position:relative; display:inline-flex; align-items:center; flex:none; }
+.journal-surface .manual-record-calendar .diary-filter-popover { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:16px; width:min(420px,calc(100vw - 48px)); box-sizing:border-box; padding:16px; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; border-radius:8px; }
+.journal-surface .manual-record-calendar .diary-filter-popover > section + section { margin-top:0; }
+.journal-surface .manual-record-calendar .diary-filter-popover > section:nth-of-type(2) { grid-column:2; grid-row:2 / span 2; }
+.journal-surface .manual-record-calendar .diary-filter-popover > .diary-all-dates { grid-column:1 / -1; min-height:44px; text-align:left; }
+.journal-surface .manual-record-calendar .diary-filter-popover .diary-filter-category { color:var(--text); }
+.journal-surface .manual-record-calendar .diary-filter-popover label { min-height:44px; margin:0; }
+.journal-surface .manual-record-calendar .diary-filter-popover label input:checked + span { color:var(--green); }
+.journal-surface .manual-record-calendar .diary-filter-popover .diary-company-choices { column-gap:8px; }
+.journal-surface .manual-record-calendar .diary-day-popover { box-sizing:border-box; padding:16px; border-radius:8px; font-size:14px; line-height:1.6; }
+@media(max-width:640px) {
+ .journal-surface .manual-record-calendar .diary-filter-popover { grid-template-columns:minmax(0,1fr); }
+ .journal-surface .manual-record-calendar .diary-filter-popover > section:nth-of-type(2) { grid-column:auto; grid-row:auto; }
+}
+
+/* Share the calendar/date/record content start, with a real rail lane. */
+.manual-record-calendar { container-type:inline-size; container-name:diary-reading-layout; }
+.journal-surface .manual-record-calendar > .diary-toolbar,
+.journal-surface .manual-record-calendar > .diary-calendar-frame { box-sizing:border-box; width:100%; max-width:none; padding-inline:64px 16px; }
+.journal-surface .manual-record-calendar > .diary-reading { box-sizing:border-box; width:100%; max-width:none; grid-template-columns:48px minmax(0,1fr); gap:16px; padding:0 16px 0 0; margin-inline:auto; }
+@container diary-reading-layout (min-width:856px) {
+ .journal-surface .manual-record-calendar > .diary-toolbar,
+ .journal-surface .manual-record-calendar > .diary-calendar-frame { width:760px; padding-inline:16px; }
+ .journal-surface .manual-record-calendar > .diary-reading { width:856px; padding:0 64px 0 0; }
+}

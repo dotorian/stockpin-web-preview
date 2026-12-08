@@ -72,6 +72,8 @@
 .holdings-view-controls button[aria-pressed="true"] {color:var(--green);}
 .holdings-view-controls button:focus-visible {outline:1px solid var(--green);outline-offset:4px;}
 .holdings-view-controls svg {flex-shrink:0;}
+.holdings-view-controls .holdings-view-label {display:inline-block;padding-bottom:2px;border-bottom:2px solid transparent;}
+.holdings-view-controls button[aria-pressed="true"] .holdings-view-label {border-bottom-color:var(--green);}
 .holdings-responsive .holdings-card-sort {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;padding:8px 0;}
 /* One shared comparison lane: identity left, valuation then P/L right. */
 .holdings-responsive .holding-cards {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;list-style:none;margin:8px 0 0;padding:0;}

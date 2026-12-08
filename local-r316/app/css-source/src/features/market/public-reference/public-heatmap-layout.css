@@ -48,3 +48,9 @@
   gap: 8px;
   padding: 6px 4px;
 }
+
+.public-heatmap-layout .market-heatmap-view-row{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.public-heatmap-layout .market-heatmap-view-row .market-sector-choices{margin:0;gap:16px}
+.public-heatmap-layout .heatmap-area-note{color:var(--muted);font-size:13px;cursor:default}
+.public-heatmap-layout .market-map-legend[data-legend-compact="true"]{justify-content:flex-start;margin:8px 0 0;position:relative}
+.public-heatmap-layout [data-heatmap-compact="true"] .market-map-legend-keys{justify-content:flex-start}

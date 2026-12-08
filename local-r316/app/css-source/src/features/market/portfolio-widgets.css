@@ -11,8 +11,9 @@
 /* The lane owns one partition; child sections must not draw a second edge. */
 .dashboard-grid .portfolio-widget-frame{border-bottom:1px solid var(--line);padding-bottom:8px}
 .dashboard-grid .portfolio-widget-frame>section{border-top:0;border-bottom:0}
-.dashboard-grid:has(.dashboard-main){column-gap:32px}
-@media(min-width:1250px){.dashboard-grid>.dashboard-aside{border-top:0;border-left:1px solid var(--border);padding-left:24px}}
+.dashboard-grid:has(.dashboard-main){display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px}
+@media(min-width:1250px){.dashboard-grid:has(>.dashboard-main){grid-template-columns:minmax(0,1fr) 288px}}
+@media(min-width:1250px){.dashboard-grid>.dashboard-aside{border-top:0;border-left:1px solid var(--border);padding-left:32px}}
 .summary-section .cash-breakdown{padding-bottom:4px}
 .portfolio-widget-lane .portfolio-widget-frame>section{margin:0}
 
@@ -94,3 +95,7 @@
 
 /* Explicit user action; never resets persisted widget choices on load. */
 .portfolio-widget-restore{background:none;border:0;color:var(--text-secondary,#c1c1c1);font:inherit;cursor:pointer;padding:6px 8px;white-space:nowrap}.portfolio-widget-restore:hover{color:var(--green,#2bbf4a)}.portfolio-widget-restore:disabled{cursor:not-allowed;opacity:.5}
+
+/* Secondary restore is not an always-visible dashboard action. */
+dialog.portfolio-widget-gallery:has(>.portfolio-widget-gallery-actions){grid-template-rows:auto minmax(0,1fr) auto;}
+.portfolio-widget-gallery-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:12px;border-top:1px solid var(--border);}

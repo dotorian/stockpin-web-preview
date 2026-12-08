@@ -199,3 +199,13 @@
 .provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem { font-size:13px; font-weight:400; white-space:normal; overflow-wrap:anywhere; color:var(--secondary,#c1c1c1); }
 .provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem[data-problem-kind="failed"],
 .provider-grid[data-compact-context] .provider-grid-name .provider-grid-problem[data-problem-kind="authentication"] { color:var(--danger,#ef4444); }
+
+/* Compact registered connections: real container width, not a full-row hit area. */
+.provider-grid[data-compact-context] > .provider-grid-list {
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+ max-width: 1200px;
+ gap: 16px 24px;
+}
+.provider-grid[data-compact-context] .provider-grid-compact { width:100%; max-width: 360px; box-sizing:border-box; }
+.provider-grid[data-compact-context] .provider-grid-card:is(:hover,:focus-visible) { background:transparent; border-color: transparent; }
+.provider-grid[data-compact-context] .provider-grid-card:focus-visible { outline:2px solid var(--interaction-emphasis,#35ad79); outline-offset:2px; }

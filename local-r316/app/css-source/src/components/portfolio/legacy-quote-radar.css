@@ -21,6 +21,13 @@
 .legacy-quote-radar header, .legacy-quote-radar footer { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
 .legacy-quote-radar .legacy-quote-radar-text { font-size: 15px; line-height: 1.8; margin: 14px 0; }
 .legacy-quote-radar button { appearance: none; background: transparent; border: 0; border-radius: 0; color: inherit; font: inherit; padding: 6px 0; cursor: pointer; }
+.legacy-quote-radar-quote{padding:0}
+.legacy-quote-radar-quote header{align-items:center;min-height:32px}
+.legacy-quote-radar-quote h3{margin:0;font-weight:500}
+.legacy-quote-radar-quote .legacy-quote-radar-text{font-size:15px;line-height:1.6;margin:8px 0}
+.legacy-quote-radar-quote .legacy-quote-radar-meta{color:var(--muted)}
+.legacy-quote-radar-quote footer{align-items:center;min-height:32px}
+.legacy-quote-radar-quote button{min-height:32px}
 .legacy-quote-radar button:hover { color: var(--accent, #60967a); }
 .legacy-quote-radar button:focus-visible, .legacy-quote-radar summary:focus-visible { outline: 2px solid var(--accent, #60967a); outline-offset: 3px; }
 .legacy-quote-radar .portfolio-radar-values{margin:12px 0 0}
