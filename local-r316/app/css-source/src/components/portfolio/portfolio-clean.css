@@ -49,3 +49,8 @@ th:not(:first-child) .table-sort { justify-content:flex-end; }
 .holdings-heading-currency .currency-toggle>button:focus-visible { outline:1px solid var(--green);outline-offset:3px; }
 .allocation-legend .allocation-cash-value { display:block;margin:3px 0 0 14px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums; }
 
+
+/* A stacked normal dashboard has no side-by-side partition. Keep the error layout and wide divider. */
+@media not all and (min-width:1250px){
+.dashboard-grid:not([data-read-error]):has(>.dashboard-main)>.dashboard-aside{border-left:0}
+}
