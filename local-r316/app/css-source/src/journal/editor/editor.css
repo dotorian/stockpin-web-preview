@@ -301,3 +301,16 @@ sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em
 .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > button { flex-direction:column; justify-content:center; width:auto; min-width:44px; min-height:44px; height:auto; gap:2px; padding:4px; overflow-wrap:anywhere; }
 .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-delete-block { grid-column:1/-1; flex-direction:row; justify-content:flex-start; gap:8px; }
 .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-menu-separator { grid-column:1/-1; margin-block:3px; }
+.writing-editor .writing-block-h4 textarea,
+.writing-editor .writing-block-h5 textarea,
+.writing-editor .writing-block-h6 textarea {
+  font-family: var(--title-font);
+  font-weight: 500;
+}
+.writing-editor .writing-block-h4 textarea { font-size: 1.0625rem; }
+.writing-editor .writing-block-h5 textarea { font-size: 1rem; }
+.writing-editor .writing-block-h6 textarea { font-size: 0.9375rem; color: var(--muted); }
+.journal-surface .writing-read-view h5 { font-family: var(--title-font); font-size: 17px; font-weight: 600; margin: 14px 0 6px; }
+.journal-surface .writing-read-view h6 { font-family: var(--title-font); font-size: 15px; font-weight: 600; margin: 12px 0 6px; }
+.journal-surface .writing-read-view h6.writing-heading-6 { font-size: 14px; color: var(--muted); }
+.writing-read-view li.writing-task-item { list-style: none; margin-inline-start: -1.1em; }

@@ -1,0 +1,63 @@
+.writing-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+.writing-mode-group {
+  display: inline-flex;
+  gap: 4px;
+}
+.writing-mode-group button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.writing-mode-group button:hover:not(:disabled),
+.writing-mode-group button:focus-visible {
+  color: var(--text);
+}
+.writing-mode-group button[aria-checked="true"] {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.writing-mode-group button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.writing-markdown-source {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 18rem;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+  tab-size: 2;
+}
+.writing-markdown-source:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 0;
+}
+.writing-markdown-preview {
+  min-height: 6rem;
+}
+.writing-markdown-preview-empty {
+  color: var(--muted);
+}
+/* Two reading widths; wide keeps the previous layout. */
+.journal-surface.manual-journal-draft.writing-width-narrow:not(.manual-calendar-browsing) {
+  max-width: 46rem;
+}
