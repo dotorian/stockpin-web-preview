@@ -109,7 +109,7 @@
 
 .manual-record-calendar { position:relative; }
 .diary-toolbar { position:sticky; top:56px; z-index:40; background:var(--bg); }
-.diary-filter-popover { position:absolute; z-index:30; right:0; top:calc(100% + 8px); width:min(290px,100%); max-height:min(70vh,calc(100vh - 240px)); overflow:auto; padding:14px 16px; background:var(--bg); border:1px solid var(--green); border-radius:4px; box-shadow:none; }
+.diary-filter-popover { position:absolute; z-index:30; right:0; top:calc(100% + 4px); width:min(290px,100%); max-height:min(70vh,calc(100vh - 240px)); overflow:auto; padding:14px 16px; background:var(--bg); border:1px solid var(--green); border-radius:4px; box-shadow:none; }
 .journal-surface .diary-filter-popover > section { padding:0; margin:0; border:0; }
 .journal-surface .diary-filter-popover > section + section { margin-top:8px; }
 .diary-filter-category { display:flex; align-items:center; gap:8px; }
@@ -339,3 +339,20 @@
 .journal-surface .diary-tasks-hint { margin:8px 0 0; font-size:12px; color:var(--muted); }
 @media (max-width: 600px) { .journal-surface .diary-tasks li button { grid-template-columns:auto 1fr; } .journal-surface .diary-task-meta { grid-column: 2; white-space: normal; } }
 .journal-surface .diary-tasks header label { white-space:nowrap; min-height:0; margin:0; flex-direction:row; } .journal-surface .diary-tasks header input { accent-color: var(--green); width:14px; height:14px; min-height:0; margin:0; }
+
+/* SPL-181: the year/month picker opens right under its trigger (anchored), compact, without a dark backdrop. */
+.journal-surface .diary-month-dialog { position:fixed; inset:auto; width:min(280px,calc(100vw - 24px)); padding:14px 16px; border-radius:6px; box-shadow:0 10px 30px #0006; }
+.diary-month-dialog::backdrop { background:transparent; }
+.journal-surface .diary-month-dialog h3 { margin:0 0 8px; font-size:14px; }
+
+/* SPL-182: say what each list is and how it is ordered. */
+.journal-surface .manual-record-results>.diary-results-heading{display:block;margin:8px 0 12px;padding:0;border:0}
+.diary-results-heading h2{margin:0;font-size:16px;font-weight:600;color:var(--bright)}
+.diary-results-heading h2>span,.diary-my-notes h2>span{margin-left:6px;font-size:13px;font-weight:400;color:var(--muted)}
+.diary-results-heading p,.diary-my-notes>p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.diary-my-notes{margin-top:8px;padding:12px 0;border-block:1px solid var(--border)}
+.diary-my-notes h2{margin:0;font-size:15px;font-weight:600}
+.diary-my-notes ul{list-style:none;margin:8px 0 0;padding:0}
+.journal-surface .diary-my-notes li>button{display:flex;gap:16px;align-items:baseline;width:100%;min-height:36px;padding:6px 0;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.diary-my-notes li>button>time{flex:none;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.journal-surface .diary-my-notes li>button:hover>span{text-decoration:underline;text-underline-offset:3px}
