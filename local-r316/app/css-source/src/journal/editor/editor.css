@@ -314,3 +314,15 @@ sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em
 .journal-surface .writing-read-view h6 { font-family: var(--title-font); font-size: 15px; font-weight: 600; margin: 12px 0 6px; }
 .journal-surface .writing-read-view h6.writing-heading-6 { font-size: 14px; color: var(--muted); }
 .writing-read-view li.writing-task-item { list-style: none; margin-inline-start: -1.1em; }
+.writing-read-view mark.writing-highlight { background: color-mix(in srgb, #f5d000 32%, transparent); color: inherit; padding: 0 2px; border-radius: 2px; }
+.writing-read-view sup.writing-footnote-ref a { color: var(--green); text-decoration: none; font-size: 0.75em; margin-left: 1px; }
+.writing-read-view .writing-footnotes { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.writing-read-view .writing-footnotes ol { list-style: none; padding: 0; margin: 0; }
+.writing-read-view .writing-footnotes li { margin: 4px 0; }
+.writing-read-view .writing-footnote-id { color: var(--green); margin-right: 4px; }
+.writing-read-view .writing-callout-obsidian > div > strong { display: block; margin-bottom: 2px; }
+.writing-read-view .writing-callout-obsidian > div > p { margin: 2px 0; }
+.writing-read-view .writing-properties { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 16px; font-size:12px; color:var(--muted); }
+.writing-read-view .writing-properties div { display:flex; gap:6px; }
+.writing-read-view .writing-properties dt { color:var(--muted); }
+.writing-read-view .writing-properties dd { margin:0; color:var(--text); }

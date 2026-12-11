@@ -310,3 +310,14 @@
  .journal-surface .manual-record-calendar > .diary-calendar-frame { width:760px; padding-inline:16px; }
  .journal-surface .manual-record-calendar > .diary-reading { width:856px; padding:0 64px 0 0; }
 }
+
+/* 0.0.2-029: compact single-column selection popover, options side by side. */
+.journal-surface .manual-record-calendar .diary-filter-popover { display:flex; flex-direction:column; gap:14px; width:min(360px,calc(100vw - 48px)); padding:12px 14px; }
+.journal-surface .manual-record-calendar .diary-filter-popover > section:nth-of-type(2) { grid-column:auto; grid-row:auto; }
+.journal-surface .manual-record-calendar .diary-filter-popover > .diary-all-dates { min-height:32px; padding:0; }
+.journal-surface .manual-record-calendar .diary-filter-popover h3 { font-size:14px; margin:0 0 4px; }
+.journal-surface .manual-record-calendar .diary-filter-popover .diary-filter-row,
+.journal-surface .manual-record-calendar .diary-filter-popover .diary-company-choices { display:flex; flex-wrap:wrap; gap:0 16px; }
+.journal-surface .manual-record-calendar .diary-filter-popover label { min-height:32px; font-size:13px; gap:8px; }
+.journal-surface .manual-record-calendar .diary-filter-popover .diary-filter-group-label { margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.4; }
+@media (pointer:coarse) { .journal-surface .manual-record-calendar .diary-filter-popover label { min-height:44px; } }
