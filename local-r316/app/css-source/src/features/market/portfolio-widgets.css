@@ -12,8 +12,8 @@
 .dashboard-grid .portfolio-widget-frame{border-bottom:1px solid var(--line);padding-bottom:8px}
 .dashboard-grid .portfolio-widget-frame>section{border-top:0;border-bottom:0}
 .dashboard-grid:has(.dashboard-main){display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px}
-@media(min-width:1250px){.dashboard-grid:has(>.dashboard-main){grid-template-columns:minmax(0,1fr) 288px}}
-@media(min-width:1250px){.dashboard-grid>.dashboard-aside{border-top:0;border-left:1px solid var(--border);padding-left:32px}}
+@media(min-width:1000px){.dashboard-grid:has(>.dashboard-main){grid-template-columns:minmax(0,1fr) 288px}}
+@media(min-width:1000px){.dashboard-grid>.dashboard-aside{border-top:0;border-left:1px solid var(--border);padding-left:32px}}
 .summary-section .cash-breakdown{padding-bottom:4px}
 .portfolio-widget-lane .portfolio-widget-frame>section{margin:0}
 
@@ -99,3 +99,27 @@
 /* Secondary restore is not an always-visible dashboard action. */
 dialog.portfolio-widget-gallery:has(>.portfolio-widget-gallery-actions){grid-template-rows:auto minmax(0,1fr) auto;}
 .portfolio-widget-gallery-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:12px;border-top:1px solid var(--border);}
+/* SPL-184: the move grip takes no layout space. Titles and content sit on the lane's left line;
+   on hover the grip appears outside the widget, over the gutter / column divider. */
+.portfolio-widget-frame>section>:first-child{padding-left:0}
+.portfolio-widget-grip{left:-30px;width:24px;min-width:24px;background:var(--bg);color:var(--muted);border-radius:4px}
+.portfolio-widget-grip:hover,.portfolio-widget-grip:focus-visible{color:var(--bright)}
+/* SPL-164 (A): one title style for every side-lane widget. */
+.dashboard-aside .portfolio-widget-frame :is(h2,h3):first-of-type{font-size:14px;font-weight:600;color:var(--bright);letter-spacing:-.01em;margin:0}
+.portfolio-toolbar>.portfolio-toolbar-status{margin:0 0 0 auto;font-size:12px}
+
+/* SPL-185 comparison — both: the dragged widget turns translucent (no outline) and a name label follows the pointer. */
+.portfolio-drag-ghost{position:fixed;z-index:200;pointer-events:none;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--bright);font-size:13px;opacity:.85;box-shadow:0 10px 28px #0007;white-space:nowrap}
+.portfolio-widget-lane[data-pointer-drag=true] .portfolio-widget-frame[data-pointer-moving=true]{opacity:.35;outline:none;box-shadow:none}
+.portfolio-widget-lane[data-pointer-drag=true] .portfolio-widget-insertion[data-target=true]::after{content:none}
+/* A · lines: grey line in every gap, green line with square ends where it will land; nothing moves until drop. */
+.portfolio-widget-lane[data-drag-style=lines][data-pointer-drag=true]>.portfolio-widget-insertion{position:relative;height:14px;outline:none;background:none}
+.portfolio-widget-lane[data-drag-style=lines][data-pointer-drag=true]>.portfolio-widget-insertion:not([data-empty=true])::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--muted) 75%,transparent)}
+.portfolio-widget-lane[data-drag-style=lines][data-pointer-drag=true]>.portfolio-widget-insertion[data-noop=true]::before{background:transparent}
+.portfolio-widget-lane[data-drag-style=lines][data-pointer-drag=true]>.portfolio-widget-insertion[data-target=true]:not([data-noop=true])::before{background:var(--green)}
+.portfolio-widget-lane[data-drag-style=lines][data-pointer-drag=true]>.portfolio-widget-insertion[data-target=true]:not([data-noop=true])::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:8px;margin-top:-4px;padding:0;transform:none;background:linear-gradient(var(--green),var(--green)) left/8px 8px no-repeat,linear-gradient(var(--green),var(--green)) right/8px 8px no-repeat}
+/* B · slot: the dragged widget's own place becomes a dashed green slot that moves with the pointer. */
+.portfolio-widget-lane[data-drag-style=slot][data-pointer-drag=true] .portfolio-widget-frame[data-pointer-moving=true]{outline:1.5px dashed var(--green);outline-offset:4px;border-radius:4px;background:color-mix(in srgb,var(--green) 5%,transparent)}
+.portfolio-widget-lane[data-drag-style=slot][data-pointer-drag=true]>.portfolio-widget-insertion[data-target=true]{outline:none}
+.portfolio-drag-style{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:12px;color:var(--muted)}
+.portfolio-drag-style button[aria-pressed=true]{color:var(--green)}

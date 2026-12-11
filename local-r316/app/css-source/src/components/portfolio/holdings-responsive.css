@@ -142,3 +142,38 @@
 }
 
 @container holdings (min-width:681px) and (max-width:900px){.holdings-responsive .holdings-expanded td.holding-quantity,.holdings-responsive .holdings-expanded td.holding-average,.holdings-responsive .holdings-expanded td.holding-current{display:table-cell;grid-area:auto;text-align:right;margin:0}.holdings-responsive .holdings-expanded td.holding-average::before,.holdings-responsive .holdings-expanded td.holding-current::before{display:none}}
+
+/* SPL-166: stacked holdings stay dense — one muted price line instead of labelled blocks, tight rows, a faint divider. */
+@container holdings (max-width:680px){
+  .holdings-responsive tbody tr{padding:8px 0;row-gap:2px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+  .holdings-responsive tbody tr:first-child{border-top:0}
+  .holdings-responsive .holdings-expanded tbody tr{row-gap:2px}
+  .holdings-responsive .holdings-expanded td.holding-average,.holdings-responsive .holdings-expanded td.holding-current{margin-top:2px;font-size:12px;color:var(--muted)}
+  .holdings-responsive .holdings-expanded td.holding-average::before,.holdings-responsive .holdings-expanded td.holding-current::before{content:attr(data-label) " ";display:inline;font-size:11px;margin:0}
+  .holdings-responsive td[data-label="평가손익"]{font-size:12px}
+}
+/* SPL-166: card view density — small muted meta line, inline price labels, faint divider between cards. */
+.holdings-responsive .holding-cards{gap:0}
+.holdings-responsive .holding-cards>.holding-card{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.holdings-responsive .holding-cards>.holding-card:first-child{border-top:0}
+.holdings-responsive .holding-card .instrument>div>.holding-account{font-size:11px;line-height:1.4;color:var(--muted)}
+.holdings-responsive .holding-card .holding-card-prices{margin-top:4px;gap:4px 12px}
+.holdings-responsive .holding-card .holding-card-prices>div>span{display:inline;position:static;width:auto;height:auto;margin:0 4px 0 0;clip-path:none;font-size:11px}
+.holdings-responsive .holding-card .holding-card-prices>div>strong{display:inline;font-size:12px;color:var(--muted)}
+
+/* SPL-164 (A): 4-column holdings — details stacked under the name, P/L with its rate, one currency caption. */
+.holdings-responsive .instrument>div>span.holding-identity-detail{display:block;margin-top:1px;font-size:11px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.holdings-responsive .holdings-expanded th:first-child{width:auto}
+.holdings-responsive .holdings-expanded th:not(:first-child){width:24%}
+.holdings-responsive .holdings-expanded td{height:auto;padding-top:7px;padding-bottom:7px;vertical-align:top}
+.holdings-responsive .holdings-expanded td.holding-value{padding-top:9px}
+.holdings-responsive td .holding-pnl-rate{display:block;font-size:11px;line-height:1.4;color:inherit;opacity:.85}
+.holdings-responsive .holding-card .holding-pnl-rate{display:inline}
+.holdings-responsive .instrument{align-items:flex-start}
+.holding-currency-caption{margin:8px 0 0;font-size:11px;color:var(--muted)}
+.holdings-view-controls>.portfolio-info{display:inline-flex;align-items:center;margin-right:2px}
+@container holdings (max-width:900px){
+  .holdings-responsive .holdings-expanded tbody tr,.holdings-responsive tbody tr{grid-template-areas:"identity value" "identity pnl" "identity .";grid-template-rows:auto auto 1fr;row-gap:2px}
+  .holdings-responsive .holdings-expanded td,.holdings-responsive .holdings-expanded td.holding-value{padding:0}
+  .holdings-responsive td.holding-identity{grid-row:1 / 4}
+}

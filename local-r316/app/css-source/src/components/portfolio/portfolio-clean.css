@@ -37,7 +37,7 @@ th:not(:first-child) .table-sort { justify-content:flex-end; }
 .portfolio-widgets>.section-heading h2{font-size:14px;font-weight:500;margin:0}
 .portfolio-widgets .market-indicators header{flex-wrap:wrap;gap:8px}
 .portfolio-widgets .market-indicator-values{gap:24px}
-@media(min-width:1250px){.dashboard-grid:has(.allocation-section){grid-template-columns:minmax(0,1fr) 288px}}
+@media(min-width:1000px){.dashboard-grid:has(.allocation-section){grid-template-columns:minmax(0,1fr) 288px}}
 /* Current dashboard: inset horizontal rules meet the allocation partition. */
 .portfolio-toolbar::after,.holdings-section::before { left:0; }
 [data-web-preview="true"] .portfolio-toolbar:not([hidden]) { margin-bottom:0; }
@@ -51,6 +51,16 @@ th:not(:first-child) .table-sort { justify-content:flex-end; }
 
 
 /* A stacked normal dashboard has no side-by-side partition. Keep the error layout and wide divider. */
-@media not all and (min-width:1250px){
+@media not all and (min-width:1000px){
 .dashboard-grid:not([data-read-error]):has(>.dashboard-main)>.dashboard-aside{border-left:0}
 }
+
+/* SPL-165: keep asset allocation beside holdings from 1000px; a narrower side lane until the full 288px fits. */
+@media (min-width:1000px) and (max-width:1249.98px){
+.dashboard-grid.dashboard-grid:has(>.dashboard-main){grid-template-columns:minmax(0,1fr) 248px;column-gap:28px}
+.dashboard-grid.dashboard-grid>.dashboard-aside{padding-left:24px}
+}
+/* Narrow side lane: legend labels wrap at word boundaries, cash amount sits under its label. */
+.allocation-legend>div>span{flex-wrap:wrap;word-break:keep-all;row-gap:2px}
+.allocation-legend>div>span>.allocation-cash-value{flex-basis:100%;margin:0 0 0 14px}
+@media (min-width:1000px) and (max-width:1249.98px){.dashboard-aside .allocation-legend>div{font-size:13px}}
