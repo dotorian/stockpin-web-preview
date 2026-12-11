@@ -161,3 +161,11 @@
 .connections-web-demo .disconnect-confirm .provider-actions > button:last-child { color:var(--danger,#f05e71); }
 
 .connections-web-demo .connection-count { color:var(--interaction-emphasis,#35ad79); }
+
+/* SPL-150: all four connection detail dialogs share one size and position — fixed height,
+   status block always present, actions pinned to the bottom so title, close and buttons never move. */
+.connections-web-demo .credential-modal[data-connection-view="details"][open] { height:min(320px, calc(100dvh - 32px)); display:flex; flex-direction:column; overflow:auto; }
+.connections-web-demo .credential-modal[data-connection-view="details"] > .connection-modal-body { flex:1 1 auto; display:flex; flex-direction:column; min-height:0; }
+.connections-web-demo .credential-modal[data-connection-view="details"] > .connection-modal-body > .connection-row { flex:1 1 auto; display:flex; flex-direction:column; }
+.connections-web-demo .credential-modal[data-connection-view="details"] > .connection-modal-body > .connection-row > .provider-actions { margin-top:auto; }
+.connections-web-demo .connection-status-ok h3 { color:var(--text); }

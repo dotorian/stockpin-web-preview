@@ -2425,3 +2425,8 @@ button:focus-visible > .icon-tooltip {
 :root body .app-shell.sidebar-collapsed .sidebar-brand-row { display: flex; visibility: visible; }
 :root body .app-shell.sidebar-collapsed .sidebar-brand-row > .brand { display: inline-flex; visibility: hidden; width: 0; overflow: hidden; }
 :root body .app-shell.sidebar-collapsed .sidebar .sidebar-brand-row + nav { margin-top: 4px; }
+
+/* SPL-4 (Mingi 2026-12-12): no default scrollbar bars anywhere. Scrolling itself (wheel, trackpad,
+   keyboard, touch) is unchanged. Zero-specificity so places that deliberately keep a thin bar still win. */
+:where(html, body, *) { scrollbar-width: none; }
+:where(html, body, *)::-webkit-scrollbar { display: none; width: 0; height: 0; }

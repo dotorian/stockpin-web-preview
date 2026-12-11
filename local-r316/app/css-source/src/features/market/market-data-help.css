@@ -35,3 +35,5 @@
 .market-data-help .widget-metric-help-panel .market-help-lead p { margin:0 0 4px; font:inherit; white-space:normal; overflow-wrap:anywhere; }
 .market-data-help .market-help-lead small,.market-data-help .market-help-basis-note { font-size:12px; line-height:18px; font-weight:400; color:inherit; }
 
+/* SPL-169: '더 보기' always sits at the bottom-right of the help, with or without a source link. */
+.market-data-help .market-help-actions > .market-help-more { margin-left:auto; }
