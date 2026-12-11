@@ -1,8 +1,8 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CPHnOetI.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-mjLgDEQr.js";
-import { t as require_react_dom } from "./react-dom-BgVpg44M.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-D24Mf_7M.js";
-//#region node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZLNu-.js";
+import { t as require_react_dom } from "./react-dom-BlG6ce5b.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-DvjUI3wi.js";
+//#region ../web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -257,12 +257,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region node_modules/scheduler/index.js
+//#region ../web-editor-20261211/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../web-editor-20261211/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10837,7 +10837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region node_modules/react-dom/client.js
+//#region ../web-editor-20261211/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10970,28 +10970,28 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-DiEESZUV.js"),
-			import("./InstrumentDetails-VrvZ-GOS.js"),
+			import("./NormalAliasApp-VdnCsVPL.js"),
+			import("./InstrumentDetails-B2a_8P5B.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-C_b6d5d_.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-CJjG-WgV.js"),
+			import("./WebDemoConnections-sHSvUskv.js"),
 			import("./WebDemoConnectionsState-B0KXSk1-.js"),
-			import("./WebDemoTradeNotice-DCugtarO.js"),
+			import("./WebDemoTradeNotice-C9lcxFBa.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-CBF6GoTT.js"),
-			import("./WebBitcoinGauge-DdDNIUpJ.js"),
-			import("./VixSnapshotGauge-73kbrelS.js"),
-			import("./CnnArchiveGauge-BnJ7UERD.js"),
-			import("./PersonalIndexSnapshots-BkR9pRX9.js"),
+			import("./public-reference-B2eBSM9w.js"),
+			import("./WebBitcoinGauge-Mnyn7ETl.js"),
+			import("./VixSnapshotGauge-DklwtBmT.js"),
+			import("./CnnArchiveGauge-CSCaK2QY.js"),
+			import("./PersonalIndexSnapshots-Co_d3KuC.js"),
 			import("./marketRemainingReceiptSupply-Coswmtkf.js"),
-			import("./MarketReceiptNoticePanel-DJCCFmrC.js"),
+			import("./MarketReceiptNoticePanel-BXvlFb9U.js"),
 			import("./bitcoinReceiptProjection-DnpEJp9u.js"),
-			import("./BitcoinReceiptNotice-CemDvsFQ.js"),
-			import("./PublicMarketWidget-DfVW9OdT.js"),
-			import("./PublicHeatmapExplorer-CI_H6XVa.js"),
-			import("./BrandDisplayContext-mX57XCwN.js")
+			import("./BitcoinReceiptNotice-CXuFo6wD.js"),
+			import("./PublicMarketWidget-BELAVvf0.js"),
+			import("./PublicHeatmapExplorer-Orsq-h9V.js"),
+			import("./BrandDisplayContext-CgrjSab4.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
 			import("./portfolio-Bv4ehhn7.js"),
