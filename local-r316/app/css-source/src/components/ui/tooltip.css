@@ -5,3 +5,10 @@
  overflow-wrap:anywhere;pointer-events:none;z-index:80;
 }
 @media(prefers-reduced-motion:reduce){.icon-tooltip.shared-icon-tooltip{animation:none;transform:none;}}
+/* SPL-137: toolbar tooltips read "name + small dimmed shortcut" and sit above the market bar (z 350). */
+.icon-tooltip.shared-icon-tooltip { z-index: 400; }
+.named-shortcut { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.named-shortcut-keys { display: inline-flex; color: var(--muted); }
+.named-shortcut-keys .shortcut-keys { gap: 2px; }
+.named-shortcut-keys .shortcut-key { width: 12px; height: 12px; flex-basis: 12px; font-size: 11px; }
+.named-shortcut-keys .shortcut-key > svg { width: 12px; height: 12px; }

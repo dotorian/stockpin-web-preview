@@ -1,7 +1,7 @@
 :root{
  --sp-surface-background:var(--bg);--sp-surface-border:1px solid var(--green);--sp-modal-border:var(--sp-surface-border);--sp-popover-border:var(--sp-surface-border);
  --sp-surface-font-size:calc(14px * var(--ui-font-scale,1));--sp-surface-line-height:1.5;
- --sp-information-radius:6px;--sp-information-padding:12px;--sp-information-width:320px;
+ --sp-information-radius:6px;--sp-information-padding:6px 8px;--sp-information-width:320px;
  --sp-menu-radius:6px;--sp-menu-padding:8px;--sp-menu-width:320px;
  --sp-selection-radius:6px;--sp-selection-padding:12px;--sp-selection-width:360px;
  --sp-confirmation-radius:10px;--sp-confirmation-padding:20px;--sp-confirmation-width:420px;

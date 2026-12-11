@@ -2400,3 +2400,28 @@ button:focus-visible > .icon-tooltip {
 
 .web-demo-label{display:inline-block;font-size:12px;line-height:18px;color:var(--muted);}
 .web-demo-privacy-note{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--muted);}
+
+/* SPL-147 (Mingi 2026-12-11): hover never fills a background. Feedback is text/icon colour only. */
+:root body :is(.nav-item,.icon-button,button.shared-icon-button,.privacy-toggle):is(:hover,:focus-visible),
+:root body .holdings-responsive tbody tr:hover,
+:root body .holdings-responsive .holding-card:hover,
+:root body .profit-contribution .contribution-row-trigger:hover,
+:root body .heatmap-projection .heatmap-projection-symbol:hover,
+:root body .provider-grid .provider-grid-card:is(:hover,:focus-visible),
+:root body .journal-surface.manual-journal-draft .manual-title-emoji-choices button:hover,
+:root body .writing-editor .writing-selection-format button:hover,
+:root body .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button:enabled:hover,
+:root body .journal-surface.manual-journal-draft .rich-photo-tools .editor-popover-panel button:enabled:hover { background: transparent; }
+:root body .profit-contribution .contribution-row-trigger:hover,
+:root body .provider-grid .provider-grid-card:hover,
+:root body .writing-editor .writing-selection-format button:hover,
+:root body .journal-surface.manual-journal-draft .editor-popover-panel button:enabled:hover,
+:root body .journal-surface.manual-journal-draft .manual-title-emoji-choices button:hover { color: var(--green); }
+/* SPL-151: a selected menu keeps its label, icon and count green, hovered or not. */
+:root body .app-shell .sidebar .nav-item.active,
+:root body .app-shell .sidebar .nav-item.active:is(:hover,:focus-visible),
+:root body .app-shell .sidebar .nav-item.active > :is(.nav-label,.nav-count,.app-icon) { color: var(--green); }
+/* SPL-148: collapsing the sidebar only hides the logo text; its row keeps its height so menu icons move left, never up. */
+:root body .app-shell.sidebar-collapsed .sidebar-brand-row { display: flex; visibility: visible; }
+:root body .app-shell.sidebar-collapsed .sidebar-brand-row > .brand { display: inline-flex; visibility: hidden; width: 0; overflow: hidden; }
+:root body .app-shell.sidebar-collapsed .sidebar .sidebar-brand-row + nav { margin-top: 4px; }
