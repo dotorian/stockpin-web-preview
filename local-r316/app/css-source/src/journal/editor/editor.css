@@ -326,3 +326,9 @@ sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em
 .writing-read-view .writing-properties div { display:flex; gap:6px; }
 .writing-read-view .writing-properties dt { color:var(--muted); }
 .writing-read-view .writing-properties dd { margin:0; color:var(--text); }
+.writing-tag { color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); border-radius: 4px; padding: 0 4px; margin-right: 4px; font-size: 0.92em; }
+.writing-read-view a.writing-source-card { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:8px 0; padding:10px 12px; border:1px solid var(--border); border-radius:8px; color:var(--text); text-decoration:none; max-width:100%; box-sizing:border-box; }
+.writing-read-view a.writing-source-card:hover, .writing-read-view a.writing-source-card:focus-visible { border-color: var(--green); }
+.writing-source-kind { grid-row: span 2; align-self:center; font-size:12px; color:var(--green); }
+.writing-source-host { font-weight:500; }
+.writing-source-path { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
