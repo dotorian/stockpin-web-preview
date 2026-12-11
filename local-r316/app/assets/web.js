@@ -1,8 +1,8 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CnFjIZqj.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-dIOOiOwr.js";
-import { t as require_react_dom } from "./react-dom-Bjbp5Gls.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-Bk0Gh4H0.js";
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-BhGQCNfS.js";
+import { t as require_react_dom } from "./react-dom-DKGyVjwO.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CFdJe0Zs.js";
+//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -257,12 +257,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
+//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10837,7 +10837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region ../../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
+//#region ../../../../stockpin-local-goal40/native-step40-20261117/web-test-runtime/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10851,7 +10851,7 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_production();
 }));
 //#endregion
-//#region ../../../../50-v7-integration-20261207/web-source/src/styles.css
+//#region ../../../50-v7-integration-20261207/web-source/src/styles.css
 function init_styles() {
 	return (init_styles = __esmMin((() => {
 		{
@@ -10863,7 +10863,7 @@ function init_styles() {
 	})))();
 }
 //#endregion
-//#region ../../../../50-v7-integration-20261207/web-source/web-entry.tsx
+//#region ../../../50-v7-integration-20261207/web-source/web-entry.tsx
 function BackupDownloadControls() {
 	const state = import_react.useSyncExternalStore(backupTransport.subscribe, backupTransport.getSnapshot, backupTransport.getSnapshot);
 	const [failed, setFailed] = import_react.useState(null);
@@ -10930,39 +10930,39 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-rIbWYocu.js"),
-			import("./InstrumentDetails-C2SGAIuz.js"),
-			import("./nativeInstrumentChartLibrary-CzXCBQFX.js"),
-			import("./bundledCompanyReference-BmFC1kV4.js"),
-			import("./portfolio-fC7vTYWp.js"),
-			import("./portfolioWidgetPresentation-DviDINzf.js"),
-			import("./WebDemoConnections-CaGzYH4h.js"),
-			import("./WebDemoConnectionsState-BQxQg4AQ.js"),
-			import("./WebDemoTradeNotice-D2O2Izlm.js"),
-			import("./demo-initialization-CcYhisQ6.js"),
-			import("./public-reference-C6XNVoFO.js"),
-			import("./WebBitcoinGauge-Bl83qwoK.js"),
-			import("./VixSnapshotGauge-uNgiIFfE.js"),
-			import("./CnnArchiveGauge-D_BwwGeY.js"),
-			import("./PersonalIndexSnapshots-BxUTsTDR.js"),
-			import("./marketRemainingReceiptSupply--TKz-0kf.js"),
-			import("./MarketReceiptNoticePanel-Dalugaee.js"),
-			import("./bitcoinReceiptProjection-B7I3Eqsa.js"),
-			import("./BitcoinReceiptNotice-BHwR5inB.js"),
-			import("./PublicMarketWidget-C9qJIh87.js"),
-			import("./PublicHeatmapExplorer-BWinDXn_.js"),
-			import("./BrandDisplayContext-evBCSp_U.js")
+			import("./NormalAliasApp-C87BZHRZ.js"),
+			import("./InstrumentDetails-jUjsCflE.js"),
+			import("./nativeInstrumentChartLibrary-Czxgxcq4.js"),
+			import("./bundledCompanyReference-ChWKrN1n.js"),
+			import("./portfolio-e7_cVZfW.js"),
+			import("./portfolioWidgetPresentation-BwVcfdjJ.js"),
+			import("./WebDemoConnections-DZ2kj72X.js"),
+			import("./WebDemoConnectionsState-CwXJ8tyt.js"),
+			import("./WebDemoTradeNotice-BIolPfFv.js"),
+			import("./demo-initialization-DdECXwmh.js"),
+			import("./public-reference-Dc_dOupi.js"),
+			import("./WebBitcoinGauge-Cy5IzRHW.js"),
+			import("./VixSnapshotGauge-DLNjgSf7.js"),
+			import("./CnnArchiveGauge-BlK01yIT.js"),
+			import("./PersonalIndexSnapshots-BuGCc5lx.js"),
+			import("./marketRemainingReceiptSupply-BXCbpbWi.js"),
+			import("./MarketReceiptNoticePanel-C9SAMLLO.js"),
+			import("./bitcoinReceiptProjection-BUHht_zj.js"),
+			import("./BitcoinReceiptNotice-CWlw9Bbj.js"),
+			import("./PublicMarketWidget-mmBhgFG8.js"),
+			import("./PublicHeatmapExplorer-Dm9s9jMC.js"),
+			import("./BrandDisplayContext-DI4spA0O.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
-			import("./portfolio-B6MR_fXy.js"),
-			import("./journal-CBXb1uyf.js"),
-			import("./initialize-on-open-CNdAwZtG.js"),
-			import("./state-B1LRw6BW.js"),
-			import("./manualPersistence-vms9IRvB.js"),
-			import("./backup-codec-Cdag4DOD.js"),
-			import("./display-preferences-L9piQAvM.js"),
-			import("./backup-C2K_CoKB.js"),
-			import("./transport-D7e06rE_.js")
+			import("./portfolio-CB7wi6xh.js"),
+			import("./journal-CPNWlAdh.js"),
+			import("./initialize-on-open-UTHGoVv1.js"),
+			import("./state-CffS6d--.js"),
+			import("./manualPersistence-rf8j63K5.js"),
+			import("./backup-codec-CrSQJUZ_.js"),
+			import("./display-preferences-DwsUYm6b.js"),
+			import("./backup-BUBPAtq7.js"),
+			import("./transport-P56VaH2f.js")
 		]);
 		connectionAliasStore = (() => {
 			try {
@@ -11035,7 +11035,7 @@ function init_web_entry() {
 			holding,
 			chartLibrary: nativeInstrumentChartLibrary
 		});
-		({referenceTicker} = await import("./marketTickerModel-DAuXZdRP.js"));
+		({referenceTicker} = await import("./marketTickerModel-CSNHKOyl.js"));
 		marketTicker = () => referenceTicker(currentPublicReference);
 		preview = Object.freeze({
 			marketTicker,
