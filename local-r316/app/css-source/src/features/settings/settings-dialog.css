@@ -264,3 +264,54 @@ dialog.settings-dialog[open] > .settings-layout > .settings-section { min-height
 }
 
 .settings-dialog .settings-layout .setting-row > strong { min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+
+/* Voice feedback 2026-12-11 (SPL-128/129/130/131/132/135): compact type, one row height,
+   values on the right edge, one switch style, one-line notes, visible dividers. */
+dialog.settings-dialog { --settings-row-h: 56px; --settings-divider: color-mix(in srgb, var(--text) 16%, transparent); border-width: .5px !important; }
+dialog.settings-dialog .settings-layout .setting-row {
+  min-height: var(--settings-row-h); height: auto; padding: 8px 0; box-sizing: border-box;
+  border-bottom: 1px solid var(--settings-divider);
+  grid-template-columns: minmax(0,1fr) max-content; column-gap: 24px;
+}
+dialog.settings-dialog .settings-layout .setting-row:last-child { border-bottom: 0; }
+dialog.settings-dialog .settings-layout .setting-row > strong,
+dialog.settings-dialog .settings-layout .setting-row strong { font-size: calc(13px * var(--ui-font-scale, 1)); font-weight: 500; line-height: 1.4; }
+dialog.settings-dialog .setting-label { display: block; min-width: 0; }
+dialog.settings-dialog .setting-label > .setting-note { display: block; margin-top: 2px; color: var(--muted); font-size: calc(12px * var(--ui-font-scale, 1)); font-weight: 400; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+dialog.settings-dialog .setting-label > .setting-note[data-alert] { color: var(--red, #e5484d); }
+dialog.settings-dialog .settings-categories button { font-size: calc(13px * var(--ui-font-scale, 1)); }
+dialog.settings-dialog .settings-layout .setting-row > :last-child { justify-self: end; text-align: right; }
+/* Every control group ends exactly on the row's right edge. */
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) > button { min-height: 32px; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: calc(13px * var(--ui-font-scale, 1)); }
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) > button[aria-pressed="true"] { color: var(--green); }
+dialog.settings-dialog .theme-control > button { width: 24px; }
+dialog.settings-dialog .text-size-glyph { width: 24px; font-family: var(--title-font, inherit); line-height: 1; }
+dialog.settings-dialog .text-size-glyph-medium > span { font-size: 13px; }
+dialog.settings-dialog .text-size-glyph-large > span { font-size: 19px; }
+dialog.settings-dialog .settings-currency-text > button::after { content: none; }
+/* Shared switch (also used for current privacy instead of the eye icon). */
+.setting-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: calc(12px * var(--ui-font-scale, 1)); cursor: pointer; }
+.setting-switch-state { min-width: 2.4em; text-align: left; }
+.setting-switch-track { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); box-sizing: border-box; transition: border-color 140ms ease, background-color 140ms ease; }
+.setting-switch-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--text) 55%, transparent); transition: transform 160ms cubic-bezier(.2,1.2,.4,1), background-color 140ms ease; }
+.setting-switch[aria-checked="true"] { color: var(--green); }
+.setting-switch[aria-checked="true"] .setting-switch-track { border-color: var(--green); background: color-mix(in srgb, var(--green) 22%, transparent); }
+.setting-switch[aria-checked="true"] .setting-switch-thumb { transform: translateX(14px); background: var(--green); }
+.setting-switch:focus-visible { outline: 1px solid var(--green); outline-offset: 3px; }
+.settings-dialog .setting-switch:not(:disabled):is(:hover,:focus-visible) { background: none; }
+@media (prefers-reduced-motion: reduce) { .setting-switch-track, .setting-switch-thumb { transition: none; } }
+/* Same top line and row rhythm in every tab (SPL-129). */
+dialog.settings-dialog .settings-section > :first-child { margin-top: 0; }
+dialog.settings-dialog .settings-section-shortcuts .setting-row { min-height: var(--settings-row-h); padding: 8px 0; }
+dialog.settings-dialog .settings-section-about .setting-row { min-height: var(--settings-row-h); }
+dialog.settings-dialog .settings-section-display .setting-row { height: var(--settings-row-h); padding: 0; }
+dialog.settings-dialog .settings-section-display .setting-row > :last-child { max-height: var(--settings-row-h); }
+dialog.settings-dialog .theme-save-status:empty { display: none; }
+dialog.settings-dialog .theme-control > button { width: auto; }
+dialog.settings-dialog .settings-currency-text > button { white-space: nowrap; width: auto; }
+.setting-switch-state { min-width: 0; text-align: right; }
+@media (max-width: 480px) {
+  dialog.settings-dialog .settings-section-display .setting-row { height: auto; min-height: var(--settings-row-h); padding: 8px 0; }
+  dialog.settings-dialog .setting-label > .setting-note { white-space: normal; }
+}

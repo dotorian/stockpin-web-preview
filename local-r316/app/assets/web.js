@@ -1,7 +1,7 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CPHnOetI.js";
 import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-mjLgDEQr.js";
 import { t as require_react_dom } from "./react-dom-BgVpg44M.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-CawAlYx4.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-D24Mf_7M.js";
 //#region node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
@@ -10851,13 +10851,51 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_production();
 }));
 //#endregion
+//#region src/components/ui/dialogLightDismiss.ts
+function installDialogLightDismiss(doc = document) {
+	if (installed) return;
+	installed = true;
+	let downOutside = null;
+	const outside = (dialog, event) => {
+		const r = dialog.getBoundingClientRect();
+		return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+	};
+	const target = (event) => {
+		const el = event.target;
+		return el instanceof HTMLDialogElement && el.open && el.matches(":modal") && !el.hasAttribute("data-no-light-dismiss") ? el : null;
+	};
+	doc.addEventListener("pointerdown", (event) => {
+		const dialog = target(event);
+		downOutside = dialog && outside(dialog, event) ? dialog : null;
+	}, true);
+	doc.addEventListener("click", (event) => {
+		const dialog = target(event);
+		const started = downOutside;
+		downOutside = null;
+		if (!dialog || dialog !== started || !outside(dialog, event)) return;
+		const withRequest = dialog;
+		if (typeof withRequest.requestClose === "function") {
+			withRequest.requestClose();
+			return;
+		}
+		const cancel = new Event("cancel", { cancelable: true });
+		if (dialog.dispatchEvent(cancel)) dialog.close();
+	}, true);
+}
+var installed;
+function init_dialogLightDismiss() {
+	return (init_dialogLightDismiss = __esmMin((() => {
+		installed = false;
+	})))();
+}
+//#endregion
 //#region src/styles.css
 function init_styles() {
 	return (init_styles = __esmMin((() => {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css?v=cea5d7205d914370f7b72f4ae7e8b4032186cda9f4ba0f040d4e87bb8e992f2a";
+			l.href = "css-source/src/styles.css?v=d21f58552d205fd21d66d1bd831f288c44bcca37c4bc69c6e257b795004406b2";
 			document.head.appendChild(l);
 		}
 	})))();
@@ -10906,6 +10944,7 @@ function init_web_entry() {
 		import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 		import_client = require_client();
 		init_ThemeControl();
+		init_dialogLightDismiss();
 		init_styles();
 		import_jsx_runtime = require_jsx_runtime();
 		if ("__TAURI_INTERNALS__" in window) throw Error("Browser preview refuses native execution");
@@ -10929,28 +10968,29 @@ function init_web_entry() {
 		} });
 		navigator.sendBeacon = () => false;
 		initializeTheme();
+		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-D45O8UKi.js"),
-			import("./InstrumentDetails-DSM60iQ0.js"),
+			import("./NormalAliasApp-DiEESZUV.js"),
+			import("./InstrumentDetails-VrvZ-GOS.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-C_b6d5d_.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-hG111Ey3.js"),
+			import("./WebDemoConnections-CJjG-WgV.js"),
 			import("./WebDemoConnectionsState-B0KXSk1-.js"),
 			import("./WebDemoTradeNotice-DCugtarO.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-DJMs3IRB.js"),
-			import("./WebBitcoinGauge-BN8ZxkoX.js"),
-			import("./VixSnapshotGauge-ChhbJN__.js"),
-			import("./CnnArchiveGauge-9Y34ifZd.js"),
-			import("./PersonalIndexSnapshots-B42SuQwm.js"),
+			import("./public-reference-CBF6GoTT.js"),
+			import("./WebBitcoinGauge-DdDNIUpJ.js"),
+			import("./VixSnapshotGauge-73kbrelS.js"),
+			import("./CnnArchiveGauge-BnJ7UERD.js"),
+			import("./PersonalIndexSnapshots-BkR9pRX9.js"),
 			import("./marketRemainingReceiptSupply-Coswmtkf.js"),
 			import("./MarketReceiptNoticePanel-DJCCFmrC.js"),
 			import("./bitcoinReceiptProjection-DnpEJp9u.js"),
 			import("./BitcoinReceiptNotice-CemDvsFQ.js"),
-			import("./PublicMarketWidget-CcCJvAdP.js"),
-			import("./PublicHeatmapExplorer-kybVzcKQ.js"),
+			import("./PublicMarketWidget-DfVW9OdT.js"),
+			import("./PublicHeatmapExplorer-CI_H6XVa.js"),
 			import("./BrandDisplayContext-mX57XCwN.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
