@@ -1,3 +1,0 @@
-import { a as createBrowserBackupCommand, c as init_backup } from "./backup-Djk5Lolj.js";
-init_backup();
-export { createBrowserBackupCommand };
