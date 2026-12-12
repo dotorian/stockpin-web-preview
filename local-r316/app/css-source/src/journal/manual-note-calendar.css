@@ -244,7 +244,7 @@
 .manual-record-calendar .diary-month-navigation .single-choice-trigger > span[aria-hidden="true"] { display:none; }
 .manual-record-calendar .diary-search-control { margin-left:auto; display:flex; align-items:center; min-width:0; }
 .journal-surface .manual-record-calendar .diary-search-control .manual-diary-search { width:0; visibility:hidden; overflow:hidden; border:0; transition:width .18s ease,visibility .18s; }
-.journal-surface .manual-record-calendar .diary-search-control[data-open="true"] .manual-diary-search { width:clamp(100px,20vw,180px); visibility:visible; border-bottom:0; }
+.journal-surface .manual-record-calendar .diary-search-control[data-open="true"] .manual-diary-search { width:clamp(100px,20vw,180px); visibility:visible; border-bottom:0; transition:width .18s ease,visibility 0s; } /* SPL-409: become visible at once when opening so the focus call on the next frame reaches the input; closing still waits .18s. */
 .journal-surface .manual-record-calendar .diary-search-control > button { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:8px; }
 .journal-surface .manual-record-calendar .diary-search-control input:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
 .journal-surface .manual-record-calendar .diary-height-toggle { min-height:44px; font-size:12px; }
