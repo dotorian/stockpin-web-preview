@@ -11,6 +11,12 @@
 .app-market-bar .ticker-unavailable{color:var(--color-text-muted);font-size:12px}
 .settings-dialog .setting-market-bar-row button[role="switch"]{min-width:64px;min-height:44px;border:0;background:transparent;color:var(--text)}
 .settings-dialog .setting-market-bar-row button[aria-checked="true"]{color:var(--green)}
+.app-market-bar.market-ticker{display:flex;align-items:center}
+.app-market-bar .ticker-viewport{min-width:0;flex:1}
+.app-market-bar .ticker-step{flex:0 0 44px;height:100%;border:0;background:transparent;color:var(--color-text);font-size:20px;cursor:pointer}
+.app-market-bar .ticker-step:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.app-market-bar .ticker-tooltip[data-v-50a8fcdf]{width:max-content;max-width:min(260px,90vw);white-space:normal;display:block;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.app-market-bar .ticker-track[data-v-50a8fcdf]{animation:none}}
 /* F074: retain each existing public-market offset below the additional 32px chrome. */
 .app-shell[data-market-bar-visible="true"] .market-page[data-market-mode="public"] .public-market-panel :is(.public-market-indices,.public-treasury-curve,.public-commodities,.market-interest-treasuries) > header.public-reference-heading-title,
 .app-shell[data-market-bar-visible="true"] .market-page[data-market-mode="public"] .public-market-panel .reference-rates-table > header.reference-rates-heading{top:calc(var(--window-toolbar-height,40px) + 36px)}

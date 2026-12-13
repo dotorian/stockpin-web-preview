@@ -1,8 +1,9 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CPHnOetI.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZLNu-.js";
-import { t as require_react_dom } from "./react-dom-BlG6ce5b.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-DvjUI3wi.js";
-//#region ../web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-CZfz5u6y.js";
+import { t as require_react_dom } from "./react-dom-BiGC2Pn_.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-DhfwZ2wc.js";
+import { a as init_fred, i as useFred, n as FredRows, r as init_FredMarket, s as ticker, t as FredNotice } from "./FredMarket-Bugt8KfN.js";
+//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -257,12 +258,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../web-editor-20261211/node_modules/scheduler/index.js
+//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../web-editor-20261211/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10837,7 +10838,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region ../web-editor-20261211/node_modules/react-dom/client.js
+//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10895,9 +10896,212 @@ function init_styles() {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css?v=d21f58552d205fd21d66d1bd831f288c44bcca37c4bc69c6e257b795004406b2";
+			l.href = "css-source/src/styles.css?v=a2cb1d9e83fda22c35fea44e1c84ab80b56ac0c1ba0d72d871afdb8a9c8b2745";
 			document.head.appendChild(l);
 		}
+	})))();
+}
+//#endregion
+//#region src/features/market/fred-snapshot.json
+var fred_snapshot_default;
+function init_fred_snapshot() {
+	return (init_fred_snapshot = __esmMin((() => {
+		fred_snapshot_default = {
+			receipts: {
+				"DEXKOUS": {
+					"at": "2026-12-13T14:20:37.344Z",
+					"date": "2026-12-04"
+				},
+				"DCOILWTICO": {
+					"at": "2026-12-13T14:20:46.481Z",
+					"date": "2026-12-08"
+				}
+			},
+			DEXKOUS: [
+				["2026-08-03", 1430.49],
+				["2026-08-04", 1427.48],
+				["2026-08-05", 1424],
+				["2026-08-06", 1423.61],
+				["2026-08-07", 1409.94],
+				["2026-08-10", 1417.54],
+				["2026-08-11", 1412.93],
+				["2026-08-12", 1416.3],
+				["2026-08-13", 1418],
+				["2026-08-14", 1414.29],
+				["2026-08-17", 1412.8],
+				["2026-08-18", 1411.6],
+				["2026-08-19", 1388.39],
+				["2026-08-20", 1393.35],
+				["2026-08-21", 1385.01],
+				["2026-08-24", 1383.15],
+				["2026-08-25", 1383.63],
+				["2026-08-26", 1386.17],
+				["2026-08-27", 1381.25],
+				["2026-08-28", 1379.41],
+				["2026-08-31", 1368.25],
+				["2026-09-01", 1371.76],
+				["2026-09-02", 1358.85],
+				["2026-09-03", 1356.89],
+				["2026-09-04", 1346.51],
+				["2026-09-07", "."],
+				["2026-09-08", 1341.22],
+				["2026-09-09", 1339.81],
+				["2026-09-10", 1345.63],
+				["2026-09-11", 1340.3],
+				["2026-09-14", 1346.6],
+				["2026-09-15", 1361.84],
+				["2026-09-16", 1367.65],
+				["2026-09-17", 1380.46],
+				["2026-09-18", 1387.97],
+				["2026-09-21", 1374.81],
+				["2026-09-22", 1359.06],
+				["2026-09-23", 1366.99],
+				["2026-09-24", 1369.44],
+				["2026-09-25", 1356.51],
+				["2026-09-28", 1359.78],
+				["2026-09-29", 1355.4],
+				["2026-09-30", 1355.91],
+				["2026-10-01", 1364.83],
+				["2026-10-02", 1345.75],
+				["2026-10-05", 1341.7],
+				["2026-10-06", 1337.88],
+				["2026-10-07", 1339.12],
+				["2026-10-08", 1343.34],
+				["2026-10-09", 1342.13],
+				["2026-10-12", "."],
+				["2026-10-13", 1341.16],
+				["2026-10-14", 1343.02],
+				["2026-10-15", 1343.31],
+				["2026-10-16", 1334.03],
+				["2026-10-19", 1331.93],
+				["2026-10-20", 1327.63],
+				["2026-10-21", 1327.01],
+				["2026-10-22", 1326.23],
+				["2026-10-23", 1325.06],
+				["2026-10-26", 1327.13],
+				["2026-10-27", 1326.17],
+				["2026-10-28", 1344.12],
+				["2026-10-29", 1339.03],
+				["2026-10-30", 1333.99],
+				["2026-11-02", 1344.51],
+				["2026-11-03", 1344.72],
+				["2026-11-04", 1341.6],
+				["2026-11-05", 1352.95],
+				["2026-11-06", 1361.89],
+				["2026-11-09", 1344.55],
+				["2026-11-10", 1343.78],
+				["2026-11-11", "."],
+				["2026-11-12", 1335.4],
+				["2026-11-13", 1336.58],
+				["2026-11-16", 1335.53],
+				["2026-11-17", 1334.71],
+				["2026-11-18", 1332.32],
+				["2026-11-19", 1332.44],
+				["2026-11-20", 1342.41],
+				["2026-11-23", 1343.12],
+				["2026-11-24", 1344.73],
+				["2026-11-25", 1346.72],
+				["2026-11-26", "."],
+				["2026-11-27", 1332.74],
+				["2026-11-30", 1326.2],
+				["2026-12-01", 1326.76],
+				["2026-12-02", 1326.13],
+				["2026-12-03", 1319.51],
+				["2026-12-04", 1317.46]
+			],
+			DCOILWTICO: [
+				["2026-08-05", 76.78],
+				["2026-08-06", 78.88],
+				["2026-08-07", 79.77],
+				["2026-08-10", 83.76],
+				["2026-08-11", 84.77],
+				["2026-08-12", 84.97],
+				["2026-08-13", 82.77],
+				["2026-08-14", 83.99],
+				["2026-08-17", 86.04],
+				["2026-08-18", 86.48],
+				["2026-08-19", 87.28],
+				["2026-08-20", 89.75],
+				["2026-08-21", 87.21],
+				["2026-08-24", 86.34],
+				["2026-08-25", 83.9],
+				["2026-08-26", 83.46],
+				["2026-08-27", 84.81],
+				["2026-08-28", 84.57],
+				["2026-08-31", 87.03],
+				["2026-09-01", 91.48],
+				["2026-09-02", 92.15],
+				["2026-09-03", 92.55],
+				["2026-09-04", 92.69],
+				["2026-09-07", "."],
+				["2026-09-08", 94.21],
+				["2026-09-09", 97.26],
+				["2026-09-10", 103.57],
+				["2026-09-11", 101.27],
+				["2026-09-14", 102.42],
+				["2026-09-15", 107.02],
+				["2026-09-16", 103.62],
+				["2026-09-17", 103.21],
+				["2026-09-18", 101.44],
+				["2026-09-21", 96.97],
+				["2026-09-22", 96.41],
+				["2026-09-23", 93.38],
+				["2026-09-24", 95.88],
+				["2026-09-25", 85.23],
+				["2026-09-28", 99.37],
+				["2026-09-29", 96.16],
+				["2026-09-30", 97.18],
+				["2026-10-01", 99.77],
+				["2026-10-02", 97.89],
+				["2026-10-05", 96.13],
+				["2026-10-06", 96.24],
+				["2026-10-07", 95.02],
+				["2026-10-08", 98.26],
+				["2026-10-09", 98.73],
+				["2026-10-12", 94.99],
+				["2026-10-13", 95.39],
+				["2026-10-14", 96.34],
+				["2026-10-15", 104.71],
+				["2026-10-16", 108.21],
+				["2026-10-19", 110.01],
+				["2026-10-20", 107.89],
+				["2026-10-21", 103.95],
+				["2026-10-22", 104.27],
+				["2026-10-23", 109.72],
+				["2026-10-26", 105.25],
+				["2026-10-27", 103.37],
+				["2026-10-28", 106.25],
+				["2026-10-29", 105.51],
+				["2026-10-30", 107.56],
+				["2026-11-02", 100.06],
+				["2026-11-03", 99.64],
+				["2026-11-04", 91.73],
+				["2026-11-05", 94.05],
+				["2026-11-06", 94.37],
+				["2026-11-09", 90.4],
+				["2026-11-10", 89.62],
+				["2026-11-11", 89.62],
+				["2026-11-12", 92.3],
+				["2026-11-13", 91.96],
+				["2026-11-16", 89.24],
+				["2026-11-17", 89.53],
+				["2026-11-18", 86.81],
+				["2026-11-19", 86.78],
+				["2026-11-20", 87.59],
+				["2026-11-23", 81.42],
+				["2026-11-24", 82.24],
+				["2026-11-25", 84.02],
+				["2026-11-26", "."],
+				["2026-11-27", 83.44],
+				["2026-11-30", 82.77],
+				["2026-12-01", 86.72],
+				["2026-12-02", 87.39],
+				["2026-12-03", 84.71],
+				["2026-12-04", 85.15],
+				["2026-12-07", 83.58],
+				["2026-12-08", 84.21]
+			]
+		};
 	})))();
 }
 //#endregion
@@ -10938,7 +11142,64 @@ function BackupDownloadControls() {
 		]
 	});
 }
-var import_react, import_client, import_jsx_runtime, bitcoinFetch, deny, App, InstrumentDetails, nativeInstrumentChartLibrary, bundledCompanyFactsForPosition, createDemoSnapshot, createPortfolioWidgetDemo, WebDemoConnections, createDemoAliasStore, createWebDemoConnectionsStore, WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample, initializeDemoJournal, PublicReferenceMarket, loadCapturedCurrentReference, WebBitcoinGauge, VixSnapshotGauge, CnnArchiveGauge, PersonalIndexSnapshots, createMarketReceiptNotice, MarketReceivedNotice, createBitcoinReceiptProjection, BitcoinReceiptNotice, PublicMarketWidget, PublicHeatmapExplorer, BrandDisplayProvider, createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS, createJournalCommand, createMemoryRepository, createInitializedBrowserJournal, validateJournalState, readManualResponse, createBackupSchema, createDisplayPreferences, createBrowserBackupCommand, createBrowserFileTransport, connectionAliasStore, connectionStore, connectionCountStore, accountAliases, accountDefaultAliases, currentPublicReference, marketReceiptNotice, bitcoinReceiptProjection, repository, journalCommand, storage, displayPreferences, backupTransport, backupStorage, instrumentView, referenceTicker, marketTicker, preview;
+function WebApp() {
+	const fred = useFred(fred_snapshot_default);
+	const marketTicker = import_react.useCallback(() => ticker(fred.feed), [fred.feed]);
+	const preview = Object.freeze({
+		marketTicker,
+		marketDataNotice: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FredNotice, { status: fred.status }),
+		instrumentView,
+		connectionCountStore,
+		accountAliases,
+		accountAliasIds: WEB_DEMO_ACCOUNT_ALIAS_IDS,
+		accountDefaultLabels: WEB_DEMO_ACCOUNT_LABELS,
+		portfolioWidgets: createPortfolioWidgetDemo(),
+		fxQuote: WEB_DEMO_FX,
+		portfolio: createWebPortfolio(createDemoSnapshot),
+		manualStorage: storage,
+		backupStorage,
+		backupControls: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackupDownloadControls, {}),
+		displayPreferences,
+		tradeExamples: (onRecord, display) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebDemoTradeNotice, {
+			onRecord,
+			accountAliases: accountAliases(),
+			accountDefaultAliases,
+			currencyDisplay: display?.currency,
+			onCurrencyDisplayChange: display?.onCurrencyChange,
+			fxQuote: display?.fxQuote
+		}),
+		marketView: (active) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicReferenceMarket, {
+			active,
+			release: null,
+			fred,
+			heatmapView: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicHeatmapExplorer, {})
+		}),
+		marketWidgetView: (id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FredRows, {
+			title: "시장",
+			feed: fred.feed,
+			rows: [{
+				id,
+				label: {
+					usdkrw: "달러/원",
+					kospi: "코스피",
+					kosdaq: "코스닥",
+					sp500: "S&P 500",
+					nasdaq: "나스닥",
+					dow: "다우존스",
+					vix: "VIX"
+				}[id] ?? id
+			}]
+		}),
+		connectionsView: (refreshMinutes, onAliasesChange) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebDemoConnections, {
+			store: connectionStore,
+			accountDefaultAliases,
+			refreshMinutes,
+			onAccountAliasesChange: onAliasesChange
+		})
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, { preview });
+}
+var import_react, import_client, import_jsx_runtime, deny, App, InstrumentDetails, nativeInstrumentChartLibrary, bundledCompanyFactsForPosition, createDemoSnapshot, createPortfolioWidgetDemo, WebDemoConnections, createDemoAliasStore, createWebDemoConnectionsStore, WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample, initializeDemoJournal, PublicReferenceMarket, PublicHeatmapExplorer, BrandDisplayProvider, createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS, createJournalCommand, createMemoryRepository, createInitializedBrowserJournal, validateJournalState, readManualResponse, createBackupSchema, createDisplayPreferences, createBrowserBackupCommand, createBrowserFileTransport, connectionAliasStore, connectionStore, connectionCountStore, accountAliases, accountDefaultAliases, repository, journalCommand, storage, displayPreferences, backupTransport, backupStorage, instrumentView;
 function init_web_entry() {
 	return (init_web_entry = __esmMin((async () => {
 		import_react = /* @__PURE__ */ __toESM(require_react(), 1);
@@ -10947,8 +11208,10 @@ function init_web_entry() {
 		init_dialogLightDismiss();
 		init_styles();
 		import_jsx_runtime = require_jsx_runtime();
+		init_fred();
+		init_FredMarket();
+		init_fred_snapshot();
 		if ("__TAURI_INTERNALS__" in window) throw Error("Browser preview refuses native execution");
-		bitcoinFetch = window.fetch.bind(window);
 		deny = () => Promise.reject(/* @__PURE__ */ new Error("Preview: network disabled"));
 		window.fetch = deny;
 		window.XMLHttpRequest = class {
@@ -10969,29 +11232,20 @@ function init_web_entry() {
 		navigator.sendBeacon = () => false;
 		initializeTheme();
 		installDialogLightDismiss();
-		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CcIpXzl5.js"),
-			import("./InstrumentDetails-B2a_8P5B.js"),
+		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
+			import("./NormalAliasApp-DCRLKMWx.js"),
+			import("./InstrumentDetails-CNbJoOlT.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
-			import("./bundledCompanyReference-C_b6d5d_.js"),
+			import("./bundledCompanyReference-DDOs3o4M.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-sHSvUskv.js"),
-			import("./WebDemoConnectionsState-B0KXSk1-.js"),
-			import("./WebDemoTradeNotice-C9lcxFBa.js"),
+			import("./WebDemoConnections-BmEe0SYN.js"),
+			import("./WebDemoConnectionsState-BfL6dbFc.js"),
+			import("./WebDemoTradeNotice-jRvpEDZ9.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-B2eBSM9w.js"),
-			import("./WebBitcoinGauge-Mnyn7ETl.js"),
-			import("./VixSnapshotGauge-DklwtBmT.js"),
-			import("./CnnArchiveGauge-CSCaK2QY.js"),
-			import("./PersonalIndexSnapshots-Co_d3KuC.js"),
-			import("./marketRemainingReceiptSupply-Coswmtkf.js"),
-			import("./MarketReceiptNoticePanel-BXvlFb9U.js"),
-			import("./bitcoinReceiptProjection-DnpEJp9u.js"),
-			import("./BitcoinReceiptNotice-CXuFo6wD.js"),
-			import("./PublicMarketWidget-BELAVvf0.js"),
-			import("./PublicHeatmapExplorer-Orsq-h9V.js"),
-			import("./BrandDisplayContext-CgrjSab4.js")
+			import("./public-reference-L8YrF6Ws.js"),
+			import("./PublicHeatmapExplorer-OfxOH1hS.js"),
+			import("./BrandDisplayContext-Cq1H3B6i.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
 			import("./portfolio-Bv4ehhn7.js"),
@@ -11028,12 +11282,6 @@ function init_web_entry() {
 			if (typeof label !== "string" || !label) throw Error("Missing demo account presentation");
 			return [aliasId, label];
 		}));
-		currentPublicReference = null;
-		try {
-			currentPublicReference = await loadCapturedCurrentReference();
-		} catch {}
-		marketReceiptNotice = createMarketReceiptNotice(currentPublicReference);
-		bitcoinReceiptProjection = createBitcoinReceiptProjection();
 		repository = createMemoryRepository();
 		journalCommand = createJournalCommand({ repository });
 		await initializeDemoJournal(journalCommand, WEB_DEMO_TRADES.slice(0, 2).map(webDemoTradeExample));
@@ -11075,81 +11323,9 @@ function init_web_entry() {
 			holding,
 			chartLibrary: nativeInstrumentChartLibrary
 		});
-		({referenceTicker} = await import("./marketTickerModel-CpTN7V2K.js"));
-		marketTicker = () => referenceTicker(currentPublicReference);
-		preview = Object.freeze({
-			marketTicker,
-			marketDataNotice: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-				currentPublicReference ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-					"공개 참고환율 마지막 자료 수신: ",
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("time", {
-						dateTime: currentPublicReference.daily.observedAt,
-						children: [new Intl.DateTimeFormat("ko-KR", {
-							timeZone: "Asia/Seoul",
-							year: "numeric",
-							month: "2-digit",
-							day: "2-digit",
-							hour: "2-digit",
-							minute: "2-digit",
-							hour12: false
-						}).format(new Date(currentPublicReference.daily.observedAt)), " KST"]
-					}),
-					" · 보관 자료 · 원천 기준일 ",
-					currentPublicReference.daily.observations.at(-1).date
-				] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "공개 참고환율 마지막 자료 수신: 확인할 수 없음" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MarketReceivedNotice, { model: marketReceiptNotice }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BitcoinReceiptNotice, { projection: bitcoinReceiptProjection })
-			] }),
-			instrumentView,
-			connectionCountStore,
-			accountAliases,
-			accountAliasIds: WEB_DEMO_ACCOUNT_ALIAS_IDS,
-			accountDefaultLabels: WEB_DEMO_ACCOUNT_LABELS,
-			portfolioWidgets: createPortfolioWidgetDemo(),
-			fxQuote: WEB_DEMO_FX,
-			portfolio: createWebPortfolio(createDemoSnapshot),
-			manualStorage: storage,
-			backupStorage,
-			backupControls: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackupDownloadControls, {}),
-			displayPreferences,
-			tradeExamples: (onRecord, display) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebDemoTradeNotice, {
-				onRecord,
-				accountAliases: accountAliases(),
-				accountDefaultAliases,
-				currencyDisplay: display?.currency,
-				onCurrencyDisplayChange: display?.onCurrencyChange,
-				fxQuote: display?.fxQuote
-			}),
-			marketView: (active) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicReferenceMarket, {
-				active,
-				release: currentPublicReference,
-				heatmapView: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicHeatmapExplorer, {}),
-				indexView: ({ interest, onlyInterest }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PersonalIndexSnapshots, {
-					interest,
-					onlyInterest
-				}),
-				vixView: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VixSnapshotGauge, {}),
-				cnnView: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CnnArchiveGauge, {}),
-				bitcoinView: (active) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebBitcoinGauge, {
-					request: bitcoinFetch,
-					active,
-					onReceiptSnapshot: bitcoinReceiptProjection.accept
-				})
-			}),
-			marketWidgetView: (id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicMarketWidget, {
-				id,
-				release: currentPublicReference
-			}),
-			connectionsView: (refreshMinutes, onAliasesChange) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebDemoConnections, {
-				store: connectionStore,
-				accountDefaultAliases,
-				refreshMinutes,
-				onAccountAliasesChange: onAliasesChange
-			})
-		});
 		(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandDisplayProvider, {
 			mode: document.documentElement.dataset.brandDisplay === "text-only" ? "text-only" : "original",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, { preview })
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WebApp, {})
 		}) }));
 	})))();
 }

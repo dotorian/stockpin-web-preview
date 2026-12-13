@@ -1,5 +1,23 @@
 @import url("./theme.css?v=22215e1439e2cb3f");
 
+
+/* Commodity placeholders and compact settings must not lose their last word. */
+.public-commodities .public-commodity-trend>span{white-space:nowrap;font-size:11px}
+.global-stock-search-dialog .global-stock-search-heading>button{display:grid;place-items:center;min-width:36px;min-height:36px;color:inherit;background:transparent;border:0;border-radius:8px}
+.global-stock-search-dialog :is(input,button):focus-visible{outline:2px solid var(--accent,#238469);outline-offset:-2px}
+.global-stock-search-dialog .instrument-details:has(>[data-company-interest]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.global-stock-search-dialog .instrument-details>:not(header,[data-company-interest]){grid-column:1/-1;min-width:0}
+.global-stock-search-dialog .instrument-details>header p{margin-bottom:0}
+.global-stock-search-dialog .instrument-details>[data-company-interest]{position:static;margin:0;align-self:center}
+dialog.portfolio-widget-gallery .portfolio-widget-gallery-grid .portfolio-widget-gallery-card[data-gallery-size]>.portfolio-widget-preview{height:168px;flex-basis:168px;overflow:auto}
+.portfolio-widget-gallery .portfolio-widget-preview .reference-rate-name{display:none}
+@media(max-width:640px){
+ dialog.settings-dialog .setting-row .setting-label>.setting-note{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ dialog.settings-dialog .setting-row{flex-wrap:wrap;height:auto}
+ .market-page .public-market-overview{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;max-width:100%;padding-bottom:6px}
+ .market-page .public-market-overview>.public-market-gauge{flex:0 0 min(80%,310px);scroll-snap-align:start}
+}
+
 /* Shared desktop geometry: text roles and explicit 44px hits stay independent. */
 :root {
   --window-toolbar-height: 44px;
@@ -376,6 +394,15 @@ main.settings-page {
   gap: 16px;
   margin-bottom: 4px;
   min-height: 44px;
+}
+.page-title-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.page-title-main .records-back-button {
+  margin-left: -8px;
 }
 .page-title h1 {
   font: 400 18px/1.3 var(--title-font);
@@ -2416,6 +2443,11 @@ button:focus-visible > .icon-tooltip {
 :root body .provider-grid .provider-grid-card:hover,
 :root body .writing-editor .writing-selection-format button:hover,
 :root body .journal-surface.manual-journal-draft .editor-popover-panel button:enabled:hover,
+
+/* SPL-4 (Mingi 2026-12-12): no default scrollbar bars anywhere. Scrolling itself (wheel, trackpad,
+   keyboard, touch) is unchanged. Zero-specificity so places that deliberately keep a thin bar still win. */
+:where(html, body, *) { scrollbar-width: none; }
+:where(html, body, *)::-webkit-scrollbar { display: none; width: 0; height: 0; }
 :root body .journal-surface.manual-journal-draft .manual-title-emoji-choices button:hover { color: var(--green); }
 /* SPL-151: a selected menu keeps its label, icon and count green, hovered or not. */
 :root body .app-shell .sidebar .nav-item.active,
