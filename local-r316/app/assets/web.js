@@ -10970,13 +10970,13 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-DwwJDWHY.js"),
+			import("./NormalAliasApp-Bge6uqrz.js"),
 			import("./InstrumentDetails-B2a_8P5B.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-C_b6d5d_.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-sHSvUskv.js"),
+			import("./WebDemoConnections-DqtofzW3.js"),
 			import("./WebDemoConnectionsState-B0KXSk1-.js"),
 			import("./WebDemoTradeNotice-C9lcxFBa.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),

@@ -3,7 +3,7 @@ import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZ
 import { t as require_react_dom } from "./react-dom-BlG6ce5b.js";
 import { n as init_createLucideIcon, t as createLucideIcon } from "./createLucideIcon-g1ft-bw-.js";
 import { n as init_check, t as Check } from "./check-DNTfTgRd.js";
-import { T as init_circle_check, _ as init_QueryStatus, a as init_connections_catalog, b as Plus, c as init_ProviderGrid, d as init_accountAliases, f as parseAliasEditRequest, g as QueryStatus, h as parseAliasSnapshot, i as init_catalogueLogos, l as UNAVAILABLE_ALIAS_CALLBACKS, m as parseAliasSaveResult, n as keepWebDemoTabInside, o as unsupportedConnectionGroups, p as parseAliasLoadResult, r as catalogueLogos, s as ProviderGrid, u as acceptAliasSaveSnapshot, v as Unlink, w as CircleCheck, x as init_plus, y as init_unlink } from "./webDemoFocus-JwgajQPy.js";
+import { T as init_circle_check, _ as init_QueryStatus, a as init_connections_catalog, b as Plus, c as init_ProviderGrid, d as init_accountAliases, f as parseAliasEditRequest, g as QueryStatus, h as parseAliasSnapshot, i as init_catalogueLogos, l as UNAVAILABLE_ALIAS_CALLBACKS, m as parseAliasSaveResult, n as keepWebDemoTabInside, o as unsupportedConnectionGroups, p as parseAliasLoadResult, r as catalogueLogos, s as ProviderGrid, u as acceptAliasSaveSnapshot, v as Unlink, w as CircleCheck, x as init_plus, y as init_unlink } from "./webDemoFocus-CLQ5skS0.js";
 import { C as readReferenceRates, D as readFx, E as isOldFx, O as writeFx, S as init_referenceRates, T as init_referenceFx, _ as writeReferenceYearHistory, a as init_WebDemoMarketPanels, b as decodeReferenceHistory, c as init_WebDemoMarketModel, d as ReferenceRateRows, f as ReferenceRatesTable, g as readReferenceYearHistory, h as init_referenceYearHistory, i as WebDemoMarketPanels, m as REFERENCE_YEAR_HISTORY_KEY, o as init_fear_greed_details, p as init_ReferenceRatesTable, s as decodeWebDemoMarket, w as writeReferenceRates, x as init_referenceHistory, y as REFERENCE_HISTORY_KEY } from "./WebDemoMarketPanels-D54FM7Gn.js";
 import { a as init_tooltip_layout, c as SidebarOpenIcon, d as init_surface, f as TriangleAlert, h as init_info, l as WonSign, m as Info, o as AppIcon, p as init_triangle_alert, r as centeredTooltipLeft, s as SidebarCloseIcon, t as TOOLTIP_LAYOUT, u as init_AppIcon } from "./tooltip-layout-Dew1En4j.js";
 import { a as init_StatusMark, i as StatusMark, n as init_ThemeControl, o as LoaderCircle, s as init_loader_circle, t as ThemeControl } from "./ThemeControl-DvjUI3wi.js";
@@ -31794,7 +31794,7 @@ function SettingsDialog({ openerRef, currencyControl, refreshControl, textSizeCo
 								className: "setting-row setting-refresh-row",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime$27.jsx)(SettingLabel, {
 									title: "자산 자동 갱신",
-									note: "연결한 계좌의 자산을 고른 간격마다 다시 불러와요."
+									note: previewStorageInfo ? "예시에서는 자동 갱신하지 않아요. 선택한 간격은 연결 계좌용입니다." : "연결한 계좌의 자산을 고른 간격마다 다시 불러와요."
 								}), refreshControl]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime$27.jsxs)("div", {
@@ -65191,6 +65191,7 @@ function App({ companyCalendar, preview, marketView, nativeMarketDataNotice, nor
 													})
 												}),
 												(page === "overview" || page === "holdings") && /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(QueryStatus, {
+													example: !!preview || demo,
 													fetchedAt: snapshot?.fetchedAt ?? null,
 													autoMinutes: autoRefreshAvailable ? refreshMinutes : 0,
 													demoDisplayedAt: demo && sourceSnapshot && demoDisplay && demoDisplay.scope === demoDisplayScope ? demoDisplay.completedAt : null
