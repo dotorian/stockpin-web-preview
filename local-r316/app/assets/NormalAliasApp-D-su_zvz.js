@@ -8956,6 +8956,13 @@ function ManualNoteCalendar({ companyCalendar, notes, initialMonth, disabled, on
 		owned: current.owned,
 		watchlist: current.watchlist,
 		major: current.major
+	}).map((row) => {
+		const suffix = ` · ${row.kind}`;
+		if (row.rights.scope !== "synthetic-test-only" || !row.title.endsWith(suffix)) return row;
+		return {
+			...row,
+			title: `${row.title.slice(0, -suffix.length)} · ${companyKindLabel(row.kind)}`
+		};
 	}));
 	const companyItems = companyGroups.events;
 	const update = (patch) => {
@@ -23009,7 +23016,7 @@ function sortHoldingPositions(positions, sort, sortBasisPositions) {
 		return sort === "value-asc" ? compareDecimalStrings(a.marketValue.amount, b.marketValue.amount) : compareDecimalStrings(b.marketValue.amount, a.marketValue.amount);
 	});
 }
-function HoldingsTable({ positions, sortBasisPositions, sourcePositions, demo, privacy, compact = false, initialView = "list", unavailable = false, unavailableContent, accountLabels = {}, countLabel, renderInstrument, renderHeader }) {
+function HoldingsTable({ exampleQuote, positions, sortBasisPositions, sourcePositions, demo, privacy, compact = false, initialView = "list", unavailable = false, unavailableContent, accountLabels = {}, countLabel, renderInstrument, renderHeader }) {
 	const [sort, setSort] = (0, import_react$50.useState)("value");
 	const [selection, setSelection] = (0, import_react$50.useState)(null);
 	const region = (0, import_react$50.useRef)(null);
@@ -23207,6 +23214,16 @@ function HoldingsTable({ positions, sortBasisPositions, sourcePositions, demo, p
 	}
 	return /* @__PURE__ */ (0, import_jsx_runtime$64.jsxs)(import_jsx_runtime$64.Fragment, { children: [
 		renderHeader ? renderHeader(controls) : controls,
+		exampleQuote && !privacy && positions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime$64.jsxs)("p", {
+			className: "holdings-sort-basis",
+			children: [
+				"예시 환산 · 1달러 = ",
+				exampleQuote.rate,
+				"원 · ",
+				exampleQuote.date,
+				" 가상 환율 · 시장 시세와 별도"
+			]
+		}),
 		countLabel && /* @__PURE__ */ (0, import_jsx_runtime$64.jsx)("p", {
 			className: "table-count",
 			children: countLabel
@@ -63673,26 +63690,30 @@ function AccountScopePicker({ accounts, included, labels, onChange }) {
 				id,
 				className: "account-scope-options",
 				"aria-label": "합산할 계좌",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("label", {
-					className: "account-scope-master",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("input", {
-						type: "checkbox",
-						"aria-label": "모든 계좌 선택",
-						"aria-checked": mixed ? "mixed" : all,
-						checked: all,
-						ref: (node) => {
-							if (node) node.indeterminate = mixed;
-						},
-						onChange: () => onChange(all ? [] : accounts.map((a) => a.id))
-					}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "전체 선택" })]
-				}), accounts.map((account) => {
-					const checked = ids.includes(account.id);
-					return /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("label", { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("input", {
-						type: "checkbox",
-						checked,
-						onChange: () => onChange(checked ? ids.filter((id) => id !== account.id) : accounts.filter((a) => a.id === account.id || ids.includes(a.id)).map((a) => a.id))
-					}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: labels[account.id] ?? account.maskedLabel })] }, account.id);
-				})]
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("label", {
+						className: "account-scope-master",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("input", {
+							type: "checkbox",
+							"aria-label": "모든 계좌 선택",
+							"aria-checked": mixed ? "mixed" : all,
+							checked: all,
+							ref: (node) => {
+								if (node) node.indeterminate = mixed;
+							},
+							onChange: () => onChange(all ? [] : accounts.map((a) => a.id))
+						}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: "전체 선택" })]
+					}),
+					accounts.map((account) => {
+						const checked = ids.includes(account.id);
+						return /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("label", { children: [/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("input", {
+							type: "checkbox",
+							checked,
+							onChange: () => onChange(checked ? ids.filter((id) => id !== account.id) : accounts.filter((a) => a.id === account.id || ids.includes(a.id)).map((a) => a.id))
+						}), /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", { children: labels[account.id] ?? account.maskedLabel })] }, account.id);
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("small", { children: "자산 자료가 있는 계좌만 표시해요. 확인 실패로 자료가 없는 계좌는 합산에서 제외돼요." })
+				]
 			}),
 			accounts.length > 0 && count === 0 && /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("span", {
 				className: "account-scope-empty",
@@ -65377,6 +65398,7 @@ function App({ companyCalendar, preview, marketView, nativeMarketDataNotice, nor
 												className: "private-dashboard",
 												"aria-label": "종목 점검 화면",
 												children: /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(HoldingsTable, {
+													exampleQuote: preview?.fxQuote,
 													positions: holdingPositions,
 													sortBasisPositions: assetSnapshot?.positions,
 													sourcePositions: demo ? sourceSnapshot?.positions : void 0,
@@ -65509,6 +65531,7 @@ function App({ companyCalendar, preview, marketView, nativeMarketDataNotice, nor
 																	compact: false,
 																	initialView: "list",
 																	renderInstrument: previewInstrumentView ?? normalInstrumentView,
+																	exampleQuote: preview?.fxQuote,
 																	positions: holdingPositions,
 																	sortBasisPositions: assetSnapshot?.positions,
 																	sourcePositions: demo ? sourceSnapshot?.positions : void 0,
@@ -65553,6 +65576,7 @@ function App({ companyCalendar, preview, marketView, nativeMarketDataNotice, nor
 													positions.length > 0 && portfolioReadIssue,
 													/* @__PURE__ */ (0, import_jsx_runtime$1.jsx)(HoldingsTable, {
 														renderInstrument: previewInstrumentView ?? normalInstrumentView,
+														exampleQuote: preview?.fxQuote,
 														positions: holdingPositions,
 														sortBasisPositions: assetSnapshot?.positions,
 														sourcePositions: demo ? sourceSnapshot?.positions : void 0,

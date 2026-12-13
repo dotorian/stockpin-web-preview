@@ -10970,7 +10970,7 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-Bge6uqrz.js"),
+			import("./NormalAliasApp-D-su_zvz.js"),
 			import("./InstrumentDetails-B2a_8P5B.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-C_b6d5d_.js"),
@@ -10988,7 +10988,7 @@ function init_web_entry() {
 			import("./marketRemainingReceiptSupply-BD7ilgFQ.js"),
 			import("./MarketReceiptNoticePanel-BXvlFb9U.js"),
 			import("./bitcoinReceiptProjection-DnpEJp9u.js"),
-			import("./BitcoinReceiptNotice-CXuFo6wD.js"),
+			import("./BitcoinReceiptNotice-haRdYXcc.js"),
 			import("./PublicMarketWidget-BaYUFd6d.js"),
 			import("./PublicHeatmapExplorer-Orsq-h9V.js"),
 			import("./BrandDisplayContext-CgrjSab4.js")
