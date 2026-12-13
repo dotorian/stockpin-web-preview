@@ -3,12 +3,12 @@ import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZ
 import { M as init_heart, a as init_WebDemoMarketPanels, d as ReferenceRateRows, j as Heart, k as createMarketInterestStore, l as MarketMetricNote, n as MARKET_INDEX_ITEMS, p as init_ReferenceRatesTable, r as MarketRegionIndexGroups, u as init_MarketMetricNote } from "./WebDemoMarketPanels-D54FM7Gn.js";
 import { o as AppIcon, u as init_AppIcon } from "./tooltip-layout-Dew1En4j.js";
 import { n as init_refresh_cw, t as RefreshCw } from "./refresh-cw-FFIPTwfU.js";
-import { n as PublicReferenceLineChart, r as init_PublicReferenceLineChart, s as init_chart_surface, t as ChartSoftwareNotices } from "./PublicReferenceLineChart-HomJPqrd.js";
+import { n as PublicReferenceLineChart, r as init_PublicReferenceLineChart, s as init_chart_surface, t as ChartSoftwareNotices } from "./PublicReferenceLineChart-DUpwSp9J.js";
 import { n as init_WidgetMetricHelp, t as WidgetMetricHelp } from "./WidgetMetricHelp-_QP_D_4g.js";
 import { l as init_surfaces, n as DetailModal } from "./surfaces-Cwt3haRL.js";
 import { i as release_default, n as readDisclosureReceipts, r as init_release, t as init_receiptReader } from "./receiptReader-CeGAZAn3.js";
 import { n as init_MarketNamedPanel, t as MarketNamedPanel } from "./MarketNamedPanel-DWpCGdl1.js";
-import { n as referenceCurrentValue, r as signedReferenceChange } from "./referenceChangeDisplay-BkWjRy3G.js";
+import { n as referenceCurrentValue, r as signedReferenceChange } from "./referenceChangeDisplay-CiUFb7X4.js";
 import { a as init_portfolio, r as compareDecimalStrings } from "./portfolio-BKS-rR_w.js";
 import { n as isObservationDate, r as isUTCReceivedAt } from "./publicObservationTime-CkLHrLBk.js";
 import { A as curve_release_default, C as KOREA_TREASURY_INTEREST_IDS, D as decodeTreasuryCurve, E as TREASURY_CURVE_IDS, O as init_curve, S as readJapanTreasury, T as readKoreaTreasury, _ as CHINA_TREASURY_INTEREST_IDS, a as DUBAI_SPOT_SOURCE, b as JAPAN_TREASURY_INTEREST_IDS, c as readDubaiSpot, d as wtiSnapshotComparison, f as init_opinet_dubai_capture, g as CHINA_TREASURY_DEFAULT_TENORS, h as personal_wti_observation_default, i as DUBAI_SPOT_ID, j as init_curve_release, k as projectTreasuryCurve, l as init_wti_snapshot, m as init_personal_wti_observation, n as init_npay_commodities, o as dubaiSpotComparison, p as opinet_dubai_capture_default, r as readNpayCommodities, s as init_opinet_dubai, t as NPAY_COMMODITY_INTEREST_IDS, u as readWtiSnapshot, v as init_chinabond_government, w as init_reader, x as init_reader$1, y as readChinaTreasury } from "./npay-commodities-DZA2Rk9H.js";
@@ -1899,7 +1899,7 @@ function Attribution({ release: r }) {
 			className: "market-source",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("p", { children: "출처: European Central Bank (ECB) · 정보용 일별 참고환율 · 거래용 아님" }),
-				/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("p", { children: "StockPin 계산 참고율: 같은 날짜 EUR 기준 원천율로 계산합니다. 달러/원 = KRW/EUR ÷ USD/EUR. 다른 교차율도 같은 날짜의 원천율 비율이며 엔/원도 1엔당 원화로 표시합니다." }),
+				/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("p", { children: "StockPin 계산 참고율: 같은 날짜 EUR 기준 원천율로 계산합니다. 달러/원은 유로당 원화를 유로당 달러로 나눈 값입니다. 다른 교차율도 같은 날짜의 원천율 비율이며 엔/원도 1엔당 원화로 표시합니다." }),
 				/* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)("p", { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("a", {
 						href: r.daily.sourceUrl,
@@ -1942,7 +1942,7 @@ function Attribution({ release: r }) {
 	});
 }
 function RateWindowAverages({ release, pairId }) {
-	const digits = pairId === "jpykrw100" ? 4 : PUBLIC_REFERENCE_PAIRS.find((p) => p.id === pairId)?.quote === "KRW" ? 0 : 2;
+	const digits = 2;
 	const windows = ["7d", "3m"].map((period) => rateWindowAverage(release, pairId, period, digits));
 	return /* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("section", {
 		className: "reference-rate-averages",
@@ -2008,8 +2008,8 @@ function PublicReferenceDetail({ release, pairId, onClose }) {
 		children: "참고환율 항목 확인 필요"
 	});
 	const v = projectPublicReference(r, pairId, period), coverage = r.history?.observations ?? r.daily.observations;
-	const digits = pairId === "jpykrw100" ? 4 : pair.quote === "KRW" ? 0 : 2;
-	const unit = `${pair.quote}/${pairId === "jpykrw100" ? "1 JPY" : pair.base}`;
+	const digits = 2;
+	const basis = `1${pair.label.split("/")[0]}당`, unit = `${pair.unit} (${basis})`;
 	const amount = v.points.length > 1 ? v.points.at(-1).value - v.points[0].value : null;
 	const change = v.points.length > 1 && v.points[0].value > 0 ? (v.points.at(-1).value / v.points[0].value - 1) * 100 : null;
 	return /* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)(DetailModal, {
@@ -2036,10 +2036,9 @@ function PublicReferenceDetail({ release, pairId, onClose }) {
 			children: [/* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)("aside", { children: [/* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)("p", {
 				className: "reference-detail-change",
 				children: [
-					pair.base,
-					" 1단위당 ",
-					pair.quote,
-					/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("strong", { children: v.value === null ? "미제공" : referenceCurrentValue(v.value, digits) })
+					basis,
+					" ",
+					/* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("strong", { children: v.value === null ? "미제공" : referenceCurrentValue(v.value, digits) + pair.unit })
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime$10.jsx)(RateWindowAverages, {
 				release: r,
@@ -2083,7 +2082,7 @@ function PublicReferenceDetail({ release, pairId, onClose }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)("p", {
 						className: "reference-detail-change",
-						children: ["선택기간 변동액 ", /* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("strong", { children: amount !== null && Number.isFinite(amount) ? `${signedReferenceChange(amount, digits === 4 ? 4 : 2)} ${unit}` : "변동액 미확인" })]
+						children: ["선택기간 변동액 ", /* @__PURE__ */ (0, import_jsx_runtime$10.jsx)("strong", { children: amount !== null && Number.isFinite(amount) ? `${signedReferenceChange(amount, digits)} ${unit}` : "변동액 미확인" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime$10.jsxs)("p", {
 						className: "reference-detail-change",
@@ -2495,7 +2494,7 @@ function init_SpotCommodityHistoryDetail() {
 }
 //#endregion
 //#region src/features/market/public-commodities/NpayCommodityRows.tsx
-function NpayCommodityRows({ interest, onlyInterest = false, afterBrent }) {
+function NpayCommodityRows({ interest, onlyInterest = false, afterBrent, children }) {
 	const rows = readNpayCommodities();
 	const visibleRows = rows.filter((row) => !onlyInterest || interest?.ids.includes(row.id));
 	const [detailId, setDetailId] = (0, import_react$6.useState)(null), opener = (0, import_react$6.useRef)(null), panelId = (0, import_react$6.useId)();
@@ -2508,152 +2507,156 @@ function NpayCommodityRows({ interest, onlyInterest = false, afterBrent }) {
 		const target = opener.current;
 		if (target?.isConnected && !target.disabled) target.focus({ preventScroll: true });
 	};
-	if (!rows.some((r) => !onlyInterest || interest?.ids.includes(r.id)) && !afterBrent) return null;
+	if (!rows.some((r) => !onlyInterest || interest?.ids.includes(r.id)) && !afterBrent && !children) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)(import_jsx_runtime$6.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("dl", {
 		className: "public-commodity-row public-commodity-market-snapshots",
-		children: [rows.map((row) => {
-			if (onlyInterest && !interest?.ids.includes(row.id)) return row.code === "LCOcv1" ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(import_react$6.Fragment, { children: afterBrent }, row.id) : null;
-			const q = row.quote, segments = q ? miniSegments(row.points) : [], selected = interest?.ids.includes(row.id) ?? false;
-			const averageWindows = ["3m", "7d"].map((period) => commodityWindowAverage(row.points, row.historyAsOf, period, row.unit));
-			const last = row.points.at(-1)?.value, prior = row.points.at(-2)?.value;
-			const comparison = last != null && prior != null ? compareDecimalStrings(last, prior) : null;
-			const trendDirection = comparison === null ? "unknown" : comparison > 0 ? "up" : comparison < 0 ? "down" : "flat";
-			const percent = q ? zero$1(q.percent) && !zero$1(q.change) ? `0.01% 미만 ${q.direction === "down" ? "하락" : "상승"}` : `${q.direction === "up" ? "+" : ""}${q.percent}%` : null;
-			return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)(import_react$6.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
-				"data-npay-commodity": row.code,
-				"data-supply-status": q ? "stored-reference" : "unconnected",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("dt", { children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("span", {
-						className: "commodity-row-name",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
-							type: "button",
-							className: "commodity-detail-open",
-							"aria-label": `${row.label} 상세 추이`,
-							"aria-expanded": detailId === row.id,
-							"aria-controls": detailId === row.id ? panelId : void 0,
-							onClick: (event) => {
-								opener.current = event.currentTarget;
-								setDetailId(row.id);
-							},
-							children: row.label
-						}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)(MarketDataHelp, {
-							label: row.label,
-							brief: `${q?.exchange ?? "공급 미확인"} 근월 선물의 보관 시세입니다.`,
-							asOf: q?.asOf,
-							receivedAt: q?.receivedAt,
-							sourceUrl: row.sourceUrl,
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									q?.rawSourceName ?? "가격 자료 미확인",
-									" · Npay 증권 · 원문 식별자 ",
-									row.code,
-									". 현물·ETF·Micro 계약이 아닙니다."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									"단위 ",
-									row.unit === "USc/BSH" ? "미국 센트/부셸 (USc/BSH) · 달러/부셸 아님" : row.unit,
-									". ",
-									q ? `현재 표시 월물 ${q.month}` : "월물 미확인",
-									". 근월물 교체 시 대상 월물이 바뀌는 공급자 시리즈이며, 고정 월물의 장기 이력으로 표시하지 않습니다. 교체 기준·과거 시점별 월물은 미확인입니다."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									"가격 기준 ",
-									q?.asOf ?? "미확인",
-									" · 원문 수신 ",
-									q?.receivedAt ?? "미확인",
-									". 공급자 현지 시각과 수신시각은 서로 다릅니다."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [q?.priceType === "DELAYED_PRICE" ? `제공자 지연시세 · 명시 지연 ${q.delayMinutes ?? "미확인"}분` : "제공자 종가 자료 · 정확 지연시간 미확인", ". 현재 화면은 고정 보관본으로 실시간·자동 갱신이 아닙니다."] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									"증감·등락률은 제공자가 각각 반올림해 제공한 값입니다. 표시가격으로 다시 계산하지 않았으며 정확 비교 기준시각은 미확인입니다. 원문 가격 ",
-									q?.rawPrice ?? "미확인",
-									" · ",
-									row.unit,
-									"."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									"미니추이는 별도 일별 원문 ",
-									row.points.filter((p) => p.value !== null).length,
-									"관측 · ",
-									row.points[0]?.date ?? "미확인",
-									"–",
-									row.historyAsOf ?? "미확인",
-									". 현재 시세를 이력 끝에 붙이지 않았습니다. 월물 교체·조정 방식이 확인되지 않아 고정계약 수익률 비교용이 아닙니다."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
-									"이력 수신 ",
-									row.historyReceivedAt ?? "미확인",
-									". 미연결은 0이 아니며 없는 관측점을 만들지 않습니다."
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(CommodityAverageExplanation, { windows: averageWindows }),
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("a", {
-									href: row.sourceUrl,
-									target: "_blank",
-									rel: "noopener noreferrer",
-									children: "Npay 원문"
-								})
-							]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
-						className: "commodity-row-meta",
-						children: q ? `${q.exchange} · ${q.month}` : "시세 미확인"
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("dd", {
-						className: "public-commodity-trend",
-						"data-direction": trendDirection,
-						children: q && segments.length ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("svg", {
-							viewBox: "0 0 96 32",
-							preserveAspectRatio: "xMinYMid meet",
-							role: "img",
-							"aria-label": `${row.label} 제공자 일별 근월물 추이`,
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("title", { children: `${row.points[0]?.date}–${row.historyAsOf} · ${row.unit} · 근월물 시리즈 · 월물 교체 방식 미확인 · 현재값 추가 없음 · 선 색은 마지막 두 일별 관측 비교` }),
-								averageWindows.map((w) => {
-									const y = commodityAverageLineY(w, row.points);
-									return y === null ? null : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("line", {
-										"data-commodity-reference": w.period,
-										x1: "4",
-										x2: "92",
-										y1: y,
-										y2: y,
-										strokeDasharray: "3 3",
-										children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("title", { children: `${w.period === "3m" ? "3개월" : "1주일"} 관측 평균 ${w.display} ${w.unit} · 이력 기준 ${row.historyAsOf}` })
-									}, w.period);
-								}),
-								segments.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("polyline", { points: s.map((p) => `${p.x},${p.y}`).join(" ") }, i))
-							]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { children: "추이 미확인" })
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(CommodityAverages, {
-						windows: averageWindows,
-						asOf: row.historyAsOf
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("dd", {
-						className: "market-row-price-pair",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("strong", {
-							"aria-description": q ? `${q.asOf} · ${q.rawPrice} ${row.unit} · ${row.code} · 월물 ${q.month} · 보관시세` : void 0,
-							children: q ? `${amount(q.price, row.unit)}${row.unit === "USD/LBS" ? "/lb" : ""}` : "—"
+		children: [
+			rows.map((row) => {
+				if (onlyInterest && !interest?.ids.includes(row.id)) return row.code === "LCOcv1" ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(import_react$6.Fragment, { children: afterBrent }, row.id) : null;
+				const q = row.quote, segments = q ? miniSegments(row.points) : [], selected = interest?.ids.includes(row.id) ?? false;
+				const averageWindows = ["3m", "7d"].map((period) => commodityWindowAverage(row.points, row.historyAsOf, period, row.unit));
+				const last = row.points.at(-1)?.value, prior = row.points.at(-2)?.value;
+				const comparison = last != null && prior != null ? compareDecimalStrings(last, prior) : null;
+				const trendDirection = comparison === null ? "unknown" : comparison > 0 ? "up" : comparison < 0 ? "down" : "flat";
+				const percent = q ? zero$1(q.percent) && !zero$1(q.change) ? `0.01% 미만 ${q.direction === "down" ? "하락" : "상승"}` : `${q.direction === "up" ? "+" : ""}${q.percent}%` : null;
+				return /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)(import_react$6.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("div", {
+					"data-npay-commodity": row.code,
+					"data-supply-status": q ? "stored-reference" : "unconnected",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("dt", { children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("span", {
+							className: "commodity-row-name",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+								type: "button",
+								className: "commodity-detail-open",
+								"aria-label": `${row.label} 상세 추이`,
+								"aria-expanded": detailId === row.id,
+								"aria-controls": detailId === row.id ? panelId : void 0,
+								onClick: (event) => {
+									opener.current = event.currentTarget;
+									setDetailId(row.id);
+								},
+								children: row.label
+							}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)(MarketDataHelp, {
+								label: row.label,
+								brief: `${q?.exchange ?? "공급 미확인"} 근월 선물의 보관 시세입니다.`,
+								asOf: q?.asOf,
+								receivedAt: q?.receivedAt,
+								sourceUrl: row.sourceUrl,
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										q?.rawSourceName ?? "가격 자료 미확인",
+										" · Npay 증권 · 원문 식별자 ",
+										row.code,
+										". 현물·ETF·Micro 계약이 아닙니다."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										"단위 ",
+										row.unit === "USc/BSH" ? "미국 센트/부셸 (USc/BSH) · 달러/부셸 아님" : row.unit,
+										". ",
+										q ? `현재 표시 월물 ${q.month}` : "월물 미확인",
+										". 근월물 교체 시 대상 월물이 바뀌는 공급자 시리즈이며, 고정 월물의 장기 이력으로 표시하지 않습니다. 교체 기준·과거 시점별 월물은 미확인입니다."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										"가격 기준 ",
+										q?.asOf ?? "미확인",
+										" · 원문 수신 ",
+										q?.receivedAt ?? "미확인",
+										". 공급자 현지 시각과 수신시각은 서로 다릅니다."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [q?.priceType === "DELAYED_PRICE" ? `제공자 지연시세 · 명시 지연 ${q.delayMinutes ?? "미확인"}분` : "제공자 종가 자료 · 정확 지연시간 미확인", ". 현재 화면은 고정 보관본으로 실시간·자동 갱신이 아닙니다."] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										"증감·등락률은 제공자가 각각 반올림해 제공한 값입니다. 표시가격으로 다시 계산하지 않았으며 정확 비교 기준시각은 미확인입니다. 원문 가격 ",
+										q?.rawPrice ?? "미확인",
+										" · ",
+										row.unit,
+										"."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										"미니추이는 별도 일별 원문 ",
+										row.points.filter((p) => p.value !== null).length,
+										"관측 · ",
+										row.points[0]?.date ?? "미확인",
+										"–",
+										row.historyAsOf ?? "미확인",
+										". 현재 시세를 이력 끝에 붙이지 않았습니다. 월물 교체·조정 방식이 확인되지 않아 고정계약 수익률 비교용이 아닙니다."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("p", { children: [
+										"이력 수신 ",
+										row.historyReceivedAt ?? "미확인",
+										". 미연결은 0이 아니며 없는 관측점을 만들지 않습니다."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(CommodityAverageExplanation, { windows: averageWindows }),
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("a", {
+										href: row.sourceUrl,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										children: "Npay 원문"
+									})
+								]
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
-							className: "public-commodity-change",
-							"data-direction": q?.direction ?? "unknown",
-							"aria-description": q ? `제공자 증감 ${q.change} ${row.unit} · 등락률 ${q.percent}% · 정확 비교 기준시각 미확인` : "자료 미연결",
-							children: q ? `${amount(q.change, row.unit, true)} (${percent})` : "등락 미확인"
-						})]
-					}),
-					interest && /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("dd", { children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
-						type: "button",
-						className: "public-commodity-interest",
-						"aria-pressed": selected,
-						"aria-label": `${row.label} 관심 ${selected ? "해제" : "추가"}`,
-						onClick: () => interest.onToggle(row.id),
-						children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(AppIcon, {
-							icon: Heart,
-							size: 18
-						})
-					}) })
-				]
-			}), row.code === "LCOcv1" ? afterBrent : null] }, row.id);
-		}), !rows.some((r) => r.code === "LCOcv1") ? afterBrent : null]
+							className: "commodity-row-meta",
+							children: q ? `${q.exchange} · ${q.month}` : "시세 미확인"
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("dd", {
+							className: "public-commodity-trend",
+							"data-direction": trendDirection,
+							children: q && segments.length ? /* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("svg", {
+								viewBox: "0 0 96 32",
+								preserveAspectRatio: "xMinYMid meet",
+								role: "img",
+								"aria-label": `${row.label} 제공자 일별 근월물 추이`,
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("title", { children: `${row.points[0]?.date}–${row.historyAsOf} · ${row.unit} · 근월물 시리즈 · 월물 교체 방식 미확인 · 현재값 추가 없음 · 선 색은 마지막 두 일별 관측 비교` }),
+									averageWindows.map((w) => {
+										const y = commodityAverageLineY(w, row.points);
+										return y === null ? null : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("line", {
+											"data-commodity-reference": w.period,
+											x1: "4",
+											x2: "92",
+											y1: y,
+											y2: y,
+											strokeDasharray: "3 3",
+											children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("title", { children: `${w.period === "3m" ? "3개월" : "1주일"} 관측 평균 ${w.display} ${w.unit} · 이력 기준 ${row.historyAsOf}` })
+										}, w.period);
+									}),
+									segments.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("polyline", { points: s.map((p) => `${p.x},${p.y}`).join(" ") }, i))
+								]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", { children: "추이 미확인" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(CommodityAverages, {
+							windows: averageWindows,
+							asOf: row.historyAsOf
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime$6.jsxs)("dd", {
+							className: "market-row-price-pair",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("strong", {
+								"aria-description": q ? `${q.asOf} · ${q.rawPrice} ${row.unit} · ${row.code} · 월물 ${q.month} · 보관시세` : void 0,
+								children: q ? `${amount(q.price, row.unit)}${row.unit === "USD/LBS" ? "/lb" : ""}` : "—"
+							}), /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("span", {
+								className: "public-commodity-change",
+								"data-direction": q?.direction ?? "unknown",
+								"aria-description": q ? `제공자 증감 ${q.change} ${row.unit} · 등락률 ${q.percent}% · 정확 비교 기준시각 미확인` : "자료 미연결",
+								children: q ? `${amount(q.change, row.unit, true)} (${percent})` : "등락 미확인"
+							})]
+						}),
+						interest && /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("dd", { children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)("button", {
+							type: "button",
+							className: "public-commodity-interest",
+							"aria-pressed": selected,
+							"aria-label": `${row.label} 관심 ${selected ? "해제" : "추가"}`,
+							onClick: () => interest.onToggle(row.id),
+							children: /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(AppIcon, {
+								icon: Heart,
+								size: 18
+							})
+						}) })
+					]
+				}), row.code === "LCOcv1" ? afterBrent : null] }, row.id);
+			}),
+			!rows.some((r) => r.code === "LCOcv1") ? afterBrent : null,
+			children
+		]
 	}), selectedRow && /* @__PURE__ */ (0, import_jsx_runtime$6.jsx)(CommodityHistoryDetail, {
 		id: panelId,
 		row: selectedRow,
@@ -2964,11 +2967,8 @@ function PublicCommodities({ interest, onlyInterest = false, snapshot = personal
 							setDetail("dubai");
 						}
 					}
-				}) : void 0
-			}),
-			showWti && /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(import_jsx_runtime$4.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)("dl", {
-				className: "public-commodity-row",
-				children: /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
+				}) : void 0,
+				children: showWti && /* @__PURE__ */ (0, import_jsx_runtime$4.jsxs)("div", {
 					"data-commodity-series": "RWTCD",
 					"data-commodity-averages": "present",
 					"data-supply-status": quote ? "daily-snapshot" : "unconnected",
@@ -3053,7 +3053,7 @@ function PublicCommodities({ interest, onlyInterest = false, snapshot = personal
 						}) })
 					]
 				})
-			}) }),
+			}),
 			detail === "wti" && showWti && quote && /* @__PURE__ */ (0, import_jsx_runtime$4.jsx)(SpotCommodityHistoryDetail, {
 				id: panelId,
 				label: "WTI 현물",
@@ -3813,7 +3813,7 @@ function PublicReferenceMarket({ release, heatmapView, treasuryView, indexView, 
 	} catch {}
 	const rows = r ? PUBLIC_REFERENCE_PAIRS.map((p) => {
 		const v = projectPublicReference(r, p.id, "90d");
-		const averages = ["3m", "7d"].map((period) => rateWindowAverage(r, p.id, period, p.id === "jpykrw100" ? 4 : p.quote === "KRW" ? 0 : 2));
+		const averages = ["3m", "7d"].map((period) => rateWindowAverage(r, p.id, period, 2));
 		const window = averages[0];
 		const points = (r.history?.observations ?? r.daily.observations).filter((o) => o.date >= window.start && o.date <= window.end).flatMap((o) => {
 			const base = p.base === "EUR" ? 1 : Number(o.rates[p.base]), quote = Number(o.rates[p.quote]);
@@ -3836,13 +3836,13 @@ function PublicReferenceMarket({ release, heatmapView, treasuryView, indexView, 
 			id: p.id,
 			label: p.label,
 			baseAmount: 1,
-			value: v.value === null ? "—" : referenceCurrentValue(v.value, p.id === "jpykrw100" ? 4 : p.quote === "KRW" ? 0 : 2),
-			valueTitle: v.value === null ? "미제공" : `${p.id === "jpykrw100" ? 1 : p.amount} ${p.base} = ${v.value} ${p.quote}`,
+			value: v.value === null ? "—" : referenceCurrentValue(v.value, 2),
+			valueTitle: v.value === null ? "미제공" : `1${p.label.split("/")[0]}당 ${referenceCurrentValue(v.value, 2)}${p.unit}`,
 			unit: p.unit,
 			segments: chart.segments,
 			trendTitle: `${window.start}–${window.end} · 달력 3개월 · 실제 ${points.length}개 일별 관측 · 원천 관측값을 이은 선 · 보간 없음${averageLines.some((line) => line.period === "3m") ? " · 가로 점선: 달력 3개월 실제 관측 평균" : ""}`,
 			direction: v.change === null ? "unknown" : v.change > 0 ? "up" : v.change < 0 ? "down" : "flat",
-			change: v.change === null ? "등락 미확인" : `${signedReferenceChange(v.change, p.id === "jpykrw100" ? 4 : 2)} ${p.unit} · ${v.percent === null ? "등락률 미확인" : `${signedReferenceChange(v.percent)}%`}`,
+			change: v.change === null ? "등락 미확인" : `${signedReferenceChange(v.change, 2)} ${p.unit} · ${v.percent === null ? "등락률 미확인" : `${signedReferenceChange(v.percent)}%`}`,
 			comparison: v.comparisonDate ? `${v.comparisonDate} 발표 대비` : null,
 			averages,
 			averageLines,

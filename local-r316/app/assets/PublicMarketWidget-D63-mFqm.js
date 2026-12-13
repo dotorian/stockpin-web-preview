@@ -2,9 +2,9 @@ import { n as __esmMin } from "./rolldown-runtime-CPHnOetI.js";
 import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZLNu-.js";
 import { d as ReferenceRateRows, p as init_ReferenceRatesTable } from "./WebDemoMarketPanels-D54FM7Gn.js";
 import { n as init_WidgetMetricHelp, t as WidgetMetricHelp } from "./WidgetMetricHelp-_QP_D_4g.js";
-import { n as referenceCurrentValue, r as signedReferenceChange } from "./referenceChangeDisplay-BkWjRy3G.js";
+import { n as referenceCurrentValue, r as signedReferenceChange } from "./referenceChangeDisplay-CiUFb7X4.js";
 import { c as decodePublicReferenceRelease, d as projectPublicReference, l as init_contract } from "./contract-DZxUbsTb.js";
-import { a as PublicReferenceDetail, i as referenceObservationDates, n as init_PublicReferenceMarket, r as referenceGeometry } from "./PublicReferenceMarket-BclB1iNK.js";
+import { a as PublicReferenceDetail, i as referenceObservationDates, n as init_PublicReferenceMarket, r as referenceGeometry } from "./PublicReferenceMarket-D-HtCbqF.js";
 //#region src/features/market/public-reference/PublicMarketWidget.tsx
 /** Public source only. Missing permission/data never borrows the fixed-demo feed. */
 function PublicMarketWidget({ id, release }) {

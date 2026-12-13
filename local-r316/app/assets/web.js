@@ -10895,7 +10895,7 @@ function init_styles() {
 		{
 			const l = document.createElement("link");
 			l.rel = "stylesheet";
-			l.href = "css-source/src/styles.css?v=d21f58552d205fd21d66d1bd831f288c44bcca37c4bc69c6e257b795004406b2";
+			l.href = "css-source/src/styles.css?v=ef06dab22938cb59d5d54e52a8a0aa0ef5953ac181c86f4be68bc796e388a239";
 			document.head.appendChild(l);
 		}
 	})))();
@@ -10970,8 +10970,8 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket, loadCapturedCurrentReference}, {WebBitcoinGauge}, {VixSnapshotGauge}, {CnnArchiveGauge}, {PersonalIndexSnapshots}, {createRemainingMarketReceiptNotice: createMarketReceiptNotice}, {MarketReceivedNotice}, {createBitcoinReceiptProjection}, {BitcoinReceiptNotice}, {PublicMarketWidget}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-D-su_zvz.js"),
-			import("./InstrumentDetails-B2a_8P5B.js"),
+			import("./NormalAliasApp-BYViiBhy.js"),
+			import("./InstrumentDetails-JFcryW4N.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-C_b6d5d_.js"),
 			import("./portfolio-C2yLN0uu.js"),
@@ -10980,7 +10980,7 @@ function init_web_entry() {
 			import("./WebDemoConnectionsState-B0KXSk1-.js"),
 			import("./WebDemoTradeNotice-C9lcxFBa.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-DDuYZKR_.js"),
+			import("./public-reference-BbJbMD8Y.js"),
 			import("./WebBitcoinGauge-Mnyn7ETl.js"),
 			import("./VixSnapshotGauge-DklwtBmT.js"),
 			import("./CnnArchiveGauge-CSCaK2QY.js"),
@@ -10989,8 +10989,8 @@ function init_web_entry() {
 			import("./MarketReceiptNoticePanel-BXvlFb9U.js"),
 			import("./bitcoinReceiptProjection-DnpEJp9u.js"),
 			import("./BitcoinReceiptNotice-haRdYXcc.js"),
-			import("./PublicMarketWidget-BaYUFd6d.js"),
-			import("./PublicHeatmapExplorer-Orsq-h9V.js"),
+			import("./PublicMarketWidget-D63-mFqm.js"),
+			import("./PublicHeatmapExplorer-BpafVOq4.js"),
 			import("./BrandDisplayContext-CgrjSab4.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
@@ -11075,7 +11075,7 @@ function init_web_entry() {
 			holding,
 			chartLibrary: nativeInstrumentChartLibrary
 		});
-		({referenceTicker} = await import("./marketTickerModel-CpTN7V2K.js"));
+		({referenceTicker} = await import("./marketTickerModel-3JxKQ454.js"));
 		marketTicker = () => referenceTicker(currentPublicReference);
 		preview = Object.freeze({
 			marketTicker,

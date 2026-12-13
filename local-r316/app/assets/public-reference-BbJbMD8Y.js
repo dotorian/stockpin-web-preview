@@ -1,6 +1,6 @@
 import { n as __esmMin } from "./rolldown-runtime-CPHnOetI.js";
 import { a as PUBLIC_REFERENCE_PAIRS, c as decodePublicReferenceRelease, d as projectPublicReference, i as PUBLIC_MARKET_AVAILABILITY, l as init_contract, n as ECB_HISTORY_URL, o as admitReviewedEcbLicense, r as ECB_TERMS_URL, s as assemblePublicReferenceRelease, t as ECB_DAILY_URL, u as parseEcbXml } from "./contract-DZxUbsTb.js";
-import { a as PublicReferenceDetail, n as init_PublicReferenceMarket, t as PublicReferenceMarket } from "./PublicReferenceMarket-BclB1iNK.js";
+import { a as PublicReferenceDetail, n as init_PublicReferenceMarket, t as PublicReferenceMarket } from "./PublicReferenceMarket-D-HtCbqF.js";
 //#region src/features/market/public-reference/ecb-public-release.json
 var ecb_public_release_default;
 function init_ecb_public_release() {

@@ -8,13 +8,13 @@ import { C as readReferenceRates, D as readFx, E as isOldFx, O as writeFx, S as 
 import { a as init_tooltip_layout, c as SidebarOpenIcon, d as init_surface, f as TriangleAlert, h as init_info, l as WonSign, m as Info, o as AppIcon, p as init_triangle_alert, r as centeredTooltipLeft, s as SidebarCloseIcon, t as TOOLTIP_LAYOUT, u as init_AppIcon } from "./tooltip-layout-Dew1En4j.js";
 import { a as init_StatusMark, i as StatusMark, n as init_ThemeControl, o as LoaderCircle, s as init_loader_circle, t as ThemeControl } from "./ThemeControl-DvjUI3wi.js";
 import { n as init_refresh_cw, t as RefreshCw } from "./refresh-cw-FFIPTwfU.js";
-import { c as RotateCcw, l as init_rotate_ccw } from "./PublicReferenceLineChart-HomJPqrd.js";
+import { c as RotateCcw, l as init_rotate_ccw } from "./PublicReferenceLineChart-DUpwSp9J.js";
 import { a as X, i as syncNativePopover, n as init_WidgetMetricHelp, o as init_x, t as WidgetMetricHelp } from "./WidgetMetricHelp-_QP_D_4g.js";
 import { n as init_Tooltip, t as Tooltip } from "./Tooltip--jEHAXI6.js";
 import { n as createDemoSnapshot, r as init_portfolio } from "./portfolio-CW9wxue_.js";
 import { t as createPortfolioWidgetDemo } from "./portfolioWidgetPresentation-Bu9D5DAu.js";
 import { a as MenuPopover, c as SettingsModal, i as InformationPopover, l as init_surfaces, n as DetailModal, o as SelectionModal, r as FramedModal, s as SelectionPopover, u as surfaceFramePresentation } from "./surfaces-Cwt3haRL.js";
-import { _ as init_officialDartCalendar, a as validateHistory$1, b as stockSearchCatalog_default, c as companyKindLabel, d as useDefaultCompanyCalendar, f as dedupeCompanyEvents, g as validateCompanyEvent, h as isExpandedCompanyBinding, i as init_history, l as init_CompanyWorkspaceView, m as init_companyCalendarModel, n as init_InstrumentDetails, o as CompanyPreferenceScope, p as eventDisplayDay, s as CompanyWorkspace, t as InstrumentDetails, u as useCompanyPreferenceStore, v as isAdoptedDartCache, y as init_stockSearchCatalog } from "./InstrumentDetails-C4QyIqpU.js";
+import { _ as init_officialDartCalendar, a as validateHistory$1, b as stockSearchCatalog_default, c as companyKindLabel, d as useDefaultCompanyCalendar, f as dedupeCompanyEvents, g as validateCompanyEvent, h as isExpandedCompanyBinding, i as init_history, l as init_CompanyWorkspaceView, m as init_companyCalendarModel, n as init_InstrumentDetails, o as CompanyPreferenceScope, p as eventDisplayDay, s as CompanyWorkspace, t as InstrumentDetails, u as useCompanyPreferenceStore, v as isAdoptedDartCache, y as init_stockSearchCatalog } from "./InstrumentDetails-2Ivtx3_b.js";
 import { n as init_MarketNamedPanel, t as MarketNamedPanel } from "./MarketNamedPanel-DWpCGdl1.js";
 import { a as init_portfolio$1, c as summarizeKnownHoldings, i as decimalRatioPercent, l as summarizePortfolio, n as allocationBasisPoints, o as selectAccountSnapshot, r as compareDecimalStrings, s as selectAccountsSnapshot, t as addDecimalStrings } from "./portfolio-BKS-rR_w.js";
 import { i as parseMarketSnapshot, t as init_marketSnapshot } from "./marketSnapshot-wOM3XF52.js";
@@ -22,7 +22,7 @@ import { n as bundledCompanyReferenceIdentity, r as init_bundledCompanyReference
 import { n as nativeInstrumentChartLibrary, t as init_nativeInstrumentChartLibrary } from "./nativeInstrumentChartLibrary-CkHdX2Yx.js";
 import { a as displayHoldingPositions, c as usableQuote, i as convertMoney, n as StockLogo, o as displaySnapshot, r as init_StockLogo, s as init_currencyDisplay, t as init_diary_trade_carousel } from "./diary-trade-carousel-CpGOUS7r.js";
 import { n as init_SingleChoice, t as SingleChoice } from "./SingleChoice-Wv5QwSl5.js";
-import { a as init_MarketHeatmap, i as MARKET_UNIVERSES, r as init_HeatmapExplorer, t as HeatmapExplorer } from "./HeatmapExplorer-DBYIv_Bt.js";
+import { a as init_MarketHeatmap, i as MARKET_UNIVERSES, r as init_HeatmapExplorer, t as HeatmapExplorer } from "./HeatmapExplorer-DH7gkaQj.js";
 import { n as IconButton, r as init_IconButton, t as CloseButton } from "./IconButton-BeCPOo1-.js";
 import { c as readRefreshMinutes, i as formatMoney, l as startAssetRefresh, n as init_market_page, o as localTime, r as formatDecimal, t as init_market_widgets } from "./market-widgets-QoNX86ws.js";
 import { a as fearQuoteIsStale, i as coalescedFearRequest, n as FEAR_SOURCE, o as init_fearGreed, r as FearGreedReader, t as FEAR_LABELS } from "./fearGreed-t2_xDDN6.js";
@@ -3016,7 +3016,7 @@ function StockSearch({ preview = typeof window !== "undefined" && !("__TAURI_INT
 					close();
 				}
 			},
-			children: [/* @__PURE__ */ (0, import_jsx_runtime$113.jsxs)("button", {
+			children: [!global && /* @__PURE__ */ (0, import_jsx_runtime$113.jsxs)("button", {
 				ref: closeButton,
 				className: "stock-search-close",
 				type: "button",
@@ -3068,7 +3068,16 @@ function StockSearch({ preview = typeof window !== "undefined" && !("__TAURI_INT
 				children: [/* @__PURE__ */ (0, import_jsx_runtime$113.jsx)("h2", {
 					id: `${id}-heading`,
 					children: selected ? "종목 정보" : "종목 검색"
-				}), /* @__PURE__ */ (0, import_jsx_runtime$113.jsx)(CloseButton, {
+				}), selected ? /* @__PURE__ */ (0, import_jsx_runtime$113.jsx)("button", {
+					type: "button",
+					ref: closeButton,
+					"aria-label": "종목 정보 닫기",
+					onClick: closePanel,
+					children: /* @__PURE__ */ (0, import_jsx_runtime$113.jsx)(X, {
+						size: 18,
+						"aria-hidden": "true"
+					})
+				}) : /* @__PURE__ */ (0, import_jsx_runtime$113.jsx)(CloseButton, {
 					label: "검색 닫기",
 					onClick: closePanel
 				})]
@@ -27708,7 +27717,7 @@ function WidgetGalleryContent({ children }) {
 			className: "portfolio-widget-gallery-grid",
 			children: import_react$36.Children.toArray(children).map((child) => {
 				const id = (0, import_react$36.isValidElement)(child) ? child.props.id : "";
-				const group = portfolio.has(id) ? "portfolio" : "market";
+				const group = id === "investment-quote" ? "reading" : portfolio.has(id) ? "portfolio" : "market";
 				return /* @__PURE__ */ (0, import_jsx_runtime$44.jsx)("div", {
 					className: "widget-gallery-slot",
 					hidden: category !== "all" && category !== group,
@@ -27736,6 +27745,10 @@ function init_WidgetGalleryContent() {
 			{
 				id: "market",
 				label: "시장"
+			},
+			{
+				id: "reading",
+				label: "읽을거리"
 			}
 		];
 		portfolio = /* @__PURE__ */ new Set([
@@ -29805,7 +29818,8 @@ function PortfolioWidgetToolbar({ widgets, open, toggle }) {
 		if (!open || !node) return;
 		const opener = node.ownerDocument.activeElement;
 		node.showModal();
-		(node.querySelector("[data-gallery-action]:not(:disabled)") ?? node.querySelector("button:not(:disabled)"))?.focus();
+		node.querySelector("[aria-label=\"위젯 갤러리 닫기\"]")?.focus({ preventScroll: true });
+		node.querySelector(".settings-surface-content")?.scrollTo(0, 0);
 		return () => {
 			if (node.open) node.close();
 			if (opener?.isConnected) opener.focus({ preventScroll: true });
@@ -29856,16 +29870,12 @@ function PortfolioWidgetToolbar({ widgets, open, toggle }) {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime$38.jsxs)("header", {
 						className: "portfolio-widget-gallery-heading",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime$38.jsxs)("div", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime$38.jsx)("div", {
 							className: "widget-metric-heading",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime$38.jsx)("h2", {
+							children: /* @__PURE__ */ (0, import_jsx_runtime$38.jsx)("h2", {
 								id: title,
 								children: "위젯 추가"
-							}), /* @__PURE__ */ (0, import_jsx_runtime$38.jsx)(WidgetMetricHelp, {
-								label: "이동 방법",
-								triggerText: "이동 방법",
-								children: "손잡이를 클릭하면 위치 메뉴가 열립니다. Space로 이동 선택, 방향키로 위치 선택, Enter로 확정, Escape로 취소합니다."
-							})]
+							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime$38.jsx)(CloseButton, {
 							label: "위젯 갤러리 닫기",
 							onClick: toggle
