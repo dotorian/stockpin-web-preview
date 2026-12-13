@@ -1,3 +1,7 @@
+.saved-references summary{cursor:pointer;font-weight:600;padding:10px 0}
+.saved-references code{user-select:all;overflow-wrap:anywhere}
+.saved-references p{font-size:13px;line-height:1.6}
+.saved-references button{min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 10px;overflow-wrap:anywhere;max-width:100%}
 .linked-note-reading .linked-notes { margin:24px 0 0; padding:0; border:0; color:var(--text); min-width:0; overflow-wrap:anywhere; }
 .linked-notes header,.linked-notes footer,.linked-notes li { display:flex; align-items:center; gap:12px; }
 .linked-note-reading .linked-notes header { justify-content:space-between; border:0; padding:0; margin:0; }
