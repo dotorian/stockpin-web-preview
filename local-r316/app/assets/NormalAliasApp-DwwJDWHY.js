@@ -31901,7 +31901,7 @@ function SettingsDialog({ openerRef, currencyControl, refreshControl, textSizeCo
 						category === "about" && /* @__PURE__ */ (0, import_jsx_runtime$27.jsxs)(import_jsx_runtime$27.Fragment, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime$27.jsxs)("div", {
 								className: "setting-row",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime$27.jsx)("strong", { children: "StockPin Local 버전" }), /* @__PURE__ */ (0, import_jsx_runtime$27.jsx)("span", { children: "0.1.0" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime$27.jsx)("strong", { children: "StockPin Local 버전" }), /* @__PURE__ */ (0, import_jsx_runtime$27.jsx)("span", { children: "0.0.2" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime$27.jsxs)("p", {
 								className: "settings-info-links",
@@ -65994,7 +65994,7 @@ function init_App() {
 		navigation = [
 			{
 				id: "overview",
-				label: "대시보드",
+				label: "내 자산",
 				icon: LayoutDashboard
 			},
 			{
