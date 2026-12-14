@@ -11233,7 +11233,7 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-CBrYAjda.js"),
+			import("./NormalAliasApp-06xPW6eb.js"),
 			import("./InstrumentDetails-C6JkpG_w.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-DDOs3o4M.js"),
