@@ -1,9 +1,9 @@
 import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-CPHnOetI.js";
-import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-CZfz5u6y.js";
-import { t as require_react_dom } from "./react-dom-BiGC2Pn_.js";
-import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-DhfwZ2wc.js";
-import { a as init_fred, i as useFred, n as FredRows, r as init_FredMarket, s as ticker, t as FredNotice } from "./FredMarket-Bugt8KfN.js";
-//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
+import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZLNu-.js";
+import { t as require_react_dom } from "./react-dom-BlG6ce5b.js";
+import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-BfwpBVfk.js";
+import { a as init_fred, i as useFred, n as FredRows, r as init_FredMarket, s as ticker, t as FredNotice } from "./FredMarket-CmF03rhX.js";
+//#region ../web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -258,12 +258,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/scheduler/index.js
+//#region ../web-editor-20261211/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../web-editor-20261211/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -10838,7 +10838,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region ../../../../workspace/stockpin-goal-b/web-editor-20261211/node_modules/react-dom/client.js
+//#region ../web-editor-20261211/node_modules/react-dom/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -11233,19 +11233,19 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-DCRLKMWx.js"),
-			import("./InstrumentDetails-CNbJoOlT.js"),
+			import("./NormalAliasApp-DxKZxri1.js"),
+			import("./InstrumentDetails-CeOXdrkr.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-DDOs3o4M.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-BmEe0SYN.js"),
+			import("./WebDemoConnections-BHLqobsy.js"),
 			import("./WebDemoConnectionsState-BfL6dbFc.js"),
-			import("./WebDemoTradeNotice-jRvpEDZ9.js"),
+			import("./WebDemoTradeNotice-wLVOfXwB.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-L8YrF6Ws.js"),
-			import("./PublicHeatmapExplorer-OfxOH1hS.js"),
-			import("./BrandDisplayContext-Cq1H3B6i.js")
+			import("./public-reference-DGCnRnd7.js"),
+			import("./PublicHeatmapExplorer-B5hP8_19.js"),
+			import("./BrandDisplayContext-CgrjSab4.js")
 		]);
 		[{createWebPortfolio, WEB_DEMO_FX, WEB_DEMO_ACCOUNT_ALIAS_IDS, WEB_DEMO_ACCOUNT_LABELS}, {createJournalCommand, createMemoryRepository}, {createInitializedBrowserJournal}, {validateState: validateJournalState}, {readManualResponse}, {createBackupSchema}, {createDisplayPreferences}, {createBrowserBackupCommand}, {createBrowserFileTransport}] = await Promise.all([
 			import("./portfolio-Bv4ehhn7.js"),
