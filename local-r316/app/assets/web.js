@@ -2,7 +2,7 @@ import { n as __esmMin, r as __toESM, t as __commonJSMin } from "./rolldown-runt
 import { n as require_react, t as require_jsx_runtime } from "./jsx-runtime-DKEZLNu-.js";
 import { t as require_react_dom } from "./react-dom-BlG6ce5b.js";
 import { n as init_ThemeControl, r as initializeTheme } from "./ThemeControl-BfwpBVfk.js";
-import { a as init_fred, i as useFred, n as FredRows, r as init_FredMarket, s as ticker, t as FredNotice } from "./FredMarket-CmF03rhX.js";
+import { a as init_fred, i as useFred, n as FredRows, r as init_FredMarket, s as ticker, t as FredNotice } from "./FredMarket-BBQOc1LV.js";
 //#region ../web-editor-20261211/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
@@ -11233,17 +11233,17 @@ function init_web_entry() {
 		initializeTheme();
 		installDialogLightDismiss();
 		[{NormalAliasApp: App}, {InstrumentDetails}, {nativeInstrumentChartLibrary}, {bundledCompanyFactsForPosition}, {createDemoSnapshot}, {createPortfolioWidgetDemo}, {WebDemoConnections}, {createDemoAliasStore, createWebDemoConnectionsStore}, {WebDemoTradeNotice, WEB_DEMO_TRADES, webDemoTradeExample}, {initializeDemoJournal}, {PublicReferenceMarket}, {PublicHeatmapExplorer}, {BrandDisplayProvider}] = await Promise.all([
-			import("./NormalAliasApp-3beHfK52.js"),
+			import("./NormalAliasApp-BKGa4sfG.js"),
 			import("./InstrumentDetails-C6JkpG_w.js"),
 			import("./nativeInstrumentChartLibrary-CWsnnH8v.js"),
 			import("./bundledCompanyReference-DDOs3o4M.js"),
 			import("./portfolio-C2yLN0uu.js"),
 			import("./portfolioWidgetPresentation-0CQZDa5o.js"),
-			import("./WebDemoConnections-BHLqobsy.js"),
-			import("./WebDemoConnectionsState-BfL6dbFc.js"),
+			import("./WebDemoConnections-BV_Y3O4N.js"),
+			import("./WebDemoConnectionsState-w7GVgEvI.js"),
 			import("./WebDemoTradeNotice-wLVOfXwB.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-DBzxVxrg.js"),
+			import("./public-reference-PK9eNvQg.js"),
 			import("./PublicHeatmapExplorer-B5hP8_19.js"),
 			import("./BrandDisplayContext-CgrjSab4.js")
 		]);
