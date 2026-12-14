@@ -59,6 +59,12 @@
   z-index: 10;
   background: var(--bg, #111);
 }
+/* SPL-120: let the saved-note list scroll past wrapped restore controls. */
+@media (max-height: 420px) {
+  .manual-journal-draft:has(.manual-note-list) .manual-draft-commands {
+    position: static;
+  }
+}
 .manual-journal-draft .manual-save-actions {
   display: flex;
   flex-wrap: wrap;
