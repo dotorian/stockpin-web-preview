@@ -11243,7 +11243,7 @@ function init_web_entry() {
 			import("./WebDemoConnectionsState-BfL6dbFc.js"),
 			import("./WebDemoTradeNotice-wLVOfXwB.js"),
 			import("./demo-initialization-DTNQ2Gfr.js"),
-			import("./public-reference-DGCnRnd7.js"),
+			import("./public-reference-DBzxVxrg.js"),
 			import("./PublicHeatmapExplorer-B5hP8_19.js"),
 			import("./BrandDisplayContext-CgrjSab4.js")
 		]);
