@@ -3,7 +3,7 @@ export function limits(viewport,captionReserve=64){
  const width=Math.max(0,viewport.width),height=Math.max(0,viewport.height);
  const left=Math.min(12,width/2),top=Math.min(12,height/2);
  const right=Math.max(left,width-left),bottom=Math.max(top,height-Math.min(captionReserve,height-top));
- return {left,top,right,bottom,minWidth:Math.min(720,right-left),minHeight:Math.min(240,bottom-top)};
+ return {left,top,right,bottom,minWidth:Math.min(962,right-left),minHeight:Math.min(642,bottom-top)};
 }
 export function clampRect(rect,viewport,reserve=64){
  const b=limits(viewport,reserve);
