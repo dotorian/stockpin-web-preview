@@ -1,11 +1,11 @@
 import {transition} from './shell.mjs';
-import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=pin1122';
+import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=desktop18';
 const frame=document.querySelector('.preview-window');
 frame.dataset.desktopEngine='20b';
 const restore=document.querySelector('.preview-restore');
 const expand=document.querySelector('[data-action="expand"]');
 const caption=document.querySelector('.preview-caption');
-const viewport=()=>({width:document.documentElement.clientWidth,height:window.innerHeight});
+const viewport=()=>({width:Math.max(986,document.documentElement.clientWidth),height:Math.max(718,window.innerHeight)});
 let state='open', normal=initialRect(viewport()), rect=normal, gesture=null;
 let reserve=64, settleTimer;
 function stopSettling(){ clearTimeout(settleTimer); document.body.classList.remove("desktop-settling"); }
@@ -109,7 +109,16 @@ function keyboard(event,resize){
 }
 strip.addEventListener('keydown',e=>keyboard(e,false));
 handles.find(h=>h.dataset.direction==='se').addEventListener('keydown',e=>keyboard(e,true));
-window.addEventListener('resize',()=>{finish();paint();});
+// Browser constraints must not overwrite the user's chosen desktop size.
+let preferred=null;
+window.addEventListener('resize',()=>{
+ finish();
+ if(!preferred || normal.width!==preferred.shown.width || normal.height!==preferred.shown.height)
+  preferred={size:normal,shown:normal};
+ normal={...normal,width:preferred.size.width,height:preferred.size.height};
+ normal=centerRect(normal,viewport(),reserve);
+ paint();preferred.shown=normal;
+});
 // Caption text is owned by the parent; observe wrapping without changing its content.
 new ResizeObserver(()=>paint()).observe(caption);
 paint();
