@@ -11,10 +11,11 @@ jobs:
   publish:
     if: github.repository == 'dotorian/stockpin-web-preview' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     permissions:
       contents: write
       pages: write
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -47,7 +48,24 @@ jobs:
             git push origin HEAD:refs/heads/main
           fi
           test "$(gh api repos/dotorian/stockpin-web-preview/commits/main --jq .sha)" = "$head"
-          if [[ "$(gh api repos/dotorian/stockpin-web-preview/pages/builds/latest --jq '.commit+":"+.status')" != "$head:built" ]]; then
+          # The native branch build may already be running. Only request a missing build.
+          sleep 12
+          pages=$(gh api "repos/dotorian/stockpin-web-preview/actions/workflows/409085242/runs?head_sha=$head&per_page=5" --jq '[.workflow_runs[]|select(.status!="completed" or .conclusion=="success")]|length')
+          if [[ "$pages" == 0 ]]; then
             gh api -X POST repos/dotorian/stockpin-web-preview/pages/builds --silent
           fi
           echo "Validated revision $head"
+      - name: Verify both published documents before declaring success
+        shell: bash
+        run: |
+          set -euo pipefail
+          for gap in 20 25 30 35 40; do
+            sleep "$gap"
+            if curl -qfsS --proto '=https' --max-time 8 --max-filesize 65536 "https://dotorian.github.io/stockpin-web-preview/local-r316/app/index.html?v=$GITHUB_RUN_ID-$gap" | cmp -s - local-r316/app/index.html &&
+               curl -qfsS --proto '=https' --max-time 8 --max-filesize 262144 "https://dotorian.github.io/stockpin-web-preview/local-r316/index.html?v=$GITHUB_RUN_ID-$gap" | cmp -s - local-r316/index.html; then
+              echo 'Pages documents verified'
+              exit 0
+            fi
+          done
+          echo 'Published documents not verified' >&2
+          exit 1
