@@ -1,0 +1,53 @@
+name: Beta market clock
+on:
+  schedule:
+    - cron: '6,21,36,51 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: beta-market-clock
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'dotorian/stockpin-web-preview' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate current document, collect and validate display fields
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B .github/market/test_clock.py
+          python3 -B .github/market/clock50.py
+          python3 -B .github/market/clock50.py verify
+          git diff --check
+          if ! git diff --quiet; then
+            test "$(git diff --name-only)" = "$(printf '%s\n' local-r316/app/index.html local-r316/index.html)"
+            git add -- local-r316/app/index.html local-r316/index.html
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh validated Beta spot observations'
+          fi
+      - name: Fast-forward only and request branch Pages build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/dotorian/stockpin-web-preview --jq .visibility)" = public
+          test "$(gh api repos/dotorian/stockpin-web-preview/commits/main --jq .sha)" = "$GITHUB_SHA"
+          head=$(git rev-parse HEAD)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            gh auth setup-git
+            git push origin HEAD:refs/heads/main
+          fi
+          test "$(gh api repos/dotorian/stockpin-web-preview/commits/main --jq .sha)" = "$head"
+          if [[ "$(gh api repos/dotorian/stockpin-web-preview/pages/builds/latest --jq '.commit+":"+.status')" != "$head:built" ]]; then
+            gh api -X POST repos/dotorian/stockpin-web-preview/pages/builds --silent
+          fi
+          echo "Validated revision $head"
