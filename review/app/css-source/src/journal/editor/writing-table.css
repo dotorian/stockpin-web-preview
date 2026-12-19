@@ -1,0 +1,40 @@
+.writing-table-editor{min-width:0;margin-block:12px;font:inherit;color:inherit;}
+.writing-table-scroll{max-width:100%;min-width:0;overflow-x:auto;font:inherit;color:inherit;}
+.writing-table-scroll table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:360px;font:inherit;color:inherit;background:transparent;text-align:start;}
+.writing-table-scroll th,.writing-table-scroll td{border:0;padding:12px;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;}
+.writing-table-scroll th+th,.writing-table-scroll td+td{border-inline-start:1px solid var(--border,#555);}
+.writing-table-scroll tbody tr:first-child td,.writing-table-scroll tbody tr+tr td{border-block-start:1px solid var(--border,#555);}
+.writing-table-scroll th{background:transparent;font-weight:500;}
+.writing-table-editor .writing-table-scroll textarea{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:calc(1.65em + 24px);padding:12px;resize:none;background:transparent;color:inherit;border:0;border-radius:0;font:inherit;line-height:1.5;}
+.writing-table-actions{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;}
+.writing-table-editor button{min-height:44px;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:6px 0;}
+.writing-table-editor button:disabled{opacity:.5;cursor:not-allowed;}
+.writing-table-editor button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px;}
+.writing-table-editor button:focus-visible,.writing-table-editor textarea:focus-visible{outline:2px solid currentColor;outline-offset:-2px;box-shadow:none;}
+.writing-table-after{margin-top:8px;}
+/* Match the normal writing body token; shared journal th/td defaults are smaller. */
+.journal-surface.manual-journal-draft .writing-editor .writing-table-editor .writing-table-scroll :is(table,th,td,textarea){font-family:inherit;font-size:max(16px,var(--writing-font,16px));line-height:1.65;color:var(--text);}
+.journal-surface.manual-journal-draft .writing-read-view .writing-table-scroll :is(table,th,td){font-family:inherit;font-size:max(16px,1em);line-height:1.65;color:var(--text);}
+.journal-surface.manual-journal-draft .writing-editor .writing-table-editor textarea:focus-visible,
+.journal-surface.manual-journal-draft .writing-editor .writing-table-editor button:focus-visible{outline:2px solid var(--green);outline-offset:-2px;box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-table-editor button{text-decoration:none;padding:6px 0;}
+.journal-surface.manual-journal-draft .writing-table-editor button:not(:disabled):hover{text-decoration:underline;}
+
+/* User correction: green header/data divider, not a table top border. */
+.journal-surface.manual-journal-draft .writing-table-scroll{--writing-table-rule:color-mix(in srgb,var(--text) 45%,var(--bg));}
+.journal-surface.manual-journal-draft .writing-table-scroll th{background:transparent;font-weight:600;border-block-start:0;border-block-end:2px solid var(--green);}
+.journal-surface.manual-journal-draft .writing-table-scroll th+th,.journal-surface.manual-journal-draft .writing-table-scroll td+td{border-inline-start:1px solid var(--writing-table-rule);}
+.journal-surface.manual-journal-draft .writing-table-scroll tbody tr:first-child td,.journal-surface.manual-journal-draft .writing-table-scroll tbody tr+tr td{border-block-start:1px solid var(--writing-table-rule);}
+/* A keyboard cell marker replaces the textarea box, without hiding focus. */
+.journal-surface.manual-journal-draft .writing-editor .writing-table-editor .writing-table-scroll textarea:focus-visible{outline:none;box-shadow:none;}
+.journal-surface.manual-journal-draft .writing-table-scroll :is(th,td):has(textarea:focus-visible){box-shadow:inset 3px 0 0 var(--green);}
+.journal-surface.manual-journal-draft .writing-editor .writing-table-editor .writing-table-scroll :is(th,td){padding:0;}
+
+
+/* Explicit transient cell selection only; normal typing and reader styles stay unchanged. */
+.journal-surface.manual-journal-draft .writing-table-editor[data-range-mode="true"] .writing-table-scroll textarea{cursor:cell;user-select:none;}
+.journal-surface.manual-journal-draft .writing-table-editor[data-range-mode="true"] .writing-table-scroll :is(th,td)[data-range-selected="true"]{background:color-mix(in srgb,var(--green) 12%,var(--bg));}
+.writing-table-editor .writing-table-range-status{margin:8px 0;line-height:1.5;}
+
+/* Named table actions need text width; keep generic icon buttons unchanged. */
+.journal-surface.manual-journal-draft .writing-table-actions > .journal-popover > .editor-popover-trigger:has(>.editor-trigger-text){width:auto;min-width:max-content;min-height:44px;height:auto;padding-inline:8px;gap:6px;white-space:nowrap;}

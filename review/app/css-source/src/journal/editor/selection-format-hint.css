@@ -1,0 +1,11 @@
+/* Supplemental explanation shares information geometry while retaining the button's described child. */
+.writing-editor .writing-format-hint[data-shared-layout="true"] {
+  bottom:auto; right:auto; transform:none;
+  padding:8px 10px; border-radius:4px;
+  font-size:13px; line-height:20px;
+  transition:opacity 140ms ease;
+}
+.writing-editor button:is(:hover,:focus-visible) > .writing-format-hint[data-shared-layout="true"] { transform:none; }
+@media(prefers-reduced-motion:reduce) {
+  .writing-editor .writing-format-hint[data-shared-layout="true"] { transition:none; }
+}

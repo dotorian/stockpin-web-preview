@@ -1,0 +1,88 @@
+.legacy-quote-radar {
+  min-width: 0;
+  color: var(--text, inherit);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.legacy-quote-radar h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.legacy-quote-radar p { margin: 6px 0; }
+.legacy-quote-radar .legacy-quote-radar-meta { font-size: 12px; color: var(--text-muted, inherit); }
+.legacy-quote-radar > svg { display: block; width: 300px; max-width: 100%; height: auto; margin: 0 auto; }
+.legacy-quote-radar svg text { fill: currentColor; font-size: 13px; }
+.legacy-quote-radar svg circle { fill: var(--accent, #60967a); }
+.legacy-quote-radar .legacy-quote-radar-grid { stroke: currentColor; stroke-opacity: .16; fill: none; }
+.legacy-quote-radar .legacy-quote-radar-data { fill: var(--accent, #60967a); fill-opacity: .12; stroke: var(--accent, #60967a); stroke-width: 1.5; }
+.legacy-quote-radar .widget-metric-heading h3 { margin: 0; }
+.legacy-quote-radar [data-radar-score] { font-size: 12px; font-variant-numeric: tabular-nums; }
+.legacy-quote-radar header, .legacy-quote-radar footer { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.legacy-quote-radar .legacy-quote-radar-text { font-size: 15px; line-height: 1.8; margin: 14px 0; }
+.legacy-quote-radar button { appearance: none; background: transparent; border: 0; border-radius: 0; color: inherit; font: inherit; padding: 6px 0; cursor: pointer; }
+.legacy-quote-radar-quote{padding:0}
+.legacy-quote-radar-quote header{align-items:center;min-height:32px}
+.legacy-quote-radar-quote h3{margin:0;font-weight:500}
+.legacy-quote-radar-quote .legacy-quote-radar-text{font-size:15px;line-height:1.6;margin:8px 0}
+.legacy-quote-radar-quote .legacy-quote-radar-meta{color:var(--muted)}
+.legacy-quote-radar-quote footer{align-items:center;min-height:32px}
+.legacy-quote-radar-quote button{min-height:32px}
+.legacy-quote-radar button:hover { color: var(--accent, #60967a); }
+.legacy-quote-radar button:focus-visible, .legacy-quote-radar summary:focus-visible { outline: 2px solid var(--accent, #60967a); outline-offset: 3px; }
+.legacy-quote-radar .portfolio-radar-values{margin:12px 0 0}
+.legacy-quote-radar .portfolio-radar-values>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:5px 0}
+.legacy-quote-radar .portfolio-radar-values dt{min-width:0;overflow-wrap:anywhere;color:var(--muted)}
+.legacy-quote-radar .portfolio-radar-values dd{margin:0;font-variant-numeric:tabular-nums}
+
+/* Radar-only reading flow; quote presentation remains unchanged. */
+.legacy-portfolio-radar .portfolio-radar-reading { min-width: 0; }
+.legacy-portfolio-radar .portfolio-radar-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--text-muted, inherit);
+  font-size: 12px;
+}
+.legacy-portfolio-radar .portfolio-radar-scope > span { min-width: 0; }
+.legacy-portfolio-radar .portfolio-radar-scope > span:first-child { color: var(--text, inherit); }
+.legacy-portfolio-radar .portfolio-radar-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  min-width: 0;
+}
+.legacy-portfolio-radar .portfolio-radar-layout > svg {
+  display: block;
+  flex: 0 1 300px;
+  width: 300px;
+  min-width: 0;
+  max-width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto;
+}
+.legacy-portfolio-radar .portfolio-radar-values {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+}
+.legacy-portfolio-radar .portfolio-radar-values > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+}
+.legacy-portfolio-radar .portfolio-radar-values dt { color: var(--text, inherit); }
+.legacy-portfolio-radar .portfolio-radar-values dd {
+  min-width: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.legacy-portfolio-radar .portfolio-radar-values [data-score-state="unavailable"] {
+  color: var(--text-muted, inherit);
+  font-size: 12px;
+  font-weight: 400;
+}

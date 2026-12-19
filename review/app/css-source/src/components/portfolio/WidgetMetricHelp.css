@@ -1,0 +1,27 @@
+.widget-metric-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; width: 100%; }
+.widget-metric-help { display: contents; }
+.profit-contribution>header>.widget-metric-heading,.weight-return>header>.widget-metric-heading{flex:1;width:auto}
+/* Small visible circle, with a larger pointer/touch target. */
+.widget-metric-heading .widget-metric-help-trigger { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--muted, inherit); cursor: pointer; }
+.widget-metric-help-trigger span { display: grid; place-items: center; width: 1em; height: 1em; border: 1px solid currentColor; border-radius: 50%; font: 600 11px/1 sans-serif; }
+.widget-metric-help-trigger:hover,.widget-metric-help-trigger:focus-visible{color:var(--green);background:transparent}
+.widget-metric-help-trigger:focus-visible{outline:none}
+.widget-metric-help-trigger:focus-visible span{outline:1px solid var(--green);outline-offset:3px}
+.widget-metric-help-panel:focus-visible { outline: 2px solid var(--interaction-emphasis, currentColor); outline-offset: 2px; }
+/* In-flow expansion cannot be clipped by a widget's scroll/stacking ancestor. */
+.widget-metric-help-panel { flex: 1 0 100%; order: 3; box-sizing: border-box; min-width: 0; max-width: 100%; padding: 8px 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.widget-metric-help-panel[hidden] { display: none; }
+.widget-metric-help-panel p { margin: 4px 0; }
+@media (pointer: coarse) { .widget-metric-heading .widget-metric-help-trigger { flex-basis: 44px; width: 44px; height: 44px; } }
+
+/* Opt-in market popovers stay in the same focus/hover owner. */
+.widget-metric-help.widget-metric-help-floating { display: inline-block; flex: 0 0 auto; }
+.widget-metric-help-floating > .widget-metric-help-panel { position: fixed; z-index: 120; box-sizing: border-box; max-width: calc(100vw - 32px); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 8px 10px; border: 1px solid var(--green, #49ae78); border-radius: 4px; background: var(--bg, #111); color: var(--bright, #eee); box-shadow: none; font-weight: 400; text-align: left; }
+.widget-metric-heading .widget-metric-help-trigger[data-trigger-text]{width:auto;flex:0 0 auto;min-width:28px}
+.widget-metric-help-trigger[data-trigger-text] span{width:auto;height:auto;border:0;border-radius:0;font:inherit}
+
+/* Shared floating-info spec; inline disclosures and hit targets are unchanged. */
+:root div.widget-metric-help.widget-metric-help-floating > div.widget-metric-help-panel {
+  padding: 8px 10px; border-radius: 4px;
+  font-size: 13px; line-height: 20px;
+}

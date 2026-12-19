@@ -1,0 +1,66 @@
+.connection-check { display:inline-flex; color:var(--text); align-items:center; }
+.connection-check.is-connected { color:var(--green); }
+.table-sort { display:inline-flex; align-items:center; gap:6px; padding:0; border:0; background:transparent; color:inherit; font:inherit; white-space:nowrap; }
+.table-sort[aria-pressed="true"] { color:var(--text); }
+.table-sort[aria-pressed="false"] svg { opacity:.45; }
+th:not(:first-child) .table-sort { justify-content:flex-end; }
+.portfolio-info-dialog { width:min(460px,calc(100vw - 48px)); max-height:calc(100vh - 64px); padding:24px; overflow:auto; border:1px solid var(--green); border-radius:4px; background:var(--bg); color:var(--text); }
+.portfolio-info-dialog::backdrop { background:rgb(0 0 0 / .48); }
+.portfolio-info-dialog header { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:20px; }
+.portfolio-info-dialog h2 { margin:0; font-size:20px; font-weight:500; }
+.portfolio-info-dialog p { line-height:1.6; color:var(--muted); }
+.portfolio-info-dialog a { color:var(--text); text-underline-offset:4px; }
+.allocation-modes{display:flex;justify-content:center;gap:6px 10px;flex-wrap:wrap;margin:8px 0}
+.allocation-group-editor{padding:12px 0;min-width:0;border-block:1px solid var(--border)}
+.allocation-group-edit-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.allocation-group-editor input{min-width:0;max-width:100%;box-sizing:border-box;min-height:34px;border:1px solid var(--border);border-radius:7px;color:var(--text);background:var(--bg);font:inherit;font-size:13px;padding:6px 10px}
+.allocation-group-edit-row input{flex:1 1 120px;width:120px}
+.allocation-group-members{max-height:240px;overflow-y:auto;min-width:0}
+.allocation-group-members label{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:8px 0;min-width:0;flex-wrap:wrap}
+.allocation-group-members label>span{min-width:0;flex:1 1 140px;overflow-wrap:anywhere}
+.allocation-group-members small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.allocation-group-edit-row>.single-choice{flex:1 1 150px;min-width:0}
+.allocation-group-members label>.single-choice{flex:0 1 150px;min-width:120px;max-width:100%}
+.allocation-group-editor .single-choice-trigger>span,.allocation-group-editor .single-choice-option>span{min-width:0;overflow-wrap:anywhere;text-align:left}
+.allocation-group-editor .single-choice svg{flex-shrink:0}
+.allocation-modes .text-button{font-size:13px;min-height:32px}
+.allocation-modes button[aria-pressed="true"],.portfolio-mode-tabs button[aria-pressed="true"]{color:var(--green)}
+.portfolio-mode-tabs{display:flex;gap:28px;padding:4px 0 24px}
+.portfolio-mode-tabs .text-button{font-size:16px}
+.portfolio-widgets{margin:0;padding:0;border:0}
+[data-web-preview="true"] .dashboard-main .summary-section{padding-top:8px}
+[data-web-preview="true"] .portfolio-toolbar:not([hidden]){padding:4px 0;margin-bottom:4px}
+.summary-section .metrics-row{margin-top:24px}
+.dashboard-grid:has(.dashboard-main){column-gap:48px}
+.portfolio-widget-frame .profit-contribution h3{color:var(--bright);font-weight:600}
+.portfolio-widgets>.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.portfolio-widgets>.section-heading h2{font-size:14px;font-weight:500;margin:0}
+.portfolio-widgets .market-indicators header{flex-wrap:wrap;gap:8px}
+.portfolio-widgets .market-indicator-values{gap:24px}
+@media(min-width:1000px){.dashboard-grid:has(.allocation-section){grid-template-columns:minmax(0,1fr) 288px}}
+/* Current dashboard: inset horizontal rules meet the allocation partition. */
+.portfolio-toolbar::after,.holdings-section::before { left:0; }
+[data-web-preview="true"] .portfolio-toolbar:not([hidden]) { margin-bottom:0; }
+.dashboard-grid:has(>.dashboard-main)>.dashboard-aside { border-left:1px solid var(--border); }
+.holdings-heading-currency { display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;min-width:0; }
+.holdings-heading-currency .currency-toggle { display:inline-flex;align-items:center;gap:2px;flex:none;padding:1px;border:1px solid var(--border);border-radius:999px; }
+.holdings-heading-currency .currency-toggle>button { box-sizing:border-box;min-width:32px;min-height:32px;padding:2px 6px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px; }
+.holdings-heading-currency .currency-toggle>button[aria-pressed="true"] { color:var(--green); }
+.holdings-heading-currency .currency-toggle>button:focus-visible { outline:1px solid var(--green);outline-offset:3px; }
+.allocation-legend .allocation-cash-value { display:block;margin:3px 0 0 14px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums; }
+
+
+/* A stacked normal dashboard has no side-by-side partition. Keep the error layout and wide divider. */
+@media not all and (min-width:1000px){
+.dashboard-grid:not([data-read-error]):has(>.dashboard-main)>.dashboard-aside{border-left:0}
+}
+
+/* SPL-165: keep asset allocation beside holdings from 1000px; a narrower side lane until the full 288px fits. */
+@media (min-width:1000px) and (max-width:1249.98px){
+.dashboard-grid.dashboard-grid:has(>.dashboard-main){grid-template-columns:minmax(0,1fr) 248px;column-gap:28px}
+.dashboard-grid.dashboard-grid>.dashboard-aside{padding-left:24px}
+}
+/* Narrow side lane: legend labels wrap at word boundaries, cash amount sits under its label. */
+.allocation-legend>div>span{flex-wrap:wrap;word-break:keep-all;row-gap:2px}
+.allocation-legend>div>span>.allocation-cash-value{flex-basis:100%;margin:0 0 0 14px}
+@media (min-width:1000px) and (max-width:1249.98px){.dashboard-aside .allocation-legend>div{font-size:13px}}

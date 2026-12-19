@@ -1,0 +1,11 @@
+.market-gauge-averages { display:flex; flex-direction:column; gap:2px; margin:4px 0 0; font-size:12px; line-height:18px; text-align:center; }
+.market-gauge-averages > div { display:flex; justify-content:center; gap:6px; }
+.market-gauge-averages dt,.market-gauge-averages dd { margin:0; }
+.market-gauge-averages [data-average-period="3m"] { color:var(--bright,#e8e8e8); font-weight:600; }
+.market-gauge-averages [data-average-period="1w"] { color:var(--muted,#aaa); font-weight:400; }
+.market-page[data-market-mode="public"] .public-market-overview [data-source="cboe-daily-snapshot"],
+.market-page[data-market-mode="public"] .public-market-overview .bitcoin-public-gauge[data-supply-mode="web-auto"] { padding-top:8px; }
+.market-page[data-market-mode="public"] .public-market-overview [data-source="cboe-daily-snapshot"] .sentiment-dial__value,
+.market-page[data-market-mode="public"] .public-market-overview .bitcoin-public-gauge[data-supply-mode="web-auto"] .sentiment-dial__value { font-weight:400; }
+.market-gauge-archive-basis { margin:2px 0 0; font-size:11px; line-height:16px; text-align:center; color:var(--muted,#aaa); overflow-wrap:anywhere; }
+

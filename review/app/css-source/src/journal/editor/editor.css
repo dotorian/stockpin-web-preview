@@ -1,0 +1,334 @@
+.writing-editor {
+  width: 100%;
+  min-width: 0;
+}
+.writing-toolbar,
+.writing-block-tools {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.writing-toolbar {
+  margin-bottom: var(--space-3);
+}
+.writing-hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.writing-block {
+  position: relative;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.writing-editor .writing-block textarea {
+  width: 100%;
+  min-height: 4rem;
+  resize: vertical;
+  border: 0;
+  background: transparent;
+  padding: 0.75rem 0.25rem;
+  font: inherit;
+  line-height: 1.5;
+  color: inherit;
+  box-sizing: border-box;
+}
+.writing-editor .writing-block-h1 textarea {
+  font-family: var(--title-font);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.writing-editor .writing-block-h2 textarea {
+  font-family: var(--title-font);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.writing-editor .writing-block-h3 textarea {
+  font-family: var(--title-font);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+.writing-editor .writing-block-quote,
+.writing-editor .writing-block-callout {
+  border-left: 2px solid var(--border);
+  padding-left: var(--space-4);
+}
+.writing-editor .writing-block-callout {
+  background: transparent;
+}
+.writing-block-tools button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.writing-block-tools {
+  color: var(--muted);
+}
+.writing-block:focus-within .writing-block-tools,
+.writing-block:hover .writing-block-tools {
+  color: var(--text);
+}
+.writing-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+}
+.writing-add {
+  margin: 1rem 0;
+}
+.writing-editor button:focus-visible,
+.writing-editor textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.writing-block-checklist {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+}
+.writing-block-checklist .writing-block-tools,
+.writing-block-checklist .writing-menu {
+  grid-column: 1 / -1;
+}
+.writing-editor .writing-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.writing-editor .writing-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  min-width: 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
+.writing-block-checklist textarea {
+  grid-column: 2;
+}
+
+/* Selection formatting is separate from block insertion/management tools. */
+.writing-editor .writing-selection-format {
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 16px #0003;
+  max-width: 100%;
+}
+.writing-editor .writing-selection-format button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.writing-editor .writing-selection-format button:hover {
+  background: var(--border-subtle);
+}
+/* Only the selection-link consumer opts out of generic control sizing. */
+.writing-editor .writing-selection-format.writing-selection-link {
+  width: min(300px, 100%); box-sizing: border-box; padding: 10px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.writing-editor .writing-selection-link label { display: grid; gap: 4px; width: 100%; min-width: 0; font-size: 0.875rem; }
+.writing-editor .writing-selection-link input {
+  appearance: auto; display: block; position: static; box-sizing: border-box;
+  width: 100%; min-width: 0; max-width: 100%; height: 36px; min-height: 36px;
+  padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--surface); color: var(--text); font: inherit; text-align: left;
+}
+.writing-editor .writing-selection-link input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.writing-editor .writing-selection-link button { width: auto; min-width: 56px; padding: 0 10px; }
+.writing-editor .writing-selection-link [role="alert"] { width: 100%; font-size: 0.875rem; }
+
+.writing-editor .writing-paragraph-alignment { display:grid; grid-template-columns:1fr 1fr; gap:4px; border-block:1px solid var(--border-subtle); padding-block:6px; }
+.writing-editor .writing-paragraph-alignment button { min-width:0; }
+.writing-editor .writing-paragraph-alignment button[aria-pressed="true"] { color:var(--green); border-color:var(--green); }
+
+/* Fixed palette shared by reader and swatches; no saved CSS is evaluated. */
+:root { --inline-red:#ffb4b0; --inline-blue:#a9ceff; --inline-green:#a1dfbb; --inline-yellow:#f1d78a;
+  --inline-bg-red:#4b2428; --inline-bg-blue:#20364d; --inline-bg-green:#203e30; --inline-bg-yellow:#43391f; }
+:root[data-theme="light"] { --inline-red:#8f1d28; --inline-blue:#154d8a; --inline-green:#165b37; --inline-yellow:#715300;
+  --inline-bg-red:#ffe2e1; --inline-bg-blue:#deecff; --inline-bg-green:#dcf3e4; --inline-bg-yellow:#fff0be; }
+.inline-color-text-red { color:var(--inline-red); }
+.inline-color-text-blue { color:var(--inline-blue); }
+.inline-color-text-green { color:var(--inline-green); }
+.inline-color-text-yellow { color:var(--inline-yellow); }
+.inline-color-highlight-red { background-color:var(--inline-bg-red); }
+.inline-color-highlight-blue { background-color:var(--inline-bg-blue); }
+.inline-color-highlight-green { background-color:var(--inline-bg-green); }
+.inline-color-highlight-yellow { background-color:var(--inline-bg-yellow); }
+.writing-editor .writing-inline-color-palette { display:flex; align-items:center; flex-wrap:wrap; width:100%; gap:2px; border-top:1px solid var(--border-subtle); }
+.writing-inline-color-label { width:46px; padding-left:4px; font-size:12px; color:var(--muted); }
+.writing-inline-color-palette button > span { display:grid; place-items:center; width:25px; height:25px; border-radius:3px; }
+.writing-editor .writing-selection-format:has(.writing-inline-color-palette) { width:282px; max-width:min(100%,calc(100vw - 32px)); }
+
+.writing-inline-code { font-family:ui-monospace,monospace; font-size:0.9em; padding:0.08em 0.3em; border-radius:3px; background:var(--border-subtle); color:inherit; }
+
+.writing-editor .writing-paste-suggestion { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:6px 0; color:var(--muted); font-size:0.875rem; }
+.writing-editor .writing-paste-suggestion button { background:transparent; color:var(--text); border:0; padding:4px 6px; font:inherit; }
+.writing-editor .writing-paste-suggestion button:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.writing-editor .writing-menu > button:has(> .writing-command-hint),
+.journal-surface.manual-journal-draft .writing-editor .writing-menu > button:has(> .writing-command-hint) { display:grid; grid-template-columns:20px minmax(0,1fr) auto; grid-template-rows:auto auto; flex:0 0 auto; height:auto; min-height:max-content; column-gap:8px; row-gap:2px; align-items:center; white-space:normal; }
+.writing-editor .writing-menu > button > .writing-command-icon { grid-column:1; grid-row:1; }
+.writing-editor .writing-menu > button > kbd { grid-column:3; grid-row:1; }
+.writing-editor .writing-menu .writing-command-hint { grid-column:2 / -1; grid-row:2; color:var(--muted); font:inherit; font-size:0.85em; line-height:1.4; overflow-wrap:anywhere; text-align:left; }
+/* Described commands keep their natural height inside the existing bounded menu. */
+.journal-surface.manual-journal-draft .writing-editor .writing-menu:has(> button > .writing-command-hint) { overflow-y:auto; scroll-padding-block:8px; }
+
+/* Low-noise block actions: existing behavior, no new hover explanations. */
+.journal-surface.manual-journal-draft .writing-editor .writing-current-format { display:flex; align-items:center; gap:8px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-paragraph-alignment { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.journal-surface.manual-journal-draft .writing-editor .writing-paragraph-alignment > button { display:flex; align-items:center; justify-content:center; min-height:32px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-actions { display:flex; align-items:center; gap:4px; padding-block:4px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-actions > button { display:inline-flex; align-items:center; justify-content:center; flex:0 0 32px; width:32px; min-width:32px; min-height:32px; padding:4px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-actions > button:first-child { flex:1 1 auto; width:auto; justify-content:flex-start; }
+
+/* Supplemental hints are scoped to actual formatting actions, never close/name-only controls. */
+.writing-editor .writing-selection-format > button:has(> .writing-format-hint) { position:relative; }
+.writing-editor .writing-format-hint { position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); z-index:30; display:grid; gap:4px; width:max-content; max-width:min(220px,calc(100vw - 32px)); box-sizing:border-box; padding:8px 10px; border:1px solid var(--green); border-radius:6px; background:var(--bg); color:var(--text); font-size:12px; line-height:1.5; font-weight:400; text-align:center; white-space:normal; pointer-events:none; visibility:hidden; opacity:0; transition:opacity 120ms ease; }
+.writing-editor .writing-format-hint strong { font-size:12px; font-weight:600; }
+.writing-editor .writing-format-hint kbd { justify-self:center; padding:1px 5px; border:1px solid var(--border); border-radius:3px; font:inherit; }
+.writing-editor .writing-selection-format > button:hover > .writing-format-hint,
+.writing-editor .writing-selection-format > button:focus-visible > .writing-format-hint { visibility:visible; opacity:1; }
+/* Follow the real menu-open state; a retained selectedBlock index must not leave a tint behind. */
+.journal-surface.manual-journal-draft .writing-block:has(> .writing-block-tools > .editor-popover-trigger[aria-expanded="true"]) > textarea { background:color-mix(in srgb,var(--green) 7%,transparent); }
+@media(prefers-reduced-motion:reduce) { .writing-editor .writing-format-hint { transition:none; } }
+
+/* Color choices stay behind two compact controls; existing color tokens/callbacks remain authoritative. */
+.writing-editor .writing-inline-color-picker { position:relative; display:flex; align-items:center; }
+.writing-editor .writing-inline-color-picker > .writing-color-trigger { position:relative; }
+.writing-editor .writing-color-text-glyph { font-weight:600; text-decoration:underline; text-decoration-color:var(--green); text-decoration-thickness:2px; text-underline-offset:3px; }
+.writing-editor .writing-color-trigger[aria-expanded="true"] { color:var(--green); }
+.writing-editor .writing-color-options { position:absolute; top:calc(100% + 6px); right:0; z-index:25; display:flex; gap:3px; width:max-content; max-width:calc(100vw - 32px); padding:4px; border:1px solid var(--green); border-radius:5px; background:var(--bg); }
+.writing-editor .writing-color-options > button { width:28px; height:28px; flex:0 0 28px; }
+.writing-editor .writing-inline-color-picker > button:hover > .writing-format-hint,
+.writing-editor .writing-inline-color-picker > button:focus-visible > .writing-format-hint { visibility:visible; opacity:1; }
+
+/* Inline script is presentation only; raw body and surrounding line height stay intact. */
+sup.writing-inline-script, sub.writing-inline-script,
+.writing-selection-format button sup, .writing-selection-format button sub {
+  font-size:0.75em; line-height:0; position:relative; vertical-align:baseline;
+}
+sup.writing-inline-script, .writing-selection-format button sup { top:-0.5em; }
+sub.writing-inline-script, .writing-selection-format button sub { bottom:-0.25em; }
+
+/* Only the six-dot handle starts a drag; the native ghost uses the whole block. */
+.writing-block-tools > .editor-popover-trigger[draggable="true"] { cursor:grab; }
+.writing-block[data-block-dragging="true"] > textarea,
+.writing-block[data-block-dragging="true"] > .writing-block-tools { opacity: .35; }
+.writing-block[data-drop-edge="before"]::before,
+.writing-block[data-drop-edge="after"]::after { content:""; position:absolute; left:0; right:0; height:2px; background:var(--green); border-radius:2px; pointer-events: none; z-index:5; }
+.writing-block[data-drop-edge="before"]::before { top:-3px; }
+.writing-block[data-drop-edge="after"]::after { bottom:-3px; }
+
+
+
+/* Contextual block menu: existing commands, one aligned icon column. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel { scroll-padding-block:8px; animation:writing-menu-enter 140ms ease-out; --writing-menu-offset:-3px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel[data-anchor-side="above"] { --writing-menu-offset:3px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .writing-paragraph-alignment,
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .writing-block-actions { display:flex; flex-direction:column; align-items:stretch; gap:2px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button { display:flex; align-items:center; justify-content:flex-start; gap:8px; flex:0 0 auto; width:100%; min-width:0; min-height:44px; height:auto; padding:6px 8px; white-space:normal; text-align:left; transition:background-color 140ms ease,color 140ms ease; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button > :is(svg,.writing-command-icon) { width:16px; height:16px; flex:0 0 16px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button:enabled:hover { background:color-mix(in srgb,var(--green) 9%,transparent); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button[aria-pressed="true"] { color:var(--green); }
+.writing-editor .writing-menu-separator { flex:0 0 auto; height:1px; width:100%; margin-block:5px; background:var(--border); }
+.writing-editor .writing-format-hint { bottom:calc(100% + 6px); padding:4px 8px; gap:2px; transform:translate(-50%,3px); transition:opacity 140ms ease,transform 140ms ease; }
+.writing-editor button:is(:hover,:focus-visible) > .writing-format-hint { transform:translate(-50%,0); }
+.writing-editor .writing-block-tools > .editor-popover-trigger > .journal-action-tooltip { position:absolute; top:auto; bottom:calc(100% + 6px); left:50%; right:auto; width:max-content; padding:4px 8px; font-size:12px; line-height:18px; background:var(--bg); border:1px solid var(--green); border-radius:4px; pointer-events:none; visibility:hidden; opacity:0; transform:translate(-50%,3px); transition:opacity 140ms ease,transform 140ms ease; }
+.writing-editor .writing-block-tools > .editor-popover-trigger:is(:hover,:focus-visible) > .journal-action-tooltip { visibility:visible; opacity:1; transform:translate(-50%,0); }
+/* Keep the operation hint inside the document's left reading clip. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools > .editor-popover-trigger > .journal-action-tooltip { left:0; transform:translateY(3px); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools > .editor-popover-trigger:is(:hover,:focus-visible) > .journal-action-tooltip { transform:translateY(0); }
+@keyframes writing-menu-enter { from { opacity:0; transform:translateY(var(--writing-menu-offset)); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) {
+ .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel { animation:none; }
+ .journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button { transition:none; }
+ .writing-editor .writing-format-hint,
+ .writing-editor .writing-block-tools > .editor-popover-trigger > .journal-action-tooltip { transition:none; transform:translate(-50%,0); }
+}
+
+/* Prose wraps visually; never insert line breaks into the saved raw string. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block:not(.writing-block-code) > textarea {
+  min-width:0;
+  max-width:100%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+/* 사용자 피드백: 정렬은 한 줄 아이콘, 삭제만 위험색. 기존 명령·44px hit·스크롤 보존. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-paragraph-alignment { display:grid; grid-template-columns:repeat(4,minmax(44px,1fr)); gap:2px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-paragraph-alignment > button { justify-content:center; width:auto; min-width:44px; min-height:44px; padding:6px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel button.writing-delete-block { color:var(--danger, rgb(240 94 113)); }
+
+/* 문맥 피드백: 오래된 선택 표식보다 실제 메뉴 열림·hover·focus가 우선한다. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"] { color:var(--muted); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"]:is(:hover,:focus-visible) { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"] > .writing-block-tools > .editor-popover-trigger[aria-expanded="true"] { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-block[data-block-selected="true"]:not(:hover):not(:focus-within) > .writing-block-tools > .editor-popover-trigger[aria-expanded="false"] { opacity:0; }
+.journal-surface.manual-journal-draft .writing-editor .writing-menu > button:enabled:is(:hover,:focus-visible) { color:var(--green); }
+.journal-surface.manual-journal-draft .writing-editor .writing-menu > button:enabled:is(:hover,:focus-visible) > .writing-command-icon { color:inherit; }
+
+/* 블록 메뉴의 작업 명령은 한 행, 삭제는 별도 행. 기존 이름·44px hit 유지. */
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions { display:grid; grid-template-columns:repeat(3,minmax(44px,1fr)); gap:2px; align-items:stretch; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > button { flex-direction:column; justify-content:center; width:auto; min-width:44px; min-height:44px; height:auto; gap:2px; padding:4px; overflow-wrap:anywhere; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-delete-block { grid-column:1/-1; flex-direction:row; justify-content:flex-start; gap:8px; }
+.journal-surface.manual-journal-draft .writing-editor .writing-block-tools .editor-popover-panel .writing-block-actions > .writing-menu-separator { grid-column:1/-1; margin-block:3px; }
+.writing-editor .writing-block-h4 textarea,
+.writing-editor .writing-block-h5 textarea,
+.writing-editor .writing-block-h6 textarea {
+  font-family: var(--title-font);
+  font-weight: 500;
+}
+.writing-editor .writing-block-h4 textarea { font-size: 1.0625rem; }
+.writing-editor .writing-block-h5 textarea { font-size: 1rem; }
+.writing-editor .writing-block-h6 textarea { font-size: 0.9375rem; color: var(--muted); }
+.journal-surface .writing-read-view h5 { font-family: var(--title-font); font-size: 17px; font-weight: 600; margin: 14px 0 6px; }
+.journal-surface .writing-read-view h6 { font-family: var(--title-font); font-size: 15px; font-weight: 600; margin: 12px 0 6px; }
+.journal-surface .writing-read-view h6.writing-heading-6 { font-size: 14px; color: var(--muted); }
+.writing-read-view li.writing-task-item { list-style: none; margin-inline-start: -1.1em; }
+.writing-read-view mark.writing-highlight { background: color-mix(in srgb, #f5d000 32%, transparent); color: inherit; padding: 0 2px; border-radius: 2px; }
+.writing-read-view sup.writing-footnote-ref a { color: var(--green); text-decoration: none; font-size: 0.75em; margin-left: 1px; }
+.writing-read-view .writing-footnotes { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.writing-read-view .writing-footnotes ol { list-style: none; padding: 0; margin: 0; }
+.writing-read-view .writing-footnotes li { margin: 4px 0; }
+.writing-read-view .writing-footnote-id { color: var(--green); margin-right: 4px; }
+.writing-read-view .writing-callout-obsidian > div > strong { display: block; margin-bottom: 2px; }
+.writing-read-view .writing-callout-obsidian > div > p { margin: 2px 0; }
+.writing-read-view .writing-properties { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 16px; font-size:12px; color:var(--muted); }
+.writing-read-view .writing-properties div { display:flex; gap:6px; }
+.writing-read-view .writing-properties dt { color:var(--muted); }
+.writing-read-view .writing-properties dd { margin:0; color:var(--text); }
+.writing-tag { color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); border-radius: 4px; padding: 0 4px; margin-right: 4px; font-size: 0.92em; }
+.writing-read-view a.writing-source-card { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:8px 0; padding:10px 12px; border:1px solid var(--border); border-radius:8px; color:var(--text); text-decoration:none; max-width:100%; box-sizing:border-box; }
+.writing-read-view a.writing-source-card:hover, .writing-read-view a.writing-source-card:focus-visible { border-color: var(--green); }
+.writing-source-kind { grid-row: span 2; align-self:center; font-size:12px; color:var(--green); }
+.writing-source-host { font-weight:500; }
+.writing-source-path { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }

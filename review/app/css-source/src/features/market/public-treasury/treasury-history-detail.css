@@ -1,0 +1,18 @@
+.market-page .treasury-history-detail { margin-block:16px; padding:12px; border:1px solid var(--line,#333); border-radius:8px; min-width:0; }
+.market-page .treasury-history-detail > header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.market-page .treasury-history-detail h3 { margin:0; font-size:16px; }
+.market-page .treasury-history-detail p { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+.market-page .treasury-history-periods { display:flex; gap:8px; flex-wrap:wrap; }
+.market-page .treasury-history-periods button { padding:6px 10px; border:1px solid var(--line,#333); border-radius:6px; background:transparent; color:inherit; }
+.market-page .treasury-history-periods button[aria-pressed="true"] { border-color:var(--bright,#eee); }
+.market-page .treasury-history-detail table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.market-page .treasury-history-detail :is(th,td) { padding:6px; text-align:left; border-bottom:1px solid var(--line,#333); }
+.market-page .treasury-history-detail :is(td,th:last-child) { text-align:right; }
+.market-page .treasury-detail-open { border:0; background:transparent; color:inherit; font:inherit; text-align:inherit; padding:4px 0; cursor:pointer; }
+.market-page .treasury-detail-open:focus-visible,.market-page .treasury-history-detail:focus-visible { outline:2px solid var(--bright,#eee); outline-offset:3px; }
+
+/* Narrow detail: wrap the original value instead of clipping or shrinking it. */
+.market-page .treasury-history-detail table { table-layout:fixed; }
+.market-page .treasury-history-detail :is(th,td) { overflow-wrap:anywhere; white-space:normal; }
+.market-page .treasury-history-detail h3 { min-width:0; overflow-wrap:anywhere; }
+.market-page .treasury-history-detail > header > button { flex-shrink:0; }

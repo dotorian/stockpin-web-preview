@@ -1,0 +1,13 @@
+/* Only opted-in portfolio header controls; shared settings/sidebar stay intact. */
+button.portfolio-action-button {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+}
+button.portfolio-action-button:is(:hover, :focus-visible) {
+  background: transparent;
+}
+button.portfolio-action-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}

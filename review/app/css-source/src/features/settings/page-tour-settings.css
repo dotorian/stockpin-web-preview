@@ -1,0 +1,24 @@
+.settings-dialog .page-tour-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 24px;
+}
+.settings-dialog .page-tour-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 0;
+  color: var(--text);
+  text-align: left;
+  font-weight: 400;
+}
+.settings-dialog .page-tour-entry:is(:hover, :focus-visible) {
+  color: var(--green);
+}
+@media (max-width: 650px) {
+  .settings-dialog .page-tour-settings { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+.page-tour-all{grid-column:1/-1;justify-self:start}

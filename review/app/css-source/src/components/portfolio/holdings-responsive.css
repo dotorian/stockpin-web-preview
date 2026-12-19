@@ -1,0 +1,162 @@
+/* Available widget width owns reflow; the narrow view is deliberately minimal. */
+.table-scroll.holdings-responsive {
+  container-name: holdings;
+  container-type: inline-size;
+  min-width: 0;
+  overflow: visible;
+}
+.holdings-responsive table { min-width: 0; table-layout: fixed; font-size: 13px; }
+/* Internal row density only: parent owns the page font and symmetric gutter. */
+.holdings-responsive th { padding: 8px 10px; font-size: 12px; }
+.holdings-responsive td { height: 44px; padding: 6px 10px; vertical-align: middle; }
+.holdings-responsive th:first-child { width: 26%; }
+
+.holdings-responsive .holdings-compact th:first-child { width: 46%; }
+.holdings-responsive th:first-child, .holdings-responsive td:first-child { padding-left: 0; }
+.holdings-responsive th:last-child, .holdings-responsive td:last-child { padding-right: 0; }
+.holdings-responsive .instrument { gap: 8px; }
+.holdings-responsive .instrument > div { gap: 2px; }
+.holdings-responsive .holding-detail-trigger { padding: 0; text-align: left; }
+.holdings-responsive .holding-detail-trigger strong { font-size: 13px; line-height: 1.4; }
+.holdings-responsive th, .holdings-responsive td { white-space: normal; overflow-wrap: anywhere; }
+.holdings-responsive .instrument > div,
+.holdings-responsive .holding-detail-trigger { min-width: 0; max-width: 100%; }
+.holdings-responsive .instrument strong,
+.holdings-responsive .instrument span { white-space: normal; overflow-wrap: anywhere; }
+.holdings-responsive .instrument strong { min-width: 0; }
+.holdings-responsive .instrument-icon { flex-shrink: 0; }
+.holdings-responsive .instrument .holding-inline-quantity { display: none; }
+.holdings-responsive .instrument .holding-market-price { display: none; }
+.holdings-responsive .holdings-compact .holding-market-price { display: block; font-size: 12px; color: var(--muted); }
+.holdings-responsive .holdings-compact .holding-inline-quantity { display: block; }
+.holdings-responsive .holding-account { font-size: 11px; color: var(--muted); }
+@container holdings (max-width: 900px) {
+  .holdings-responsive table,
+  .holdings-responsive thead,
+  .holdings-responsive tbody { display: block; width: 100%; }
+  .holdings-responsive thead tr { display: flex; justify-content: space-between; gap: 16px; }
+  .holdings-responsive th:not(:has(.table-sort)) { display: none; }
+  .holdings-responsive th:has(.table-sort) { min-width: 0; padding: 8px 0; }
+  .holdings-responsive .table-sort { white-space: normal; text-align: inherit; }
+  .holdings-responsive .table-sort svg { flex-shrink: 0; }
+  .holdings-responsive tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "identity value" "identity pnl";
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 10px 0;
+    border-bottom: 0;
+  }
+  .holdings-responsive tbody td {
+    display: block; min-width: 0; height: auto; padding: 0;
+    border: 0; align-self: start; text-align: right;
+  }
+  .holdings-responsive td.holding-average,
+  .holdings-responsive td.holding-current,
+  .holdings-responsive td.holding-quantity { display: none; }
+  .holdings-responsive .instrument .holding-inline-quantity { display: block; font-size: 12px; color: var(--muted); }
+  .holdings-responsive .instrument .holding-market-price { display: block; font-size: 12px; color: var(--muted); }
+  .holdings-responsive td.holding-identity { grid-area: identity; text-align: left; }
+  .holdings-responsive .holding-value { grid-area: value; font-weight: 600; }
+  .holdings-responsive td[data-label="평가손익"] { grid-area: pnl; font-size: 13px; }
+}
+@container holdings (max-width: 360px) {
+  .holdings-responsive tbody tr { column-gap: 10px; }
+  .holdings-responsive .instrument { gap: 8px; }
+}
+/* Source689: existing positions, formatters and detail owner; no invented history. */
+.holdings-view-controls {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px;}
+.holdings-view-controls > div {display:flex;align-items:center;gap:14px;}
+.holdings-view-controls button {display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:5px 0;font:inherit;font-size:12px;font-weight:400;color:var(--muted);cursor:pointer;}
+.holdings-view-controls button[aria-pressed="true"] {color:var(--green);}
+.holdings-view-controls button:focus-visible {outline:1px solid var(--green);outline-offset:4px;}
+.holdings-view-controls svg {flex-shrink:0;}
+.holdings-view-controls .holdings-view-label {display:inline-block;padding-bottom:2px;border-bottom:2px solid transparent;}
+.holdings-view-controls button[aria-pressed="true"] .holdings-view-label {border-bottom-color:var(--green);}
+.holdings-responsive .holdings-card-sort {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;padding:8px 0;}
+/* One shared comparison lane: identity left, valuation then P/L right. */
+.holdings-responsive .holding-cards {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;list-style:none;margin:8px 0 0;padding:0;}
+.holdings-responsive .holding-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start;min-width:0;padding:4px 0 6px;border-bottom:0;}
+.holdings-responsive .holding-card .instrument {gap:8px;}
+.holdings-responsive .holding-card .instrument > div {display:grid;grid-template-columns:minmax(0,1fr);gap:2px 8px;flex:1;min-width:0;}
+.holdings-responsive .holding-card .holding-detail-trigger,
+.holdings-responsive .holding-card .holding-account {grid-column:1 / -1;}
+.holdings-responsive .holding-card .instrument-icon {width:24px;height:24px;}
+.holdings-responsive .holding-card .holding-detail-trigger strong {font-size:13px;line-height:1.4;}
+/* Repeated labels remain in the reading tree, not as four competing headings. */
+.holding-card-values >div >span {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.holdings-responsive .holding-card .holding-card-values {grid-template-columns:minmax(0,1fr);min-width:0;margin-top:0;gap:4px;text-align:right;}
+.holdings-responsive .holding-card .holding-card-prices {grid-column:1 / -1;margin-top:6px;gap:8px;}
+.holdings-responsive .holding-card .holding-card-values strong {font-size:13px;line-height:1.4;}
+.holdings-responsive .holding-card .holding-card-prices span {margin-bottom:2px;}
+.holdings-responsive .holding-card .holding-card-prices strong {font-size:12px;line-height:1.4;}
+.holdings-responsive .holding-card .instrument {align-items:flex-start;}
+.holdings-responsive .holding-card .instrument .holding-inline-quantity,
+.holdings-responsive .holding-card .instrument .holding-market-price {display:block;font-size:12px;color:var(--muted);}
+.holdings-responsive .holding-cards[data-information="expanded"] .holding-market-price {display:none;}
+.holding-card-values,.holding-card-prices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;}
+.holding-card-values >div,.holding-card-prices >div {min-width:0;}
+.holding-card-values >div:last-child,.holding-card-prices >div:last-child {text-align:right;}
+.holding-card-values span,.holding-card-prices span {display:block;font-size:11px;color:var(--muted);margin-bottom:4px;}
+.holding-card-values strong,.holding-card-prices strong {display:block;font-size:15px;line-height:1.5;font-weight:500;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;}
+.holding-card-prices strong {font-size:13px;font-weight:400;}
+@container holdings (max-width:900px) {
+  .holdings-responsive .holdings-expanded tbody tr {grid-template-areas:"identity value" "identity pnl" "average current";row-gap:6px;}
+  .holdings-responsive .holdings-expanded td.holding-average,
+  .holdings-responsive .holdings-expanded td.holding-current {display:block;margin-top:4px;}
+  .holdings-responsive .holdings-expanded td.holding-average {grid-area:average;text-align:left;}
+  .holdings-responsive .holdings-expanded td.holding-current {grid-area:current;}
+  .holdings-responsive .holdings-expanded td.holding-average::before,
+  .holdings-responsive .holdings-expanded td.holding-current::before {content:attr(data-label);display:block;color:var(--muted);font-size:11px;margin-bottom:4px;}
+  .holdings-responsive .holdings-expanded .instrument .holding-market-price {display:none;}
+}
+
+
+/* Overview header composition only; untouched callers retain their controls. */
+.holdings-heading-row {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px;}
+.holdings-heading-row > .section-heading {margin:0;min-width:0;}
+.holdings-heading-row > .holdings-view-controls {margin:0;margin-left:auto;min-width:0;}
+.holdings-responsive tbody td{border-bottom:0}
+/* The privacy branch mounts public fields only, not hidden private cells. */
+.private-dashboard{width:100%;min-width:0;max-width:1000px}
+.private-dashboard-note{font-size:12px;color:var(--muted);margin:4px 0 16px}
+.holdings-private table,.holdings-private thead,.holdings-private tbody{display:table;width:100%;table-layout:fixed}
+.holdings-private thead{display:table-header-group}.holdings-private tbody{display:table-row-group}
+.holdings-private :is(thead tr,tbody tr){display:table-row}
+.holdings-private :is(th,td){display:table-cell!important;grid-area:auto;padding:12px 0}
+.holdings-private th:first-child{width:65%}
+.holdings-private :is(th:last-child,.holding-public-price){text-align:right}
+.holdings-private td.holding-identity{text-align:left}
+.holdings-private .instrument{align-items:center}
+.holdings-responsive .holding-market-price,.holdings-responsive td.holding-current{font-weight:400}
+.holdings-responsive tbody tr:hover,.holdings-responsive .holding-card:hover{background:color-mix(in srgb,var(--text) 3%,transparent)}
+@container holdings (min-width: 681px) and (max-width: 900px) {
+ .holdings-responsive .holdings-expanded,.holdings-responsive .holdings-expanded thead,.holdings-responsive .holdings-expanded tbody{display:table;width:100%;table-layout:fixed}
+ .holdings-responsive .holdings-expanded thead{display:table-header-group}.holdings-responsive .holdings-expanded tbody{display:table-row-group}
+ .holdings-responsive .holdings-expanded :is(thead tr,tbody tr){display:table-row}
+ .holdings-responsive .holdings-expanded :is(th,td){display:table-cell;grid-area:auto;margin:0;vertical-align:middle}
+ .holdings-responsive .holdings-expanded td::before{display:none}
+ .holdings-responsive .holdings-expanded .holding-identity{display:table-cell}
+ .holdings-responsive .holdings-expanded .instrument .holding-inline-quantity{display:none}
+}
+
+@container holdings (min-width:681px) and (max-width:900px){.holdings-responsive .holdings-expanded td.holding-quantity,.holdings-responsive .holdings-expanded td.holding-average,.holdings-responsive .holdings-expanded td.holding-current{display:table-cell;grid-area:auto;text-align:right;margin:0}.holdings-responsive .holdings-expanded td.holding-average::before,.holdings-responsive .holdings-expanded td.holding-current::before{display:none}}
+
+/* SPL-166: stacked holdings stay dense — one muted price line instead of labelled blocks, tight rows, a faint divider. */
+@container holdings (max-width:680px){
+  .holdings-responsive tbody tr{padding:8px 0;row-gap:2px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+  .holdings-responsive tbody tr:first-child{border-top:0}
+  .holdings-responsive .holdings-expanded tbody tr{row-gap:2px}
+  .holdings-responsive .holdings-expanded td.holding-average,.holdings-responsive .holdings-expanded td.holding-current{margin-top:2px;font-size:12px;color:var(--muted)}
+  .holdings-responsive .holdings-expanded td.holding-average::before,.holdings-responsive .holdings-expanded td.holding-current::before{content:attr(data-label) " ";display:inline;font-size:11px;margin:0}
+  .holdings-responsive td[data-label="평가손익"]{font-size:12px}
+}
+/* SPL-166: card view density — small muted meta line, inline price labels, faint divider between cards. */
+.holdings-responsive .holding-cards{gap:0}
+.holdings-responsive .holding-cards>.holding-card{padding:6px 0;row-gap:2px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.holdings-responsive .holding-cards>.holding-card:first-child{border-top:0}
+.holdings-responsive .holding-card .instrument>div>.holding-account{font-size:11px;line-height:1.4;color:var(--muted)}
+.holdings-responsive .holding-card .holding-card-prices{margin-top:4px;gap:4px 12px}
+.holdings-responsive .holding-card .holding-card-prices>div>span{display:inline;position:static;width:auto;height:auto;margin:0 4px 0 0;clip-path:none;font-size:11px}
+.holdings-responsive .holding-card .holding-card-prices>div>strong{display:inline;font-size:12px;color:var(--muted)}

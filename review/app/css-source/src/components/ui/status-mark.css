@@ -1,0 +1,10 @@
+/* 상태를 만들지 않는 장식. 부모의 실제 상태와 live 문구를 보존한다. */
+.status-mark { display:inline-flex; flex:none; align-items:center; justify-content:center; vertical-align:middle; background: transparent; }
+.status-mark > .app-icon { flex:none; }
+.status-mark[data-state="complete"] { color:var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+ .status-mark[data-state="pending"] > .app-icon { animation:status-mark-rotate 900ms linear infinite; }
+ .status-mark[data-state="complete"] > .app-icon { animation:status-mark-confirm 160ms cubic-bezier(.2,1.3,.4,1); }
+}
+@keyframes status-mark-rotate { to { transform:rotate(360deg); } }
+@keyframes status-mark-confirm { from { transform:scale(.94); } 70% { transform:scale(1.04); } to { transform:scale(1); } }

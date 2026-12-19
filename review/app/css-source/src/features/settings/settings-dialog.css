@@ -1,0 +1,317 @@
+.settings-dialog {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--green);
+  padding: 16px;
+  width: min(720px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 16px;
+}
+.settings-dialog::backdrop {
+  background: #000b;
+}
+.settings-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.settings-dialog-header h2 {
+  color: var(--bright);
+  margin: 0;
+  font: 400 calc(18px * var(--ui-font-scale, 1))/1.4 var(--title-font);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-dialog .settings-section {
+  max-width: none;
+}
+.settings-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+.settings-dialog-actions button {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .settings-dialog .setting-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+/* Keep the compact privacy control as easy to reach as every dialog action. */
+.settings-dialog .setting-row > .privacy-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+}
+.settings-dialog-actions { align-items:center; gap:16px; }
+.settings-dialog-actions small { color:var(--muted); font-size:13px; }
+.settings-dialog-actions .secondary-button { text-decoration:underline; text-underline-offset:5px; }
+
+.settings-dialog .setting-row > a,
+.settings-dialog .setting-row > button.text-button {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+/* v2.1: category navigation and content share one neutral surface. */
+.settings-dialog {
+  width: min(720px, calc(100% - 48px));
+  box-sizing: border-box;
+  height: min(520px, calc(100dvh - 48px));
+  min-height: 0;
+  font-size: calc(13px * var(--ui-font-scale, 1));
+}
+.settings-layout {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 8px;
+}
+.settings-categories {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-right: 1px solid var(--border);
+  padding-right: 12px;
+  gap: 4px;
+}
+.settings-categories button {
+  text-align: left;
+  min-height: 44px;
+  color: var(--muted);
+}
+.settings-categories button[aria-current="page"] {
+  color: var(--green);
+}
+/* 첫 분류의 위/왼쪽이 scrollport 경계여도 같은 2px 초점선을 버튼 안에 보존한다. */
+.settings-dialog .settings-categories > button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.settings-layout .setting-row {
+  min-height: 56px;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.settings-layout .settings-section {
+  padding-right: 16px;
+}
+.settings-layout .setting-theme-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 24px; }
+.setting-theme-row > .theme-preference { display: contents; }
+.setting-theme-row .theme-control { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; max-width: 100%; min-width: 0; }
+/* The shared action tooltip owns placement; the row does not reflow on hover. */
+.setting-theme-row .theme-control > button { flex: none; }
+.theme-save-status { grid-column: 2; grid-row: 2; min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; color: var(--muted); font-size: 13px; text-align: right; }
+.theme-save-status:not(:empty) { margin-top: 8px; }
+.theme-save-retry { padding: 0; min-height: 32px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.settings-layout kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  white-space: nowrap;
+  font: inherit;
+  line-height: 1;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.settings-shortcut-key { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.settings-layout .setting-privacy-row { border-bottom: 0; }
+@media (max-width: 650px) {
+  .settings-layout {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .settings-dialog .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-dialog .settings-categories {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+  }
+  .settings-dialog .settings-section {
+    padding-right: 0;
+    min-width: 0;
+  }
+  .settings-dialog select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .settings-dialog .settings-dialog-actions {
+    flex-wrap: wrap;
+  }
+}
+/* Only this settings consumer owns the temporary preference disclosure. */
+.settings-layout .setting-refresh-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 24px; }
+.setting-refresh-row > .asset-refresh-preference { display: contents; }
+.setting-refresh-row .asset-refresh-choices { grid-column: 2; grid-row: 1; justify-self: end; }
+.setting-refresh-row .refresh-save-status { grid-column: 2; grid-row: 2; margin: 8px 0 0; min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; overflow-wrap: anywhere; }
+.asset-refresh-choices{display:flex;align-items:center;gap:20px}.asset-refresh-choices button{min-width:32px;min-height:44px;border:0;background:none;box-shadow:none;color:var(--muted);font:inherit}.asset-refresh-choices button[aria-pressed=true]{color:var(--green)}
+
+/* Settings-only current privacy state; preserve the shared toggle and its aria. */
+.settings-dialog .settings-privacy-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.settings-dialog .settings-privacy-control[data-hidden="true"] {
+  color: var(--green);
+}
+.settings-dialog .settings-privacy-control > .privacy-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+  color: inherit;
+}
+.settings-dialog .settings-privacy-state {
+  white-space: nowrap;
+}
+
+/* Keep header and completion outside the content scroll track, even at large text. */
+.settings-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.settings-dialog .setting-row strong { font-size: calc(14px * var(--ui-font-scale, 1)); }
+.settings-dialog button { font-size: inherit; }
+.settings-dialog .settings-section .section-heading { padding-top: 4px; }
+
+/* Local, reversible selection feedback. The existing 44px buttons never scale. */
+.settings-dialog .theme-control button .app-icon {
+  transform: scale(1);
+  transition: transform 180ms cubic-bezier(.2, 1.4, .4, 1);
+  transform-origin: center;
+}
+.settings-dialog .asset-refresh-choices .refresh-choice-label {
+  display: inline-block;
+  transform: scale(1);
+  transition: transform 180ms cubic-bezier(.2, 1.4, .4, 1);
+  transform-origin: center;
+}
+.settings-dialog .theme-control button[aria-pressed="true"] .app-icon,
+.settings-dialog .asset-refresh-choices button[aria-pressed="true"] .refresh-choice-label { transform: scale(1.04); }
+.settings-dialog .theme-control button:active .app-icon,
+.settings-dialog .asset-refresh-choices button:active .refresh-choice-label { transform: scale(.94); }
+.settings-dialog .theme-control button:hover,
+.settings-dialog .theme-control button:focus-visible { background: none; }
+.settings-dialog .theme-save-message { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.settings-dialog .theme-save-message .app-icon { flex-shrink: 0; }
+.settings-shortcut-scope { display: block; color: var(--muted); font-size: .85em; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  .settings-dialog .theme-control button .app-icon,
+  .settings-dialog .theme-control button[aria-pressed] .app-icon,
+  .settings-dialog .theme-control button:active .app-icon,
+  .settings-dialog .asset-refresh-choices .refresh-choice-label,
+  .settings-dialog .asset-refresh-choices button[aria-pressed] .refresh-choice-label,
+  .settings-dialog .asset-refresh-choices button:active .refresh-choice-label {
+    transition: none;
+    transform: none;
+  }
+  .settings-dialog .asset-refresh-preference .icon-spin { animation: none; }
+}
+
+/* 앱 정보의 기존 공식 저장소 링크. 키·권위 저장·외부 실행은 바꾸지 않는다. */
+.settings-info-links { margin:var(--space-2) 0; font-size:13px; }
+.settings-info-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--green); text-underline-offset:3px; }
+.settings-info-links a:focus-visible { outline:1px solid var(--green); outline-offset:2px; }
+
+/* Separate category navigation from the long settings page at every width. */
+dialog.settings-dialog[open] > .settings-layout { overflow:hidden; }
+dialog.settings-dialog[open] > .settings-layout > .settings-categories { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+dialog.settings-dialog[open] > .settings-layout > .settings-section { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+@media (max-width: 480px) {
+ dialog.settings-dialog[open] > .settings-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0, 1fr); }
+ dialog.settings-dialog[open] > .settings-layout > .settings-categories { max-height:min(35dvh,180px); }
+}
+
+/* One label/value alignment; retain existing theme/refresh owners and statuses. */
+.settings-dialog .settings-layout .setting-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,max-content); gap:12px 24px; align-items:center; }
+.settings-dialog .settings-layout .setting-row > :last-child { justify-self:end; min-width:0; max-width:100%; text-align:right; }
+.settings-dialog .setting-startup-privacy-row [role="group"] { display:grid; grid-template-columns:auto auto; justify-content:end; gap:8px 12px; max-width:260px; }
+.settings-dialog .setting-startup-privacy-row [role="group"] > button { min-height:44px; min-width:44px; }
+.settings-dialog .setting-startup-privacy-row [role="group"] > small,
+.settings-dialog .setting-startup-privacy-row [role="group"] > p { grid-column:1 / -1; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+.settings-dialog .setting-privacy-row > strong > small { display:block; margin-top:4px; color:var(--muted); font-size:13px; line-height:1.6; font-weight:400; }
+.settings-dialog .settings-section-shortcuts .setting-row { min-height:44px; padding:8px 0; gap:12px 16px; }
+.settings-dialog .settings-section-shortcuts kbd { gap:8px; justify-content:flex-end; flex-wrap:wrap; white-space:normal; line-height:1.4; }
+.settings-dialog .settings-info-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+.settings-dialog .settings-info-links a { color:var(--text); }
+.settings-dialog .settings-info-links small { color:var(--muted); font-size:13px; }
+@media(max-width:480px) {
+ .settings-dialog .settings-layout .setting-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+ .settings-dialog .settings-layout .setting-row > :last-child { justify-self:end; }
+}
+
+.settings-dialog .settings-layout .setting-row > strong { min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+
+/* Voice feedback 2026-12-11 (SPL-128/129/130/131/132/135): compact type, one row height,
+   values on the right edge, one switch style, one-line notes, visible dividers. */
+dialog.settings-dialog { --settings-row-h: 56px; --settings-divider: color-mix(in srgb, var(--text) 16%, transparent); border-width: .5px !important; }
+dialog.settings-dialog .settings-layout .setting-row {
+  min-height: var(--settings-row-h); height: auto; padding: 8px 0; box-sizing: border-box;
+  border-bottom: 1px solid var(--settings-divider);
+  grid-template-columns: minmax(0,1fr) max-content; column-gap: 24px;
+}
+dialog.settings-dialog .settings-layout .setting-row:last-child { border-bottom: 0; }
+dialog.settings-dialog .settings-layout .setting-row > strong,
+dialog.settings-dialog .settings-layout .setting-row strong { font-size: calc(13px * var(--ui-font-scale, 1)); font-weight: 500; line-height: 1.4; }
+dialog.settings-dialog .setting-label { display: block; min-width: 0; }
+dialog.settings-dialog .setting-label > .setting-note { display: block; margin-top: 2px; color: var(--muted); font-size: calc(12px * var(--ui-font-scale, 1)); font-weight: 400; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+dialog.settings-dialog .setting-label > .setting-note[data-alert] { color: var(--red, #e5484d); }
+dialog.settings-dialog .settings-categories button { font-size: calc(13px * var(--ui-font-scale, 1)); }
+dialog.settings-dialog .settings-layout .setting-row > :last-child { justify-self: end; text-align: right; }
+/* Every control group ends exactly on the row's right edge. */
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) > button { min-height: 32px; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: calc(13px * var(--ui-font-scale, 1)); }
+dialog.settings-dialog :is(.theme-control,.text-size-choices,.asset-refresh-choices,.settings-currency-text) > button[aria-pressed="true"] { color: var(--green); }
+dialog.settings-dialog .theme-control > button { width: 24px; }
+dialog.settings-dialog .text-size-glyph { width: 24px; font-family: var(--title-font, inherit); line-height: 1; }
+dialog.settings-dialog .text-size-glyph-medium > span { font-size: 13px; }
+dialog.settings-dialog .text-size-glyph-large > span { font-size: 19px; }
+dialog.settings-dialog .settings-currency-text > button::after { content: none; }
+/* Shared switch (also used for current privacy instead of the eye icon). */
+.setting-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: calc(12px * var(--ui-font-scale, 1)); cursor: pointer; }
+.setting-switch-state { min-width: 2.4em; text-align: left; }
+.setting-switch-track { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); box-sizing: border-box; transition: border-color 140ms ease, background-color 140ms ease; }
+.setting-switch-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--text) 55%, transparent); transition: transform 160ms cubic-bezier(.2,1.2,.4,1), background-color 140ms ease; }
+.setting-switch[aria-checked="true"] { color: var(--green); }
+.setting-switch[aria-checked="true"] .setting-switch-track { border-color: var(--green); background: color-mix(in srgb, var(--green) 22%, transparent); }
+.setting-switch[aria-checked="true"] .setting-switch-thumb { transform: translateX(14px); background: var(--green); }
+.setting-switch:focus-visible { outline: 1px solid var(--green); outline-offset: 3px; }
+.settings-dialog .setting-switch:not(:disabled):is(:hover,:focus-visible) { background: none; }
+@media (prefers-reduced-motion: reduce) { .setting-switch-track, .setting-switch-thumb { transition: none; } }
+/* Same top line and row rhythm in every tab (SPL-129). */
+dialog.settings-dialog .settings-section > :first-child { margin-top: 0; }
+dialog.settings-dialog .settings-section-shortcuts .setting-row { min-height: var(--settings-row-h); padding: 8px 0; }
+dialog.settings-dialog .settings-section-about .setting-row { min-height: var(--settings-row-h); }
+dialog.settings-dialog .settings-section-display .setting-row { height: var(--settings-row-h); padding: 0; }
+dialog.settings-dialog .settings-section-display .setting-row > :last-child { max-height: var(--settings-row-h); }
+dialog.settings-dialog .theme-save-status:empty { display: none; }
+dialog.settings-dialog .theme-control > button { width: auto; }
+dialog.settings-dialog .settings-currency-text > button { white-space: nowrap; width: auto; }
+.setting-switch-state { min-width: 0; text-align: right; }
+@media (max-width: 480px) {
+  dialog.settings-dialog .settings-section-display .setting-row { height: auto; min-height: var(--settings-row-h); padding: 8px 0; }
+  dialog.settings-dialog .setting-label > .setting-note { white-space: normal; }
+}

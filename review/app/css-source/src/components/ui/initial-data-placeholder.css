@@ -1,0 +1,10 @@
+/* 실제 요약/행 영역의 작은 자리표시자. 첫 자료 이후 기존 값은 이 컴포넌트로 바꾸지 않는다. */
+.initial-data-placeholder { min-width:0; width:100%; }
+.initial-data-placeholder > p { display:flex; align-items:center; gap:6px; color:var(--muted); }
+.initial-data-placeholder-layout { display:grid; gap:16px; padding-block:12px; }
+.initial-data-placeholder-layout > span { display:block; width:min(100%,32rem); height:14px; background:var(--border); border-radius:2px; }
+.initial-data-placeholder-layout > .initial-data-placeholder-heading { width:min(42%,12rem); height:24px; }
+@media (prefers-reduced-motion: no-preference) {
+ .initial-data-placeholder-layout { animation:initial-data-placeholder-breathe 1.4s ease-in-out infinite alternate; }
+}
+@keyframes initial-data-placeholder-breathe { from { opacity:.5; } to { opacity:.85; } }

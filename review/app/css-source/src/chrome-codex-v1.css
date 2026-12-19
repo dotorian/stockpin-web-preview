@@ -1,0 +1,18 @@
+/* Immediate web chrome refinement. Not part of 0.0.2. Existing controls only. */
+[data-web-preview="true"].app-shell .window-toolbar{gap:4px;}
+[data-web-preview="true"].app-shell .window-traffic-space{width:72px;}
+[data-web-preview="true"].app-shell .window-toolbar > :is(.sidebar-toggle,.window-compose){
+  width:28px;min-width:28px;height:28px;min-height:28px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+[data-web-preview="true"].app-shell .window-toolbar > :is(.sidebar-toggle,.window-compose) > .app-icon{width:18px;height:18px;}
+[data-web-preview="true"].app-shell .sidebar{padding-block:8px 16px;}
+[data-web-preview="true"].app-shell.sidebar-collapsed .sidebar-brand-row{display:none;}
+[data-web-preview="true"].app-shell.sidebar-collapsed .sidebar nav{margin-top:0;}
+[data-web-preview="true"].app-shell.sidebar-expanded .sidebar .sidebar-brand-row + nav{margin-top:4px;}
+[data-web-preview="true"].app-shell .nav-item{min-height:36px;}
+/* Keep the original larger input targets on touch/coarse pointer devices. */
+@media (pointer:coarse){
+  [data-web-preview="true"].app-shell .window-toolbar > :is(.sidebar-toggle,.window-compose){width:44px;min-width:44px;height:44px;min-height:44px;}
+  [data-web-preview="true"].app-shell .nav-item{min-height:44px;}
+}

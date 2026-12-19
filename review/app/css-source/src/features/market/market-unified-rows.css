@@ -1,0 +1,144 @@
+/* One market-only grid contract; real history is left of names, FX means keep their own two-line lane. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.market-restoration-index-groups,.reference-rate-groups,.public-treasury-curve-list,.public-commodity-row) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; width:100%; max-width:none; margin-top:8px; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-group { max-width:none; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.public-market-index-groups dl.web-demo-index-snapshots > div,.reference-rates-table dl.reference-rates > div,.public-treasury-curve dl.public-treasury-curve-list > div,.public-commodities dl.public-commodity-row > div) { display:grid; box-sizing:border-box; grid-template-columns:64px minmax(0,1fr) 144px 110px 32px; grid-template-areas:"trend name name value interest" "trend name name change interest"; grid-template-rows:minmax(24px,auto) minmax(24px,auto); align-items:center; gap:0 6px; height:auto; min-height:56px; padding:3px 0; min-width:0; border-bottom:1px solid var(--border,#333); }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates-table dl.reference-rates > div { grid-template-areas:"trend name meta value interest" "trend name meta change interest"; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is([data-market-index],[data-reference-pair],[data-treasury-tenor],[data-japan-treasury-tenor],[data-korea-treasury-tenor],.public-commodity-row > div) > dt { grid-area:name; margin:0; min-width:0; font-size:16px; line-height:24px; font-weight:400; color:var(--bright,#e8e8e8); }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-quote,.reference-rates > div > dd,.treasury-curve-quote,.public-commodity-row > div > dd:not(.public-commodity-trend)) { display:contents; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-quote > strong,.reference-rate-current,.treasury-curve-value,.public-commodity-row strong) { grid-area:value; margin:0; justify-self:end; font-size:18px; line-height:24px; font-weight:400; color:var(--bright,#e8e8e8); white-space:nowrap; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-change,.reference-rate-change,.treasury-curve-change,.public-commodity-row > div > dd > time) { grid-area:change; justify-self:end; margin:0; font-size:13px; line-height:24px; white-space:nowrap; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.personal-index-history-mini,.treasury-curve-trend,.reference-rate-trend,.public-commodity-trend) { grid-area:trend; display:block; width:64px; height:28px; margin:0; padding:0; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.personal-index-history-mini svg,.treasury-curve-trend svg,.reference-rate-trend svg,.public-commodity-trend svg) { display:block; width:64px; height:28px; }
+.market-page[data-market-mode="public"] .public-commodity-trend { color:var(--muted,#a7a7a7); }
+.market-page[data-market-mode="public"] .public-commodity-trend[data-direction="up"] { color:var(--gain,#df535b); }
+.market-page[data-market-mode="public"] .public-commodity-trend[data-direction="down"] { color:var(--loss,#5a7fe0); }
+.market-page[data-market-mode="public"] .public-commodity-trend polyline { fill:none; stroke:currentColor; stroke-width:1.5; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.public-market-index-interest,.reference-rate-interest,.treasury-curve-interest,.public-commodity-interest) { grid-area:interest; position:static; transform:none; inset:auto; display:grid; place-items:center; justify-self:end; width:32px; min-width:32px; height:44px; min-height:44px; padding:0; border:0; background:transparent; color:var(--muted,#a7a7a7); }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.public-market-index-interest,.reference-rate-interest,.treasury-curve-interest,.public-commodity-interest)[aria-pressed="true"] { color:var(--green,#49ae78); }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates > div > dt { display:contents; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates dt > button { grid-area:name; min-width:0; padding:0; font-size:16px; line-height:24px; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-insights { display:contents; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-row-averages { grid-area:meta; display:flex; flex-direction:column; align-items:flex-start; gap:0; min-width:0; font-size:12px; line-height:18px; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-average { white-space:nowrap; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodity-row dt > span:not(.commodity-row-name) { display:none; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodity-row > div > dd > time { font-size:10px; }
+@container public-market (max-width:900px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.market-restoration-index-groups,.reference-rate-groups,.public-treasury-curve-list,.public-commodity-row) { grid-template-columns:minmax(0,1fr); }
+}
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .market-restoration-index-groups[data-interest-only="true"] > :only-child { grid-column:auto; }
+@container public-market (max-width:480px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-quote,.treasury-curve-quote,.reference-rates > div > dd,.public-commodity-row > div > dd.market-row-price-pair) { display:grid; grid-column:3 / 5; grid-row:1 / 3; grid-template-columns:minmax(0,1fr) 28px; grid-template-rows:auto auto; grid-template-areas:"value interest" "change interest"; align-content:center; align-items:center; gap:2px 6px; align-self:end; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.public-market-index-groups dl.web-demo-index-snapshots > div,.reference-rates-table dl.reference-rates > div,.public-treasury-curve dl.public-treasury-curve-list > div,.public-commodities dl.public-commodity-row > div) { grid-template-columns:44px minmax(0,1fr) 96px 28px; grid-template-rows:minmax(40px,auto) 28px; grid-template-areas:"name name value interest" "trend trend change interest"; height:auto; min-height:88px; column-gap:6px; padding:8px 0; row-gap:3px; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.personal-index-history-mini,.treasury-curve-trend,.reference-rate-trend,.public-commodity-trend,.personal-index-history-mini svg,.treasury-curve-trend svg,.reference-rate-trend svg,.public-commodity-trend svg) { width:112px; height:28px; min-height:0; }
+ /* Preserve supplied means and honest insufficiency at narrow widths; no empty meta row without windows. */
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates-table dl.reference-rates > div[data-reference-averages="present"] { grid-template-areas:"name name value interest" "trend trend change interest" "meta meta meta meta"; grid-template-rows:minmax(40px,auto) 28px auto; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-row-averages { display:flex; flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:2px 16px; margin-top:2px; white-space:normal; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-row-averages > .reference-rate-average { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.public-market-index-interest,.reference-rate-interest,.treasury-curve-interest,.public-commodity-interest) { align-self:end; margin-bottom:3px; }
+ .market-page[data-market-mode="public"] .public-market-index-groups dt.public-market-index-name { flex-wrap:nowrap; align-items:flex-end; }
+ .market-page[data-market-mode="public"] .public-market-index-name > span:not(.market-data-help) { min-width:0; line-height:20px; word-break:keep-all; overflow-wrap:normal; }
+ .market-page[data-market-mode="public"] .public-market-index-name > .market-data-help { flex-shrink:0; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is([data-market-index],[data-reference-pair],[data-treasury-tenor],[data-japan-treasury-tenor],[data-korea-treasury-tenor],.public-commodity-row > div) > dt,
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates dt > button { font-size:14px; line-height:20px; }
+}
+
+/* Interest mode is one row collection per major category, not nested country columns. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] { --market-interest-columns:repeat(2,minmax(0,1fr)); }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] :is(.market-restoration-index-groups,.reference-rate-groups) { display:block; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] :is(dl.web-demo-index-snapshots,dl.reference-rates,.market-interest-treasuries) { display:grid; grid-template-columns:var(--market-interest-columns); gap:0 32px; width:100%; max-width:none; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .market-interest-treasuries > .public-reference-heading-title { grid-column:1 / -1; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .market-interest-treasuries > .public-treasury-curve,
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .market-interest-treasuries .public-treasury-curve-list { display:contents; }
+@container public-market (max-width:900px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] { --market-interest-columns:minmax(0,1fr); }
+}
+/* Sovereign means use actual annual-yield observations; separate from quote/change. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve dl.public-treasury-curve-list > div { grid-template-areas:"trend name meta value interest" "trend name meta change interest"; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve dl.public-treasury-curve-list > div > dt { grid-area:name; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve .treasury-row-averages { grid-area:meta; display:flex; flex-direction:column; align-items:flex-start; gap:0; min-width:0; margin:0; font-size:12px; line-height:18px; color:var(--muted,#a7a7a7); }
+.treasury-row-averages > span { white-space:nowrap; }
+@container public-market (max-width:480px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve dl.public-treasury-curve-list > div { grid-template-areas:"name name value interest" "trend trend change interest" "meta meta meta meta"; grid-template-rows:minmax(40px,auto) 28px auto; height:auto; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve .treasury-row-averages { flex-direction:row; flex-wrap:wrap; gap:0 16px; }
+}
+/* One interest commodity collection: spot and futures retain their original rows. */
+/* Mean i shares the two-line lane rather than adding a third line. Narrow flow stays unchanged. */
+@container public-market (min-width:481px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.reference-rates-table .reference-rate-row-averages,.public-treasury-curve .treasury-row-averages) { display:grid; grid-template-columns:minmax(0,1fr) 28px; grid-template-rows:auto auto; column-gap:4px; align-items:center; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.reference-rates-table .reference-rate-row-averages,.public-treasury-curve .treasury-row-averages) > span:not(.market-data-help) { grid-column:1; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.reference-rates-table .reference-rate-row-averages,.public-treasury-curve .treasury-row-averages) > .market-data-help { grid-column:2; grid-row:1 / 3; }
+}
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .public-commodities[data-interest-collection="true"] { display:grid; grid-template-columns:var(--market-interest-columns); gap:0 32px; min-width:0; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .public-commodities[data-interest-collection="true"] > .public-reference-heading-title { grid-column:1 / -1; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] .public-commodities[data-interest-collection="true"] > dl.public-commodity-row { display:contents; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel[data-interest-view="true"] > section + section { margin-top:16px; }
+
+
+
+/* 평균선과 가격 방향선은 다른 의미. 평균은 중립색과 기간별 진하기로 구분한다. */
+.market-page[data-market-mode="public"] .treasury-curve-trend line[data-yield-reference="3m"] { stroke:var(--bright,#e8e8e8); stroke-width:1; stroke-opacity:0.9; }
+.market-page[data-market-mode="public"] .treasury-curve-trend line[data-yield-reference="7d"] { stroke:var(--muted,#a7a7a7); stroke-width:.75; stroke-opacity:0.45; }
+.market-page[data-market-mode="public"] .reference-rate-average[data-average-period="3m"],
+.market-page[data-market-mode="public"] .treasury-row-averages [data-yield-average-period="3m"] { color:var(--bright,#e8e8e8); font-weight:600; }
+.market-page[data-market-mode="public"] .treasury-row-averages [data-yield-average-period="7d"] { color:var(--muted,#a7a7a7); font-weight:400; }
+
+/* 구간 제목은 자기 section이 끝날 때 함께 떠난다. 전역 main/gutter는 소유하지 않는다. */
+.market-page[data-market-mode="public"] .public-market-panel :is(.public-market-indices,.public-treasury-curve,.public-commodities,.market-interest-treasuries) > header.public-reference-heading-title,
+.market-page[data-market-mode="public"] .public-market-panel .reference-rates-table > header.reference-rates-heading {
+ position:sticky;
+ top:calc(var(--window-toolbar-height,40px) + 4px);
+ z-index:5;
+ background:var(--bg,#111);
+ padding-block:6px;
+}
+/* 실제 값·등락 쌍: 셀·하트·줄 구조를 유지하고 과한 크기 대비와 위쪽 몰림만 조절한다. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-quote > strong,.reference-rate-current,.treasury-curve-value,.public-commodity-row strong) {
+ font-size:17px;
+ line-height:22px;
+ align-self:end;
+}
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rate-current .reference-rate-value { font-size:17px; line-height:22px; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel :is(.web-demo-index-change,.reference-rate-change,.treasury-curve-change) {
+ font-size:14px;
+ line-height:20px;
+ align-self:start;
+}
+
+/* Average help is attached to the instrument name; values keep their original separate lane. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .reference-rates dt > .reference-rate-name { grid-area:name; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-treasury-curve-list > div > dt { display:flex; align-items:center; gap:6px; }
+.market-page[data-market-mode="public"] .public-treasury-curve-list > div > dt > .market-data-help { flex-shrink:0; }
+
+/* Supplied histories share native-unit average layout; insufficient spot windows remain explicit. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodity-row > div:is([data-npay-commodity],[data-commodity-averages="present"]) { grid-template-areas:"trend name meta value interest" "trend name meta change interest"; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodity-row > div > dd.commodity-row-averages { display:flex; grid-area:meta; flex-direction:column; align-items:flex-start; margin:0; min-width:0; font-size:12px; line-height:18px; overflow-wrap:anywhere; }
+.market-page .commodity-row-averages [data-commodity-average-period="3m"] { font-weight:600; color:var(--bright,#e8e8e8); }
+.market-page .commodity-row-averages [data-commodity-average-period="7d"],.market-page .commodity-row-averages small { font-weight:400; color:var(--muted,#a7a7a7); }
+.market-page .public-commodity-trend line[data-commodity-reference="3m"] { stroke:var(--bright,#e8e8e8); stroke-width:1; stroke-opacity:.9; }
+.market-page .public-commodity-trend line[data-commodity-reference="7d"] { stroke:var(--muted,#a7a7a7); stroke-width:.75; stroke-opacity:.45; }
+@container public-market (max-width:900px){
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodity-row > div:is([data-npay-commodity],[data-commodity-averages="present"]) { grid-template-areas:"name name value interest" "trend trend change interest" "meta meta meta meta"; grid-template-rows:minmax(40px,auto) 28px auto; }
+}
+
+/* Wide commodity rows reserve real named mean space and an intrinsic quote lane.
+   Keep existing sizes/units/hit targets; smaller-container layouts are unchanged. */
+@container public-market (min-width:481px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodities dl.public-commodity-row > div {
+  grid-template-columns:64px minmax(min-content,1fr) minmax(0,144px) max-content 32px;
+  grid-template-areas:"trend name meta value interest" "trend name meta change interest";
+ }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-commodities dl.public-commodity-row > div > dd.market-row-price-pair > .public-commodity-change { white-space:nowrap; }
+}
+
+/* SPL-177: index rows use the same lanes as FX rows — mini chart on the left, same 56px row height. */
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend { grid-area:trend; grid-row:1 / 3; display:block; width:64px; height:28px; margin:0; padding:0; align-self:center; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend svg { display:block; width:64px; height:28px; }
+.market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend > span { font-size:11px; line-height:28px; white-space:nowrap; }
+@container public-market (min-width:481px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div { grid-template-columns:64px minmax(0,1fr) 144px 110px 32px; min-height:56px; padding:3px 0; }
+}
+@container public-market (max-width:480px) {
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend { grid-row:auto; }
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend,
+ .market-page[data-market-mode="public"] [role="tabpanel"].public-market-panel .public-market-index-groups dl.web-demo-index-snapshots > div > .web-demo-index-trend svg { width:112px; }
+}
