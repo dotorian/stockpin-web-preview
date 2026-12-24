@@ -96,6 +96,16 @@ def main():
         print('validated',decode(page));return
     require(not sys.argv[1:])
     fresh,outer = build(page,shell)
+    if datetime.datetime.now(datetime.timezone.utc).hour in (0,7,14,21) and datetime.datetime.now(datetime.timezone.utc).minute<15:
+        try:
+            from daily24 import refresh
+            updated=refresh(fresh)
+            if updated!=fresh:
+                require(decode(updated)==decode(fresh))
+                a,b=FRAME.search(outer).span(1)
+                outer=outer[:a]+revision(updated)+outer[b:]
+                fresh=updated
+        except Exception as exc:print('daily retained:',type(exc).__name__)
     if fresh == page:
         require(all(time.time()*1000-r['time'] <= 900000 for r in decode(page).values()))
         print('no newer observations');return
