@@ -1,4 +1,4 @@
-import {transition} from './shell.mjs';
+import {transition} from './shell.mjs?v=94c5b3c43c5fe43a';
 import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=3e30563873c06860';
 const frame=document.querySelector('.preview-window');
 frame.dataset.desktopEngine='20b';
@@ -40,6 +40,24 @@ function paint(){
  for(const h of handles)h.hidden=state!=='open';
  expand.setAttribute('aria-pressed',String(state==='expanded'));
  expand.setAttribute('aria-label',state==='expanded'?'프리뷰 원래 크기':'프리뷰 확대');
+ // Keep the desktop layout viewport intact on phones, including rotation.
+ const stage=frame.parentElement;
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(navigator.maxTouchPoints>0 && Math.min(w,h)<=560 && Math.max(w,h)<=1100){
+  strip.hidden=true;
+  for(const handle of handles)handle.hidden=true;
+  if(hidden)return;
+  const pad=state==='expanded'?0:6;
+  caption.style.width=`${Math.max(0,w-12)}px`;
+  const room=Math.max(1,h-caption.getBoundingClientRect().height-10);
+  const scale=Math.max(0,Math.min(1,(w-2*pad)/938,(room-2*pad)/594));
+  const x=(w-938*scale)/2,y=(room-594*scale)/2;
+  Object.assign(frame.style,{left:`${x}px`,top:`${y}px`,width:'938px',height:'594px',transformOrigin:'top left',transform:`scale(${scale})`});
+  caption.style.left='6px';caption.style.top=`${y+594*scale+5}px`;
+  return;
+ }
+ strip.hidden=false;
+ frame.style.removeProperty('transform');frame.style.removeProperty('transform-origin');
  caption.style.width=`${rect.width}px`;
  if(!hidden)reserve=Math.max(52,caption.getBoundingClientRect().height+24);
  normal=clampRect(normal,viewport(),reserve);
