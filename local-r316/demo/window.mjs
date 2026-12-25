@@ -1,5 +1,5 @@
 import {transition} from './shell.mjs';
-import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=26af987316af4de3';
+import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=3e30563873c06860';
 const frame=document.querySelector('.preview-window');
 frame.dataset.desktopEngine='20b';
 const restore=document.querySelector('.preview-restore');
@@ -8,7 +8,7 @@ const caption=document.querySelector('.preview-caption');
 const viewport=()=>({width:document.documentElement.clientWidth,height:window.innerHeight});
 let userSized=false;
 let state='open', normal=initialRect(viewport()), rect=normal, gesture=null;
-let reserve=64, settleTimer;
+let reserve=52, settleTimer;
 function stopSettling(){ clearTimeout(settleTimer); document.body.classList.remove("desktop-settling"); }
 // Only shell siblings are added. The existing iframe and its document stay untouched.
 const strip=document.createElement('button');
@@ -41,7 +41,7 @@ function paint(){
  expand.setAttribute('aria-pressed',String(state==='expanded'));
  expand.setAttribute('aria-label',state==='expanded'?'프리뷰 원래 크기':'프리뷰 확대');
  caption.style.width=`${rect.width}px`;
- if(!hidden)reserve=Math.max(64,caption.getBoundingClientRect().height+24);
+ if(!hidden)reserve=Math.max(52,caption.getBoundingClientRect().height+24);
  normal=clampRect(normal,viewport(),reserve);
  rect=state==='expanded'?expandedRect(viewport(),reserve):normal;
  for(const [key,value] of Object.entries({left:rect.x,top:rect.y,width:rect.width,height:rect.height}))frame.style[key]=`${value}px`;

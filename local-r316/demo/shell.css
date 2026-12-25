@@ -37,4 +37,4 @@ html{width:100%;height:100%;overflow:auto}body{min-width:0;min-height:0;width:10
 .preview-caption{color:#aaa}
 
 /* Initial outer app bounds only; drag strip and caption are not aspect inputs. */
-.preview-window[data-state="open"] { width:min(1360px,81.6vw,calc(83dvh * 1.5111111111)); height:auto; aspect-ratio:1360 / 900; }
+.preview-window[data-state="open"] { width:min(1360px,73.74214vw,calc(86.58892dvh * 938 / 594)); height:auto; aspect-ratio:938 / 594; }
