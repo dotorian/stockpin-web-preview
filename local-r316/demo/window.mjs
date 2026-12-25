@@ -1,11 +1,12 @@
 import {transition} from './shell.mjs';
-import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=desktop18';
+import {initialRect,clampRect,expandedRect,moveRect,resizeRect,centerRect} from './geometry.mjs?v=26af987316af4de3';
 const frame=document.querySelector('.preview-window');
 frame.dataset.desktopEngine='20b';
 const restore=document.querySelector('.preview-restore');
 const expand=document.querySelector('[data-action="expand"]');
 const caption=document.querySelector('.preview-caption');
-const viewport=()=>({width:Math.max(986,document.documentElement.clientWidth),height:Math.max(718,window.innerHeight)});
+const viewport=()=>({width:document.documentElement.clientWidth,height:window.innerHeight});
+let userSized=false;
 let state='open', normal=initialRect(viewport()), rect=normal, gesture=null;
 let reserve=64, settleTimer;
 function stopSettling(){ clearTimeout(settleTimer); document.body.classList.remove("desktop-settling"); }
@@ -53,6 +54,7 @@ function finish(cancel=false){
  try{if(old.target.hasPointerCapture(old.id))old.target.releasePointerCapture(old.id);}catch{}
  shield.hidden=true;document.body.classList.remove('desktop-manipulating');
  if(!cancel&&old.direction){
+  userSized=true;
   normal=centerRect(normal,viewport(),reserve);
   document.body.classList.add('desktop-settling');
   settleTimer=setTimeout(stopSettling,320);
@@ -105,6 +107,7 @@ function keyboard(event,resize){
  const steps={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
  const step=steps[event.key];if(!step)return;
  event.preventDefault();finish();const amount=event.shiftKey?32:8;
+ if(resize)userSized=true;
  normal=resize?resizeRect(normal,'se',step[0]*amount,step[1]*amount,viewport(),reserve):moveRect(normal,step[0]*amount,step[1]*amount,viewport(),reserve);paint();
 }
 strip.addEventListener('keydown',e=>keyboard(e,false));
@@ -113,6 +116,7 @@ handles.find(h=>h.dataset.direction==='se').addEventListener('keydown',e=>keyboa
 let preferred=null;
 window.addEventListener('resize',()=>{
  finish();
+ if(!userSized){normal=initialRect(viewport(),reserve);paint();return;}
  if(!preferred || normal.width!==preferred.shown.width || normal.height!==preferred.shown.height)
   preferred={size:normal,shown:normal};
  normal={...normal,width:preferred.size.width,height:preferred.size.height};

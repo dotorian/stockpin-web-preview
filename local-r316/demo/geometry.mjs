@@ -3,7 +3,7 @@ export function limits(viewport,captionReserve=64){
  const width=Math.max(0,viewport.width),height=Math.max(0,viewport.height);
  const left=Math.min(12,width/2),top=Math.min(12,height/2);
  const right=Math.max(left,width-left),bottom=Math.max(top,height-Math.min(captionReserve,height-top));
- return {left,top,right,bottom,minWidth:Math.min(962,right-left),minHeight:Math.min(642,bottom-top)};
+ return {left,top,right,bottom,minWidth:Math.min(962,right-left,(bottom-top)*1360/900),minHeight:Math.min(636,bottom-top)};
 }
 export function clampRect(rect,viewport,reserve=64){
  const b=limits(viewport,reserve);
@@ -12,8 +12,10 @@ export function clampRect(rect,viewport,reserve=64){
 }
 export function initialRect(viewport,reserve=64){
  const b=limits(viewport,reserve);
- const scale=Math.max(0,Math.min(1,viewport.width*.816/1360,viewport.height*.83/900,(b.right-b.left)/1360,(b.bottom-b.top)/900));
- const width=Math.max(1360*scale,Math.min(1560,viewport.width*.94)),height=viewport.width<760?b.bottom-b.top:900*scale;
+ const w=b.right-b.left,h=b.bottom-b.top;
+ if(w<962)return {x:b.left,y:b.top,width:w,height:h};
+ const scale=Math.min(1,w/1360,h/900);
+ const width=1360*scale,height=900*scale;
  return clampRect({x:(viewport.width-width)/2,y:(viewport.height-height-reserve/2)/2,width,height},viewport,reserve);
 }
 export function expandedRect(viewport,reserve=64){
