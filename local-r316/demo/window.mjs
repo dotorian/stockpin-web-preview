@@ -48,16 +48,20 @@ function paint(){
   for(const handle of handles)handle.hidden=true;
   if(hidden)return;
   const pad=state==='expanded'?0:6;
-  caption.style.width=`${Math.max(0,w-12)}px`;
-  const room=Math.max(1,h-caption.getBoundingClientRect().height-10);
-  const scale=Math.max(0,Math.min(1,(w-2*pad)/938,(room-2*pad)/594));
+  // Scale the desktop caption with the window, not with phone text defaults.
+  caption.style.width='938px';caption.style.maxWidth='none';
+  caption.style.transformOrigin='top left';caption.style.webkitTextSizeAdjust='100%';
+  const scale=Math.max(0,Math.min(1,(w-2*pad)/938,(h-2*pad)/(594+14+caption.offsetHeight)));
+  const room=h-(14+caption.offsetHeight)*scale;
   const x=(w-938*scale)/2,y=(room-594*scale)/2;
   Object.assign(frame.style,{left:`${x}px`,top:`${y}px`,width:'938px',height:'594px',transformOrigin:'top left',transform:`scale(${scale})`});
-  caption.style.left='6px';caption.style.top=`${y+594*scale+5}px`;
+  caption.style.transform=`scale(${scale})`;
+  caption.style.left=`${x}px`;caption.style.top=`${y+608*scale}px`;
   return;
  }
  strip.hidden=false;
  frame.style.removeProperty('transform');frame.style.removeProperty('transform-origin');
+ for(const prop of ['transform','transform-origin','max-width','-webkit-text-size-adjust'])caption.style.removeProperty(prop);
  caption.style.width=`${rect.width}px`;
  if(!hidden)reserve=Math.max(52,caption.getBoundingClientRect().height+24);
  normal=clampRect(normal,viewport(),reserve);
