@@ -43,7 +43,7 @@ function paint(){
  // Keep the desktop layout viewport intact on phones, including rotation.
  const stage=frame.parentElement;
  const w=stage.clientWidth,h=stage.clientHeight;
- if(navigator.maxTouchPoints>0 && Math.min(w,h)<=560 && Math.max(w,h)<=1100){
+ if(w<=560 || (navigator.maxTouchPoints>0 && Math.min(w,h)<=560 && Math.max(w,h)<=1100)){
   strip.hidden=true;
   for(const handle of handles)handle.hidden=true;
   if(hidden)return;
